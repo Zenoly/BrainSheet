@@ -14,6 +14,7 @@ export function buildPage({ smoke = false } = {}) {
     imports[key] = 'data:text/javascript;base64,' + Buffer.from(read('src/'+file)).toString('base64')
   }
   const css = styles.map(name => read('src/styles/'+name+'.css')).join('\n')
+  const brandIcon = 'data:image/svg+xml;base64,' + Buffer.from(read('src/components/brand.svg')).toString('base64')
   const json = JSON.stringify(loadData()).replaceAll('<','\\u003c')
   const scripts = [
     '<script type="importmap">' + JSON.stringify({imports}) + '</script>',
@@ -25,6 +26,7 @@ export function buildPage({ smoke = false } = {}) {
     '</script>'
   ]
   return read('src/components/shell.html')
+    .replaceAll('{{brandIcon}}', brandIcon)
     .replace('<!-- STYLES -->', () => '<style>\n'+css+'</style>')
     .replace('<!-- MODULES -->', () => scripts.join('\n'))
 }

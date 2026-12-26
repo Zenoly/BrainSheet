@@ -21,7 +21,7 @@ header {
   font-weight:750;
   letter-spacing:.045em;
 }
-.brand svg,.title>span:first-child {
+.title>span:first-child {
   color:var(--mint);
 }
 .subject {
