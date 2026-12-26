@@ -72,6 +72,9 @@ aside {
   grid-template-columns:1fr 1fr;
   align-items:start;
 }
+.compare {
+  grid-column:1/-1;
+}
 .bar {
   flex-wrap:wrap;
   height:auto;

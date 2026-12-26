@@ -18,6 +18,17 @@
   const previous = localStorage.getItem(key)
   try {
     check(cards().length === 6 && cards()[0] === '交集','首屏卡片')
+    check(one('#recommend-title').textContent === '待掌握知识点' &&
+      document.querySelectorAll('#recommend .recommend-item').length === 3,'待掌握知识点')
+    const cardHeight = () => one('#grid .tile').getBoundingClientRect().height
+    const beforeExpanded = cardHeight()
+    click('#recommend-toggle')
+    check(document.querySelectorAll('#recommend .recommend-item').length === 32 &&
+      one('#recommend-toggle').getAttribute('aria-expanded') === 'true','全部待掌握')
+    check(Math.abs(cardHeight() - beforeExpanded) < 1,'展开不影响知识卡高度')
+    click('#recommend-toggle')
+    check(document.querySelectorAll('#recommend .recommend-item').length === 3 &&
+      one('#recommend-toggle').getAttribute('aria-expanded') === 'false','收起待掌握')
     check(!document.querySelector('#play, #interval'),'无倒计时和自动轮换控件')
     click('#shuffle')
     check(!cards().includes('交集'),'换批')

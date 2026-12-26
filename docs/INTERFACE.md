@@ -136,6 +136,8 @@ A 的 `createCoach(db,progress,paint,services)` 管理选择、忙碌、锁定�
 
 - `rows` 覆盖全部训练点，每项为 `{topicId,total,priority}`。`total` 是五年模拟题数之和；考频缺失为 `null`，有效零题为 `0`。`F = 100 × total ÷ 全库最大五年合计`，`priority = F × (1 − score/100)`。分母遍历全库全部考点；未测、缺考频或全库最大值为 0 时 `priority` 为 `null`，不冒充 0。
 - `items` 与 `optional` 每项为 `{topicId,questionId,stage,reason}`，`reason` 为中文纯文本并标注模拟口径。初测未完成时两组为空。先取 `due` 非空、`now >= due` 且复测未提交的考点，再取初测错误且变式未提交的薄弱项；初测正确的考点只进 `optional`。组内按未舍入的 `priority` 降序，同分按 `topicId` 升序，无分置后。`items` 最多三条，不凑满，已提交题不重复推荐。
+- 页面在 `src/components/recommendations.js` 渲染右侧“待掌握知识点”。`#recommend` 容器默认展示前三项，`#recommend-toggle` 展开为全部 32 个考点并把列表限制在原高度内滚动，因此左侧知识卡高度不变。推荐项带 `data-coach="question"` 与 `data-value=questionId`，同时带 `data-open-coach` 让 `app.js` 打开训练弹窗；未开放考点使用 `data-open=topicId` 打开考点详情。
+- `app.js` 以 `{ recommend, ...services }` 注入控制器，并在挂载后调用 `dispatch('open')` 预读记录，使首页摘要在保存与刷新后一致。A 接入 D 的 `buildProfile` 后，同一份画像同时供控制器和首页使用；未注入时只声明训练点“待测”，不推算掌握度。
 
 ### 复验（E）
 

@@ -43,7 +43,7 @@ Windows PowerShell 使用 `$env:BRAINSHEET_DB = Join-Path $env:TEMP ("coach-" + 
 | 内容 | `node --test tests/content.test.js` | 4/32/8、引用校验、图解、热力图、文本转义、内嵌模块 |
 | AI | `node --test tests/ai.test.js` | 意图、配对、拒答、反例、残缺输入 |
 | 推荐排序 | `node --test tests/coach-priority.test.js` | 权重分母、未测与缺失、并列、到期边界、推荐与自主巩固分组、最多三条 |
-| 交互 | `npm start` 后用独立测试窗口打开 [冒烟页](http://127.0.0.1:8010/smoke) | 页首应出现 PASS，并报告 18 项。会短暂操作此来源的收藏，测试结束尝试恢复，勿与真实试用并发 |
+| 交互 | `npm start` 后用独立测试窗口打开 [冒烟页](http://127.0.0.1:8010/smoke) | 页首应出现 PASS，并报告 22 项。会短暂操作此来源的收藏，测试结束尝试恢复，勿与真实试用并发 |
 | 离线检查 | `npm run smoke` | 调用本机 Chrome，在临时配置中打开 file 地址，输出结果后清理临时目录。若找不到浏览器，请设置 CHROME_BIN |
 
 macOS 示例（在同一终端运行）：
