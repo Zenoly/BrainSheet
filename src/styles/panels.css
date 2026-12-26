@@ -1,0 +1,147 @@
+aside {
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+.panel {
+  padding:18px 19px;
+}
+.heat {
+  flex:1;
+  display:flex;
+  flex-direction:column;
+}
+.badge {
+  margin-left:auto;
+  background:#352d20;
+  color:#e8b968;
+  font-size:.78rem;
+  padding:3px 8px;
+  border-radius:5px;
+}
+#heat {
+  display:grid;
+  margin:14px 0 15px;
+  gap:5px;
+  flex:1;
+  grid-template-rows:22px;
+  grid-auto-rows:minmax(27px,1fr);
+}
+.row {
+  display:grid;
+  grid-template-columns:1fr repeat(5,minmax(26px,1fr));
+  gap:5px;
+  align-items:stretch;
+  min-height:0;
+}
+.row>:first-child {
+  width:86px;
+  font-size:.875rem;
+  text-align:left;
+  justify-content:start;
+}
+.row>span,.row>button:not(:first-child) {
+  font:13px/1.6 ui-monospace,monospace;
+  display:grid;
+  place-items:center;
+  border-radius:4px;
+}
+.row>span {
+  color:var(--muted);
+}
+.row span:first-child {
+  font-family:inherit;
+  justify-items:start;
+}
+.row button:not(:first-child):hover {
+  outline:2px solid #d3fff6;
+}
+.v0 {
+  background:#1b2b3f;
+  color:#889bae;
+}
+.v1 {
+  background:#15484d;
+  color:#ace3de;
+}
+.v2 {
+  background:#187e78;
+  color:#ecffff;
+}
+.v3 {
+  background:#53dfbb;
+  color:#062d2b;
+}
+.legend,.legend>div {
+  gap:5px;
+  font-size:.79rem;
+  color:var(--muted);
+}
+.legend b {
+  width:13px;
+  height:11px;
+  border-radius:2px;
+}
+#cycle {
+  margin-left:auto;
+  color:var(--muted);
+}
+#cycle:hover {
+  color:var(--mint);
+}
+.duo {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:13px;
+  margin:17px 0 13px;
+}
+.duo>div+div {
+  border-left:1px solid #304155;
+  padding-left:13px;
+}
+.duo b {
+  color:#76baff;
+  font-size:1.02rem;
+}
+.duo>div+div b {
+  color:#c1a3ff;
+}
+.duo p,.compare .hint {
+  font-size:.93rem;
+  line-height:1.65;
+  color:#ccd7e6;
+  margin-top:5px;
+}
+.hint {
+  background:#182a3c;
+  padding:11px 13px;
+  border-radius:9px;
+  color:#cedaea;
+}
+.hint strong {
+  color:#ffca75;
+  font-weight:500;
+  margin-right:6px;
+}
+.pairtile {
+  min-height:215px;
+  padding-bottom:16px;
+}
+.pairtile .hint {
+  font-size:.91rem;
+}
+.pairtile .duo {
+  flex:1;
+  margin-top:12px;
+}
+.empty {
+  grid-column:1/-1;
+  padding:55px 20px;
+  color:var(--muted);
+  text-align:center;
+}
+.empty button {
+  display:flex;
+  margin:15px auto;
+  color:var(--mint);
+}

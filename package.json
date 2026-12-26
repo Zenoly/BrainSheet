@@ -1,0 +1,16 @@
+{
+  "name": "brainsheet",
+  "version": "2.0.0",
+  "private": true,
+  "description": "同等学力离散数学备考看板",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "imports": { "#app/*": "./src/*.js" },
+  "scripts": {
+    "start": "node scripts/server.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "check": "npm test && npm run build",
+    "smoke": "node scripts/smoke.mjs"
+  }
+}

@@ -1,0 +1,76 @@
+main {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) clamp(310px,24.7vw,420px);
+  gap:20px;
+  padding-block:23px;
+}
+.lead {
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+}
+.toolbar,.top,.bottom,.legend {
+  justify-content:space-between;
+}
+.title {
+  gap:10px;
+}
+h1 {
+  font-size:1.34rem;
+}
+h2 {
+  font-size:1.1rem;
+}
+.title small {
+  font-size:.9rem;
+  color:var(--muted);
+  font-weight:400;
+}
+.control {
+  gap:8px;
+}
+.control button,.control select,#filters button,.tags button {
+  border:1px solid #293d51;
+  background:#122132;
+  border-radius:8px;
+  height:36px;
+  padding:0 12px;
+  font-size:.88rem;
+}
+.control select {
+  appearance:none;
+  background:#122132 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%239aacbf' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center;
+  padding-right:28px;
+}
+#play {
+  border-color:transparent;
+  background:none;
+  padding:0 3px;
+  font-variant-numeric:tabular-nums;
+  color:var(--mint);
+}
+#shuffle,.ask button {
+  background:var(--mint);
+  border:0;
+  color:#03271f;
+  font-weight:600;
+}
+#shuffle:hover,.ask button:hover {
+  background:#8cf3d8;
+}
+#filters {
+  gap:8px;
+  margin:15px 0 17px;
+  flex-wrap:wrap;
+}
+#filters button {
+  color:#b0c1d2;
+  background:transparent;
+  border-color:transparent;
+  padding:0 15px;
+}
+#filters .active,#filters button:hover {
+  background:#123936;
+  color:#61edcc;
+  border-color:#22554f;
+}

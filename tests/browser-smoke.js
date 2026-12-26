@@ -1,0 +1,71 @@
+// 仅注入单独的冒烟测试页面。恢复运行前的本机收藏。
+{
+  let passed = 0
+  const one = selector => {
+    const node = document.querySelector(selector)
+    if (!node) throw new Error('找不到 ' + selector)
+    return node
+  }
+  const check = (condition, label) => {
+    if (!condition) throw new Error(label)
+    passed++
+  }
+  const click = selector => one(selector).click()
+  const cards = () => [...document.querySelectorAll('#grid h3')].map(node => node.textContent)
+  const output = document.createElement('pre')
+  document.body.prepend(output)
+  const key = 'brainsheet-v2'
+  const previous = localStorage.getItem(key)
+  try {
+    check(cards().length === 6 && cards()[0] === '交集','首屏卡片')
+    click('#play')
+    check(one('#play').textContent.includes('已暂停'),'暂停')
+    click('#shuffle')
+    check(!cards().includes('交集'),'换批')
+    click('[data-ch="relations"]')
+    check(one('#count').textContent.includes('8 个考点'),'章节筛选')
+    check(document.querySelectorAll('#heat [data-year]').length === 40,'热力图')
+    const save = '#grid [data-save="antisymmetry"]'
+    if (one(save).getAttribute('aria-pressed') === 'true') click(save)
+    click(save)
+    check(JSON.parse(localStorage.getItem(key)).includes('antisymmetry'),'收藏持久化')
+    click('#heat [data-open="antisymmetry"][data-year="2023"]')
+    check(one('#detail').open && one('#inside').textContent.includes('涉及 3 题'),'热力图详情')
+    click('#inside [data-ai]')
+    const ask = query => {
+      one('#question').value = query
+      one('#ask').requestSubmit()
+      return one('#result').textContent
+    }
+    check(ask('和对称性有什么区别？').includes('恒等关系'),'自然语言')
+    check(ask('R={(1,2),(2,1)}').includes('不满足反对称性'),'反例')
+    check(ask('R={(1,2),(2,)}').includes('请提供完整'),'残缺输入')
+    check(ask('R={(1,1),(1,2)}').startsWith('满足'),'正例')
+    click('#close')
+    click('nav [data-mode="saved"]')
+    check(cards().includes('反对称性'),'收藏页')
+    click(save)
+    check(!cards().includes('反对称性'),'取消收藏')
+    click('nav [data-mode="pairs"]')
+    check(document.querySelectorAll('.pairtile').length === 8,'辨析')
+    const before = one('#compare').textContent
+    click('#cycle')
+    check(before !== one('#compare').textContent,'侧栏切换')
+    click('[data-ch="graphs"]')
+    check(document.querySelectorAll('.pairtile').length === 2,'章节辨析')
+    click('nav [data-mode="board"]')
+    const interval = one('#interval')
+    interval.value = '10'
+    interval.dispatchEvent(new Event('change'))
+    check(one('#play').textContent.includes('10s'),'轮换重设')
+    output.textContent = 'PASS ' + passed + ' 项浏览器检查'
+    output.dataset.status = 'passed'
+  } catch (error) {
+    output.textContent = 'FAIL ' + error.message
+    output.dataset.status = 'failed'
+    throw error
+  } finally {
+    if (previous === null) localStorage.removeItem(key)
+    else localStorage.setItem(key,previous)
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "chapters": [
+    {
+      "id": "logic",
+      "name": "数理逻辑"
+    },
+    {
+      "id": "sets",
+      "name": "集合与函数"
+    },
+    {
+      "id": "relations",
+      "name": "二元关系"
+    },
+    {
+      "id": "graphs",
+      "name": "图论"
+    }
+  ],
+  "opening": [
+    "intersection",
+    "contrapositive",
+    "tree",
+    "antisymmetry",
+    "injection",
+    "handshake"
+  ],
+  "defaultPair": "symmetry-antisymmetry"
+}

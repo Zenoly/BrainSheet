@@ -1,0 +1,38 @@
+import { readdirSync, mkdirSync, writeFileSync } from 'node:fs'
+import { pathToFileURL } from 'node:url'
+import { read, root, loadData } from './data.mjs'
+
+const styles = ['base','layout','toolbar','cards','panels','dialog','responsive']
+
+// 源文件为原生 ESM。离线页通过 import map 内嵌同一份模块，无需下载运行库。
+export function buildPage({ smoke = false } = {}) {
+  const imports = {}
+  const files = readdirSync(new URL('src/',root), { recursive:true })
+    .filter(f => f.endsWith('.js')).map(f => f.replaceAll('\\','/')).sort()
+  for (const file of files) {
+    const key = '#app/' + file.slice(0,-3)
+    imports[key] = 'data:text/javascript;base64,' + Buffer.from(read('src/'+file)).toString('base64')
+  }
+  const css = styles.map(name => read('src/styles/'+name+'.css')).join('\n')
+  const json = JSON.stringify(loadData()).replaceAll('<','\\u003c')
+  const scripts = [
+    '<script type="importmap">' + JSON.stringify({imports}) + '</script>',
+    '<script type="application/json" id="catalog">' + json + '</script>',
+    '<script type="module">',
+    "import { mount } from '#app/core/app'",
+    "mount(JSON.parse(document.getElementById('catalog').textContent))",
+    smoke ? read('tests/browser-smoke.js') : '',
+    '</script>'
+  ]
+  return read('src/components/shell.html')
+    .replace('<!-- STYLES -->', () => '<style>\n'+css+'</style>')
+    .replace('<!-- MODULES -->', () => scripts.join('\n'))
+}
+
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  const out = new URL('dist/',root)
+  const page = buildPage()
+  mkdirSync(out,{recursive:true})
+  writeFileSync(new URL('index.html',out),page)
+  console.log('已生成 dist/index.html，可直接双击打开。')
+}

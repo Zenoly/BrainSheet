@@ -1,0 +1,52 @@
+:root {
+  color-scheme:dark;
+  --mint:#50e5c2;
+  --line:#233749;
+  --base:#0a121e;
+  --panel:#111e2d;
+  --text:#f0f5fc;
+  --muted:#9aacbf;
+  --accent:var(--mint);
+  font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  background:var(--base);
+  color:var(--text);
+}
+
+* {
+  box-sizing:border-box;
+}
+body,h1,h2,h3,p {
+  margin:0;
+}
+button,select,input {
+  font:inherit;
+  color:inherit;
+}
+button,select {
+  background:none;
+  border:none;
+  padding:0;
+  cursor:pointer;
+  white-space:nowrap;
+}
+button,[data-icon] {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+}
+button {
+  font-size:.9rem;
+  transition:background .15s,color .15s;
+}
+button:hover {
+  color:var(--mint);
+}
+button:focus-visible,select:focus-visible,input:focus-visible {
+  outline:2px solid var(--mint);
+  outline-offset:2px;
+}
+svg {
+  vertical-align:middle;
+  flex-shrink:0;
+}

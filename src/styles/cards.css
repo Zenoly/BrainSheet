@@ -1,0 +1,107 @@
+#grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:15px;
+  flex:1;
+  align-content:start;
+  grid-auto-rows:1fr;
+}
+.panel,.tile,.empty,dialog {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:15px;
+}
+.tile {
+  position:relative;
+  min-height:clamp(284px,calc((100svh - 247px)/2),460px);
+  padding:16px 18px 0;
+  display:flex;
+  flex-direction:column;
+  transition:border-color .18s;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 4%,var(--panel)),var(--panel) 47%);
+}
+.tile:hover {
+  border-color:color-mix(in srgb,var(--accent) 50%,var(--line));
+}
+.top {
+  margin-bottom:8px;
+}
+.ch {
+  display:inline-flex;
+  align-items:center;
+  color:var(--accent);
+  font-size:.86rem;
+  gap:6px;
+}
+.icon,.save {
+  color:var(--muted);
+  width:32px;
+  height:32px;
+  border-radius:7px;
+}
+.save {
+  margin-right:-5px;
+  z-index:1;
+}
+.save:hover,.icon:hover {
+  background:#23354a;
+}
+.save.yes {
+  color:#ffce69;
+}
+.tile h3 button,.tile h3 {
+  font-size:clamp(1.17rem,1.46vw,1.6rem);
+  font-weight:650;
+  white-space:normal;
+  text-align:left;
+}
+.tile h3 button:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:14px;
+}
+.tile p {
+  color:#c4d1e1;
+  font-size:1rem;
+  line-height:1.65;
+  margin:6px 0 7px;
+}
+.art {
+  flex:1;
+  min-height:94px;
+  display:grid;
+  place-items:center;
+  color:var(--accent);
+  padding:6px 0 10px;
+  pointer-events:none;
+}
+.art svg {
+  width:100%;
+  max-height:clamp(86px,11.4vh,144px);
+  overflow:visible;
+}
+.formula {
+  font:italic clamp(1.12rem,1.48vw,1.58rem)/1.6 Georgia,"Times New Roman",serif;
+  text-align:center;
+  text-wrap:balance;
+  color:var(--accent);
+}
+.bottom {
+  border-top:1px solid var(--line);
+  height:48px;
+}
+.bottom button {
+  z-index:1;
+  color:#a9bed2;
+  min-height:35px;
+}
+.bottom button:first-child {
+  color:var(--mint);
+}
+.bottom button:hover {
+  color:white;
+}
+.top,.bottom,.title {
+  flex-shrink:0;
+}

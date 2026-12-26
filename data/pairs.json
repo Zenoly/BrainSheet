@@ -1,0 +1,74 @@
+[
+  {
+    "id": "converse-negation",
+    "chapter": "logic",
+    "left": "converse",
+    "right": "contrapositive",
+    "leftNote": "交换条件和结论。",
+    "rightNote": "交换后再分别否定。",
+    "tip": "只有逆否命题一定与原命题等值。"
+  },
+  {
+    "id": "quantifiers",
+    "chapter": "logic",
+    "left": "universal",
+    "right": "existential",
+    "leftNote": "每一个对象都满足。",
+    "rightNote": "至少有一个对象满足。",
+    "tip": "否定量词时，量词互换，里面的命题也要否定。"
+  },
+  {
+    "id": "intersection-union",
+    "chapter": "sets",
+    "left": "intersection",
+    "right": "union",
+    "leftNote": "同时属于两个集合。",
+    "rightNote": "至少属于一个集合。",
+    "tip": "两个集合的公共元素，在并集中也只计一次。"
+  },
+  {
+    "id": "injection-surjection",
+    "chapter": "sets",
+    "left": "injection",
+    "right": "surjection",
+    "leftNote": "不同输入不能映到同一输出。",
+    "rightNote": "目标集合中每个元素都能被映到。",
+    "tip": "单射看是否重复，满射看是否遗漏。"
+  },
+  {
+    "id": "symmetry-antisymmetry",
+    "chapter": "relations",
+    "left": "symmetry",
+    "right": "antisymmetry",
+    "leftNote": "有正向关系，就要有反向关系。",
+    "rightNote": "不同元素之间不能同时存在双向关系。",
+    "tip": "恒等关系同时满足两者。反对称并非对称的否定。"
+  },
+  {
+    "id": "equivalence-order",
+    "chapter": "relations",
+    "left": "equivalence",
+    "right": "partial-order",
+    "leftNote": "自反、对称、传递，用来分类。",
+    "rightNote": "自反、反对称、传递，用来比较。",
+    "tip": "两者都要求自反、传递。偏序允许元素不可比。"
+  },
+  {
+    "id": "euler-hamilton",
+    "chapter": "graphs",
+    "left": "euler-circuit",
+    "right": "hamilton-cycle",
+    "leftNote": "每条边恰好走一次并回到起点。",
+    "rightNote": "每个顶点恰好访问一次后回到起点。",
+    "tip": "欧拉看边，哈密顿看点。两者都要回到起点。"
+  },
+  {
+    "id": "tree-spanning",
+    "chapter": "graphs",
+    "left": "tree",
+    "right": "spanning-tree",
+    "leftNote": "连通且无环的无向图。",
+    "rightNote": "包含原图全部顶点的树形子图。",
+    "tip": "生成树要对照原图核查顶点与边，不能另加新边。"
+  }
+]

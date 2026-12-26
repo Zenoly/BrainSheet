@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BrainSheet · 离散数学</title>
+<!-- STYLES -->
+</head>
+<body>
+<header>
+<div class="bar">
+<div class="brand">
+<svg viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true">
+<circle cx="20" cy="20" r="17" stroke="currentColor" stroke-width="2.5" stroke-dasharray="87 20" transform="rotate(-31 20 20)"/>
+<circle cx="20" cy="20" r="10" stroke="currentColor" stroke-width="2.5" stroke-dasharray="49 14" transform="rotate(-26 20 20)"/>
+<path d="M20 20 34 6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+<circle cx="20" cy="20" r="3.7" fill="currentColor"/></svg>BrainSheet</div>
+<div class="subject">同等学力<span>/</span>离散数学</div>
+<nav id="nav">
+<button data-mode="board" class="on">知识看板</button>
+<button data-mode="pairs">易混辨析</button>
+<button data-mode="saved">我的收藏 <b id="num">0</b></button>
+</nav>
+<div class="live">
+<i></i>
+<time id="time"></time>
+<button class="icon" id="full" title="切换全屏" aria-label="切换全屏" data-icon="full"></button></div>
+</div>
+</header>
+<main>
+<section class="lead">
+<div class="toolbar">
+<div class="title">
+<span data-icon="grid"></span>
+<h1 id="title">知识速览</h1>
+<small id="count"></small></div>
+<div class="control" id="control">
+<button id="play" title="暂停轮换"></button>
+<select aria-label="自动轮换间隔" id="interval">
+<option value="10">10 秒</option>
+<option value="30" selected>30 秒</option>
+<option value="60">1 分钟</option>
+<option value="300">5 分钟</option>
+<option value="900">15 分钟</option></select>
+<button id="shuffle">
+<span data-icon="shuffle"></span>换一批</button></div></div>
+<div id="filters"></div>
+<div id="grid"></div>
+</section>
+<aside>
+<section class="panel heat">
+<div class="title">
+<span data-icon="chart"></span>
+<h2>考频热力图</h2>
+<span class="badge">模拟数据</span></div>
+<div id="heat"></div>
+<div class="legend">
+<span>每年涉及题数</span>
+<div>少 <b class="v0"></b>
+<b class="v1"></b>
+<b class="v2"></b>
+<b class="v3"></b> 多</div></div>
+</section>
+<section class="panel compare">
+<div class="title">
+<span data-icon="layers"></span>
+<h2>易混速辨</h2>
+<button id="cycle">
+<span data-icon="change"></span>换一组</button></div>
+<div id="compare"></div>
+</section>
+</aside>
+</main>
+<dialog id="detail">
+<div id="inside"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<!-- MODULES -->
+</body>
+</html>
