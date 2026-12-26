@@ -21,9 +21,10 @@ export function createCoach(db, progress, paint, {
     const ready = initialComplete(exercises,records)
     const state = {
       busy, error, offline:progress.offline, profile, sample:exercises.length === 1,
+      total:exercises.length,
       recommendations:ready && profile ? recommend?.(profile,db.frequency,time) : undefined,
       questions:available.map(q => ({
-        id:q.id, stage:q.stage, title:db.byId.get(q.topicId).title,
+        id:q.id, topicId:q.topicId, stage:q.stage, title:db.byId.get(q.topicId).title,
         submitted:recordFor(q)?.submittedAt != null
       })),
       pending:exercises.filter(q => q.stage === 'retest' && !available.includes(q))
@@ -35,7 +36,7 @@ export function createCoach(db, progress, paint, {
       const maxHint = record?.maxHint ?? 0
       const submitted = record?.submittedAt != null
       state.question = {
-        id, topicId:question.topicId, title:db.byId.get(question.topicId).title,
+        id, topicId:question.topicId, stage:question.stage, title:db.byId.get(question.topicId).title,
         relation, submitted, maxHint, submittedAt:record?.submittedAt,
         options:options.map(({id,text}) => ({id,text})),
         selected:record?.optionId ?? selected,
@@ -63,6 +64,7 @@ export function createCoach(db, progress, paint, {
         records = await progress.loadProgress()
         const available = exercises.filter(q => isAvailable(q,exercises,records,now()))
         current = (available.find(q => recordFor(q)?.submittedAt === null) ??
+          available.find(q => q.stage === 'retest' && !recordFor(q)) ??
           available.find(q => !recordFor(q)) ?? available[0])?.id
         selected = null
       }
