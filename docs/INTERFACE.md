@@ -77,12 +77,13 @@ const result = answer(db, 'antisymmetry', 'R={(1,2),(2,1)}')
 
 `buildPage({smoke:false})` 返回完整 HTML 文本。开启 smoke 后额外注入 tests/browser-smoke.js。页面顶部的 pre 以 data-status=passed 或 failed 报告结果。常规产物不含该脚本。开发服务提供 /、/index.html 和 /smoke，不向外暴露本地目录。
 
-<a id="coach"></a>
-## 5　能力训练（M5、M6）
+<a id="coach" name="coach"></a>
+
+## 5　能力训练（M1–M6）
 
 ### 题库与构建（C、A）
 
-`data/exercises.json` 是数组。当前提供对称性初测 `sym-missing-back` 作为联调样例，C 在同一文件补齐其余八题。练习与正式考点分开计数，考频仍只读 `data/exams/frequency.json`。
+`data/exercises.json` 是数组。当前提供对称性初测 `sym-missing-back` 作为联调样例，C 依据[九题底稿](tasks/exercise-source.json)在同一文件补齐其余八题，运行时不引用底稿。练习与正式考点分开计数，考频仍只读 `data/exams/frequency.json`。
 
 - `id` 为全库唯一的英文小写字母开头的稳定 ID，后续可含小写字母、数字或短横线。更换题目版本需换 ID。旧版本进度保留在存储中，读取到页面时过滤。
 - `topicId` 引用带关系检验能力的考点。`stage` 用 `initial`、`variant`、`retest` 分别表示初测、变式、复测。每个考点同阶段至多一题。
@@ -113,6 +114,8 @@ await saveProgress({questionId:'sym-missing-back', maxHint:0, optionId:'B'})
 
 ### 页面与计算（B、D、E）
 
+见[画像和推荐字段约定](COACH-PARALLEL.md#contract)及 [A 的接线示例](COACH-PARALLEL.md#integration)。以下描述为当前单题版已支持的调用方式。
+
 A 的 `createCoach(db,progress,paint,services)` 管理选择、忙碌、锁定、重试及恢复。B 可替换 `src/components/coach.js` 中的 `paintCoach(state)` 和已登记的 `src/styles/coach.css`。保留 `#coach` 弹窗、`#coach-body` 容器，关闭弹窗不重置看板。按钮由 `app.js` 委托给 `dispatch(action,value)`。
 
 | 按钮 data-coach | data-value | 行为 |
@@ -123,9 +126,9 @@ A 的 `createCoach(db,progress,paint,services)` 管理选择、忙碌、锁定�
 | hint / submit | 无 | 请求下一级提示或保存首答，成功后才显示提示或解析 |
 | retry | 无 | 重试原请求，发生冲突时重读 |
 
-`state` 含 `busy,error,offline,sample,questions,question,pending,profile,recommendations`。列表 `questions` 仅包含可打开的题，`pending` 按考点给出 `{topicId,due}`。当前题可能为空，有题时提供题目 ID、考点 ID、标题、关系、选项 ID 与文字、`selected,submitted,submittedAt,maxHint,canHint,hint`。只有提交成功后才提供 `solution,result`。B 在忙碌或失败时禁用答题操作，允许关闭和失败重试。
+`state` 含 `busy,error,offline,sample,questions,question,pending,profile,recommendations`。列表 `questions` 仅包含可打开的题，每项为 `{id,stage,title,submitted}`。当前题的阶段通过 id 在列表中查找。`pending` 按考点给出 `{topicId,due}`。当前题可能为空，有题时提供题目 ID、考点 ID、标题、关系、选项 ID 与文字、`selected,submitted,submittedAt,maxHint,canHint,hint`。只有提交成功后才提供 `solution,result`。B 在忙碌或失败时禁用答题操作，允许关闭和失败重试。
 
-后续在 `mount(data,services)` 注入 D 的 `grade(question,optionId)`、`getHint(question,level)`、`buildProfile(records)` 和 E 的 `recommend(profile,frequency,now)`。前两者分别返回含 `feedback` 的结果和提示文本，画像函数可在组装时绑定题库。推荐仅在初测全部提交后调用，接收原始模拟考频对象和毫秒时间戳。E 单独维护 `src/core/priority.js`。当前样例仅展示已选项和题库解析，未接入这些业务实现。原 `answer` 保持同步。
+后续在 `mount(data,services)` 注入 D 的 `grade(question,optionId)`、`getHint(question,level)`、`buildProfile(records)` 和 E 的 `recommend(profile,frequency,now)`。前两者分别返回含 `feedback` 的结果和提示文本。D 导出 `createProfileBuilder(exercises)`，A 调用它获取只接收 records 的画像函数。推荐仅在初测全部提交后调用，接收原始模拟考频对象和毫秒时间戳。E 单独维护 `src/core/priority.js`。当前样例仅展示已选项和题库解析，未接入这些业务实现。原 `answer` 保持同步。
 
 ### 复验（E）
 

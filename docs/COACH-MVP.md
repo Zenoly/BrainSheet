@@ -4,6 +4,8 @@
 
 当前进度为 A 的单题联调版。打开“能力训练”可用对称性初测样例验证保存与恢复。B 的正式视图、C 的完整九题、D 的判分和画像、E 的推荐与验收仍待接入。字段和联调方法见[接口说明](INTERFACE.md#coach)。
 
+[领取 B、C、D、E 并行任务与 Codex 提示词](COACH-PARALLEL.md)，内含文件边界、拟接入的画像和推荐数据结构、演示样例及 A 的合并清单。
+
 ## 当天交付
 
 一名本地匿名考生先独立做三题，查看能力图，按推荐选择薄弱项，在教练帮助下完成一道变式题。回到首页后能看到变化。重启服务后，首次选择、提示级别、结果和复测时间仍可查。
@@ -27,17 +29,17 @@
 
 | 人员与范围 | 上午 09:30–12:00 | 下午 13:00–16:00 | 验收与交接 |
 |---|---|---|---|
-| A 产品与集成，scripts、src/core | A1 在现有 server.mjs 增加两个接口，创建数据库和表。A2 用一条样例跑通读写 | A3 接入页面操作、存储适配与恢复。登记样式、题库构建，更新接口说明 | 交给 E 验证重启、重复提交和写入失败。负责最终构建 |
-| B 前端，src/components、src/styles | B1 保留原看板，新增训练入口。B2 用样例搭建题目、提交和反馈区 | B3 同一页面切换画像、推荐、教练和报告，连接 A 的操作协议 | 演示 390px 和 1366px 布局，检查禁用、失败重试与返回位置 |
-| C 内容，data、src/content | C1 09:30 前共享一题。C2 把现有题表转为有稳定 ID 的 9 道 JSON 练习，检查答案与错选反馈 | C3 给 3 道变式各写四级提示，共 12 条。为 9 题各写一套思路，与 D 交叉复核 | 交给 B、D、E 共用。检查 18 条错选反馈、题目与考点关联、模拟标识 |
-| D 教练，src/ai | D1 实现判分与错误反馈，复用 verify 验证关系结论。D2 产出答题状态变化样例 | D3 实现提示递进、训练得分和画像汇总，处理初测、变式、复测三阶段 | 给 A、B 返回可显示状态，给 E 提供无效选项、提示后正确、独立正确测试 |
-| E 推荐与验收，tests 及约定的 src/core/priority.js | E1 与 A 确认单独文件边界，独立实现排序和理由。E2 预约试用者、准备验收数据 | E3 测推荐、到期边界、SQLite 重启与离线回归。15:00 主持全流程联调 | 16:00 后主持试用，记录耗时、误操作和未测项。无真实反馈时明确标注 |
+| [A 产品与集成](tasks/A-core.md)，scripts、src/core（priority.js 除外） | A1、A2 已完成进度接口、建库建表与单题读写。复核重启恢复 | A3 的页面操作、存储适配、样式和题库构建已就绪。接入 D、E 的函数，和 B 核对首页更新 | 交给 E 验证重启、重复提交和写入失败。负责最终构建 |
+| [B 前端](tasks/B-ui.md)，src/components、src/styles | B1 保留原看板，复用 A 已提供的训练入口。B2 用样例搭建题目、提交和反馈区 | B3 同一页面切换画像、推荐、教练和报告，连接 A 的操作协议 | 演示 390px 和 1366px 布局，检查禁用、失败重试与返回位置 |
+| [C 内容](tasks/C-content.md)，data、src/content | C1 09:30 前核对 A 已共享的首题。C2 按底稿完成有稳定 ID 的 9 道 JSON 练习，检查答案与错选反馈 | C3 给 3 道变式各写四级提示，共 12 条。为 9 题各写一套思路，与 D 交叉复核 | 交给 B、D、E 共用。检查 18 条错选反馈、题目与考点关联、模拟标识 |
+| [D 教练](tasks/D-ai.md)，src/ai | D1 实现判分与错误反馈，复用 verify 验证关系结论。D2 产出答题状态变化样例 | D3 实现提示递进、训练得分和画像汇总，处理初测、变式、复测三阶段 | 给 A、B 返回可显示状态，给 E 提供无效选项、提示后正确、独立正确测试 |
+| [E 推荐与验收](tasks/E-qa.md)，tests 及约定的 src/core/priority.js | E1 在约定的 priority.js 独立实现排序和理由。E2 预约试用者、准备验收数据 | E3 测推荐、到期边界、SQLite 重启与离线回归。15:00 主持全流程联调 | 16:00 后主持试用，记录耗时、误操作和未测项。无真实反馈时明确标注 |
 
 ## 09:30 冻结的接口
 
 - 运行环境统一 Node.js 24，五人和 CI 使用 [`.nvmrc`](../.nvmrc) 指定的同一补丁版本。以 `node -v` 和 `node -e "require('node:sqlite')"` 实测，`npm run env:check` 自动检查两项。复用 `npm start` 与本机端口 8010。保留原有 `/`、`/index.html` 和 `/smoke`。
-- C 提供 `data/exercises.json`。每题含 `id, topicId, stage, relation, options, correctOptionId, hints, solution`。选项含稳定 ID、文本及错选反馈。初测和复测的 hints 为空。原始 CSV 在被 Git 忽略的 local/，必须共享审校后的 JSON。
-- A 提供 `loadProgress()`、`saveProgress(record)`。B 仅渲染并发送 `data-*` 操作。D 提供 `grade(question, optionId)`、`getHint(question, level)`、`buildProfile(records)`。E 提供 `recommend(profile, frequency, now)`。D、E 的纯函数可在浏览器和 Node 测试中共用。保留现有同步 answer 接口。
+- C 提供 `data/exercises.json`。每题含 `id, topicId, stage, relation, options, correctOptionId, hints, solution`。选项含稳定 ID、文本及错选反馈。初测和复测的 hints 为空。[九题审校底稿](tasks/exercise-source.json)已随任务卡提供。原始 CSV 留在本地，正式题库由 C 补齐提示和思路后交付。
+- A 的 `createProgress(exercises)` 返回 `loadProgress()`、`saveProgress(record)`。B 仅渲染并发送 `data-*` 操作。D 提供 `grade(question, optionId)`、`getHint(question, level)`，并通过 `createProfileBuilder(exercises)` 绑定题库得到 `buildProfile(records)`。E 提供 `recommend(profile, frequency, now)`。D、E 的纯函数可在浏览器和 Node 测试中共用。保留现有同步 answer 接口。
 - 训练状态按题目 ID 恢复。提示时即保存最高级别，提交后锁定本题。只在保存成功后进入下一步。展示进度可从已提交记录推导。
 
 ## SQLite 仅存学习进度

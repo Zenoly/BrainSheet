@@ -10,6 +10,20 @@
 
 **能力训练（A 联调版）**　从顶栏进入，当前仅开放一道对称性初测样例。选择答案或“不会”后提交，首次提交锁定，重新打开可查看选择、提交时间和解析。完整九题、教练、画像与推荐的分工见[《会了吗》一天 MVP 研发任务书](docs/COACH-MVP.md)。
 
+## 领取一天 MVP 任务
+
+先按[协作指南](CONTRIBUTING.md)同步最新 `main` 并创建角色分支。打开下方任务卡，将其中的完整提示词复制给 Codex。四个分支可以从 A 的单题基线独立开工。
+
+| 任务卡与 Codex 提示词 | 主要修改范围 | 本轮交付 |
+| --- | --- | --- |
+| [B 训练界面](docs/tasks/B-ui.md) | `src/components/`、`src/styles/` | 初测、画像、推荐、教练和报告 |
+| [C 九题内容](docs/tasks/C-content.md) | `data/exercises.json` | 用[九题底稿](docs/tasks/exercise-source.json)补全练习、错因、提示和解析 |
+| [D 判分与画像](docs/tasks/D-ai.md) | `src/ai/coach.js` | 判分、提示、训练得分和复测状态 |
+| [E 推荐与验收](docs/tasks/E-qa.md) | `src/core/priority.js`、`tests/` | 排序、复测优先、回归与试用 |
+| [A 产品与集成](docs/tasks/A-core.md) | `scripts/`、核心与公共接口 | 接入各模块、核对首页恢复和离线包 |
+
+[任务总表和时间安排](docs/TASKS.md) · [一天 MVP 研发任务书](docs/COACH-MVP.md) · [并行开发与接口样例](docs/COACH-PARALLEL.md) · [Codex 开发约定](AGENTS.md)
+
 ## 先运行
 
 - 收到完整交付 ZIP 后，解压并双击 `dist/index.html`。建议用近期桌面 Chrome 或 Edge。打开后看到“交集、逆否命题、树”等六张卡片即可开始。
@@ -36,29 +50,19 @@ npm start
 | `npm run check` | 依次运行测试和构建，提交前使用 |
 | `npm run smoke` | 启动本机 Chrome 检查离线交互，浏览器路径见[测试说明](docs/TESTING.md) |
 
-构建物仅随本次 ZIP 提供，Git 忽略 `dist/`，避免五人反复合并同一个自动生成的大文件。每次演示前从目标提交重新构建。开发时请修改 `src/` 和 `data/`。
-
-## 五人从哪里开始
-
-| 角色 | 主责路径 | 领取工作 |
-| --- | --- | --- |
-| A 产品与集成 | `src/core/`、`scripts/`、根配置 | [A 任务卡](docs/tasks/A-core.md) |
-| B 看板前端 | `src/components/`、`src/styles/` | [B 任务卡](docs/tasks/B-ui.md) |
-| C 内容与考频 | `data/`、`src/content/` | [C 任务卡](docs/tasks/C-content.md) |
-| D AI 与判定 | `src/ai/` | [D 任务卡](docs/tasks/D-ai.md) |
-| E 测试与试用 | `tests/`、`.github/` | [E 任务卡](docs/tasks/E-qa.md) |
-
-首次建仓请读 [GitHub 操作与合并约定](CONTRIBUTING.md)。组员从 [当天时间表](docs/TASKS.md) 选择自己的任务卡。使用 AI 编程助手时先读 [AGENTS.md](AGENTS.md)。
+从源码运行 `npm run build` 生成离线文件。Git 忽略 `dist/`，避免五人反复合并同一个自动生成的大文件。每次演示前从目标提交重新构建。开发时请修改 `src/` 和 `data/`。
 
 ## 文档导航
 
 - [产品需求与验收标准](docs/PRD.md)　涵盖正常路径、缺失输入和范围边界。
 - [模块架构与 V1 迁移](docs/ARCHITECTURE.md)　说明依赖方向与离线构建。
 - [接口和数据约定](docs/INTERFACE.md)　修改字段、事件或结果类型前先核对。
-- [内容维护与真题核验](docs/DATA.md)　含考点清单、添加步骤和题数口径。
-- [测试与发布检查](docs/TESTING.md)　含手工回归、错误复现和交接标准。
+- [训练题库与考频口径](docs/DATA.md)　含考点清单、添加步骤和题数口径。
+- [测试与发布检查](docs/TESTING.md)　含训练、进度与看板回归及交接标准。
 - [课堂演示脚本](docs/DEMO.md)　安排五人发言、两分钟实操和备用方案。
 
 ## 30 秒试用
+
+点击“能力训练”，选择一个选项或“不会”并提交。关闭窗口后重新打开，确认原选择和提交时间保留。样例采用单人单轮规则，试用请使用临时数据库或独立浏览器配置。
 
 选择“二元关系”，在右侧找到“反对称性”的 2023 年色块，打开后收藏。点击 AI 解析并输入 `R={(1,2),(2,1)}`，找出反例。删除最后一个数字再提交，应收到格式提示。收藏只存于本地浏览器，地址、浏览器或设备改变时可能无法沿用。

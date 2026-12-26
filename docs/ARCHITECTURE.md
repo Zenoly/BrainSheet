@@ -6,6 +6,12 @@
 
 训练由 `core/coach.js` 处理操作，`core/progress.js` 根据协议选择同源 HTTP 或离线存储。两者共用 `core/attempts.js` 的规则。仅 `scripts/progress.mjs` 引用 Node 内置 SQLite。题库随 HTML 发放，因此页面只控制答案的展示时机，不提供考试保密能力。详见[训练协议](INTERFACE.md#coach)。
 
+## 本轮接入顺序
+
+A 提供训练控制器和进度适配，B 替换 `paintCoach(state)` 的视图。C 将自编题底稿补齐后写入正式题库。D 在 `src/ai/coach.js` 提供判分、提示与画像，E 在 `src/core/priority.js` 提供推荐。后两者为待接入模块。A 在入口绑定题库、注入纯函数，详见[并行开发约定](COACH-PARALLEL.md#contract)和[接线示例](COACH-PARALLEL.md#integration)。
+
+## 原看板模块
+
 | V1 文件 | V2 路径 | 责任 |
 | --- | --- | --- |
 | app.js 中的事件和定时器 | src/core/app.js、board.js、storage.js | A 组装应用、处理状态、恢复收藏 |
