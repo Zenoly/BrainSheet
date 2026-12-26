@@ -4,7 +4,7 @@
 
 | 角色 | 09:30–12:00 独立完成 | 13:00–15:00 交给谁 | 建议分支 |
 | --- | --- | --- | --- |
-| [B 训练界面](tasks/B-ui.md) | 用现有单题入口跑选择、提交、重试和返回 | 给 A、E 演示画像、推荐、教练、报告及两种宽度 | `feature/coach-ui` |
+| [B 训练界面](tasks/B-ui.md) | 用现有训练入口跑选择、提交、重试和返回 | 给 A、E 演示画像、推荐、教练、报告及两种宽度 | `feature/coach-ui` |
 | [C 九题内容](tasks/C-content.md) | 保留首题，核对九题 ID、选项与答案 | 与 D 复核 18 条错选反馈、12 条提示、9 套思路，交 A、E | `feature/coach-content` |
 | [D 判分与画像](tasks/D-ai.md) | 用首题和测试数据交付判分、提示、三阶段记录样例 | 给 A、B、E 交付画像构造函数及状态变化测试 | `feature/coach-ai` |
 | [E 推荐与验收](tasks/E-qa.md) | 用约定画像和现有模拟考频实现排序，准备验收环境 | 给 A、B 交付推荐结果，15:00 主持联调 | `feature/coach-qa` |
@@ -18,16 +18,16 @@
 
 ## A 已提供什么
 
-- [进度与 DOM 协议](INTERFACE.md#coach)已实现。训练入口、`#coach`、`#coach-body`、样式登记、题库构建、保存及恢复可直接使用。当前 [题库](../data/exercises.json) 只有 `sym-missing-back`。初测样例选 B，提交后锁定。完整九题由 C 补齐。
-- [控制器](../src/core/coach.js)将 `state` 交给 `paintCoach(state)`。当前题是 `state.question`，阶段从 `state.questions.find(x => x.id === state.question?.id)?.stage` 获取。列表只含已开放的题，包括已提交可回看的题。刚打开时当前题可能为空。
+- [进度与 DOM 协议](INTERFACE.md#coach)已实现。训练入口、`#coach`、`#coach-body`、样式登记、题库构建、保存及恢复可直接使用。当前[题库](../data/exercises.json)已包含九题。保留首题 `sym-missing-back` 的进度和正确选项 B。
+- [控制器](../src/core/coach.js)将 `state` 交给 `paintCoach(state)`。当前题是 `state.question`，阶段从 `state.question?.stage` 获取。列表只含已开放的题，包括已提交可回看的题。刚打开时当前题可能为空。
 - [存储适配](../src/core/progress.js)提供 `createProgress(exercises)` 返回的异步方法。记录为 `{questionId,optionId,maxHint,submittedAt}`。仅请求提示时 `optionId` 和 `submittedAt` 均为 null。首次提交后时间为毫秒值。作答用选项 ID，明确放弃用 `skip`。服务端和离线版共用 [开放与锁定规则](../src/core/attempts.js)。
-- [入口](../src/core/app.js)接受 `mount(data,services)`，当前构建只调用 `mount(data)`。现阶段 `state.profile`、`state.recommendations`、`question.result` 可能缺失。先用测试替身验收本模块，合并后由 A 注入真实实现。
+- [入口](../src/core/app.js)接受 `mount(data,services)`，当前构建只调用 `mount(data)`。已默认注入 D 的三个函数。提交后有 `question.result`，`state.profile` 在读取和提交后重算。E 已接入，初测未完成时 `state.recommendations` 仍为空。
 
 <a id="contract" name="contract"></a>
 
 ## 本轮新增的协作约定
 
-以下字段是为并行开发补齐的约定，尚待 D、E 实现。B、D、E 以同一份结构写测试。函数全部同步，数据只读。
+以下为并行开发约定，D、E 已接入。B、D、E 以同一份结构写测试。函数全部同步，数据只读。
 
 | 交付方 | 接口 | 消费者 |
 | --- | --- | --- |
@@ -55,18 +55,18 @@ const row = {
 
 ## A 的合并与联调清单
 
-1. 先接 C 的九题并重启服务，再接 D 与 E 的独立模块，B 的兼容视图可单独合入。核对各分支未覆盖控制器、接口说明或他人测试。D、E 文件均就绪后，由 A 在 `src/core/app.js` 内组装，保留现有服务注入能力。下例是待实现的接线示意。
+1. A 已在 `src/core/app.js` 接入 C、D、E。修改题库后重启服务。下例中的 paint 同步更新训练页和首页推荐，services 可覆盖默认实现。
 
 ```js
 import { grade, getHint, createProfileBuilder } from '#app/ai/coach'
 import { recommend } from '#app/core/priority'
 
-// 在 mount 里创建 db 后，替换原 createCoach 调用
-const coach = createCoach(db, createProgress(db.exercises), paintCoach, {
+// mount 内的服务组装
+const coach = createCoach(db, createProgress(db.exercises), paint, {
   grade, getHint, buildProfile: createProfileBuilder(db.exercises), recommend, ...services
 })
 ```
 
-2. 当前首次打开训练才加载记录。A 与 B 核对首页摘要在保存后和刷新后都能恢复，需要时由 A 在挂载后调用控制器的 `dispatch('open')` 预读记录，弹窗仍由用户点击时打开。不可影响看板首屏或在读取失败时静默换存储。
-3. 15:00 由 E 主持。新库把对称性答对、反对称性和传递性答错，检查第三题提交前无推荐。传递性使用 P2 后刷新，再正确提交。核对 30 分、优先级 70、反对称性升至首位，关闭后看首页变化。再验证重启恢复、到期前后、复测失败、全对自主巩固和无题报告。
+2. 当前挂载时使用 `dispatch('open')` 预读进度，从顶栏或首页推荐进入 `#training` 独立训练页。B 更换视图时保留首页计数与刷新恢复。不可影响看板首屏或在读取失败时静默换存储。
+3. 15:00 由 E 主持。新库把对称性答对、反对称性和传递性答错，检查第三题提交前无推荐。传递性使用 P2 后刷新，再正确提交。核对 30 分、优先级 70、反对称性升至首位，返回看板后核对首页变化。再验证重启恢复、到期前后、复测失败、全对自主巩固和无题报告。
 4. 16:00 冻结功能。17:30 A、E 对同一提交执行 `npm run check`、`npm run smoke` 和本机、离线训练回归。18:00 交付构建物和验收摘要。SQLite 核心路径未通过时标受限。真实试用与真实隔日表现单列，未测如实记录。

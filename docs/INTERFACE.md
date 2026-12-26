@@ -83,7 +83,7 @@ const result = answer(db, 'antisymmetry', 'R={(1,2),(2,1)}')
 
 ### 题库与构建（C、A）
 
-`data/exercises.json` 是数组。当前提供对称性初测 `sym-missing-back` 作为联调样例，C 依据[九题底稿](tasks/exercise-source.json)在同一文件补齐其余八题，运行时不引用底稿。练习与正式考点分开计数，考频仍只读 `data/exams/frequency.json`。
+`data/exercises.json` 是数组。正式九题沿用[九题底稿](tasks/exercise-source.json)的稳定 ID 和选项，兼容首题 `sym-missing-back` 的历史进度，构建和运行时不引用底稿。练习与正式考点分开计数，考频仍只读 `data/exams/frequency.json`。
 
 - `id` 为全库唯一的英文小写字母开头的稳定 ID，后续可含小写字母、数字或短横线。更换题目版本需换 ID。旧版本进度保留在存储中，读取到页面时过滤。
 - `topicId` 引用带关系检验能力的考点。`stage` 用 `initial`、`variant`、`retest` 分别表示初测、变式、复测。每个考点同阶段至多一题。
@@ -114,21 +114,23 @@ await saveProgress({questionId:'sym-missing-back', maxHint:0, optionId:'B'})
 
 ### 页面与计算（B、D、E）
 
-见[画像和推荐字段约定](COACH-PARALLEL.md#contract)及 [A 的接线示例](COACH-PARALLEL.md#integration)。以下描述为当前单题版已支持的调用方式。
+见[画像和推荐字段约定](COACH-PARALLEL.md#contract)及 [A 的接线示例](COACH-PARALLEL.md#integration)。下表为当前九题版操作。首次挂载预读进度，不打开弹窗。
 
-A 的 `createCoach(db,progress,paint,services)` 管理选择、忙碌、锁定、重试及恢复。B 可替换 `src/components/coach.js` 中的 `paintCoach(state)` 和已登记的 `src/styles/coach.css`。保留 `#coach` 弹窗、`#coach-body` 容器，关闭弹窗不重置看板。按钮由 `app.js` 委托给 `dispatch(action,value)`。
+A 的 `createCoach(db,progress,paint,services)` 管理选择、忙碌、锁定、重试及恢复。B 可替换 `src/components/coach.js` 中的 `paintCoach(state)` 和已登记的 `src/styles/coach.css`。训练独立页面 `main#coach` 与 `main#dashboard` 互斥显示，顶栏共用。由 `app.js` 管理 `#training` 地址、历史、入口高亮和 `#coach-return`，返回时恢复原章节、批次、滚动位置与入口焦点。支持直接打开或刷新训练地址。答题区 `#coach-body` 的按钮由 `app.js` 委托给 `dispatch(action,value)`。
 
 | 按钮 data-coach | data-value | 行为 |
 | --- | --- | --- |
-| open | 无 | 打开并读取，优先恢复已请求提示的未提交题 |
-| question | questionId | 打开可用题或回看已提交题 |
+| open | 无 | 打开并读取，优先恢复已取提示的未交题，其次是到期未交复测，再取其他未交题 |
+| question | questionId | 打开可用题或回看已提交题。“下一题”沿用此操作，优先进入到期未交复测 |
 | choose | optionId 或 skip | 只更新选择 |
 | hint / submit | 无 | 请求下一级提示或保存首答，成功后才显示提示或解析 |
 | retry | 无 | 重试原请求，发生冲突时重读 |
 
-`state` 含 `busy,error,offline,sample,questions,question,pending,profile,recommendations`。列表 `questions` 仅包含可打开的题，每项为 `{id,stage,title,submitted}`。当前题的阶段通过 id 在列表中查找。`pending` 按考点给出 `{topicId,due}`。当前题可能为空，有题时提供题目 ID、考点 ID、标题、关系、选项 ID 与文字、`selected,submitted,submittedAt,maxHint,canHint,hint`。只有提交成功后才提供 `solution,result`。B 在忙碌或失败时禁用答题操作，允许关闭和失败重试。
+`state` 含 `busy,error,offline,sample,total,questions,question,pending,profile,recommendations`。total 为本轮完整题数，包含尚未开放的复测。列表 `questions` 仅包含可打开的题，每项为 `{id,topicId,stage,title,submitted}`。当前题也提供 stage。`pending` 按考点给出 `{topicId,due}`。当前题可能为空，有题时提供题目 ID、考点 ID、标题、关系、选项 ID 与文字、`selected,submitted,submittedAt,maxHint,canHint,hint`。只有提交成功后才提供 `solution,result`。B 在忙碌或失败时禁用答题操作，允许返回和失败重试。
 
-后续在 `mount(data,services)` 注入 D 的 `grade(question,optionId)`、`getHint(question,level)`、`buildProfile(records)` 和 E 的 `recommend(profile,frequency,now)`。前两者分别返回含 `feedback` 的结果和提示文本。D 导出 `createProfileBuilder(exercises)`，A 调用它获取只接收 records 的画像函数。推荐仅在初测全部提交后调用，接收原始模拟考频对象和毫秒时间戳。E 单独维护 `src/core/priority.js`。当前样例仅展示已选项和题库解析，未接入这些业务实现。原 `answer` 保持同步。
+`mount(data,services)` 默认注入 D 的 `grade`、`getHint` 和 `createProfileBuilder(db.exercises)` 返回的 `buildProfile(records)`，仍支持 services 覆盖。保存后重新计算每个考点的均分、最高提示和复测状态。首页 `#coach-count` 显示已提交数与 total，训练页显示当前题得分及所属考点的训练得分。原 `answer` 保持同步。
+
+入口默认注入 E 的推荐服务。初测全部提交后，控制器才生成 `recommendations`。B 的三行画像视图与报告待接入。
 
 ### 推荐排序（E）
 
@@ -136,9 +138,9 @@ A 的 `createCoach(db,progress,paint,services)` 管理选择、忙碌、锁定�
 
 - `rows` 覆盖全部训练点，每项为 `{topicId,total,priority}`。`total` 是五年模拟题数之和；考频缺失为 `null`，有效零题为 `0`。`F = 100 × total ÷ 全库最大五年合计`，`priority = F × (1 − score/100)`。分母遍历全库全部考点；未测、缺考频或全库最大值为 0 时 `priority` 为 `null`，不冒充 0。
 - `items` 与 `optional` 每项为 `{topicId,questionId,stage,reason}`，`reason` 为中文纯文本并标注模拟口径。初测未完成时两组为空。先取 `due` 非空、`now >= due` 且复测未提交的考点，再取初测错误且变式未提交的薄弱项；初测正确的考点只进 `optional`。组内按未舍入的 `priority` 降序，同分按 `topicId` 升序，无分置后。`items` 最多三条，不凑满，已提交题不重复推荐。
-- 页面在 `src/components/recommendations.js` 渲染右侧“待掌握知识点”。`#recommend` 容器默认展示前三项，`#recommend-toggle` 展开为全部 32 个考点并把列表限制在原高度内滚动，因此左侧知识卡高度不变。推荐项带 `data-coach="question"` 与 `data-value=questionId`，同时带 `data-open-coach` 让 `app.js` 打开训练弹窗；未开放考点使用 `data-open=topicId` 打开考点详情。
-- `app.js` 以 `{ recommend, ...services }` 注入控制器，并在挂载后调用 `dispatch('open')` 预读记录，使首页摘要在保存与刷新后一致。A 接入 D 的 `buildProfile` 后，同一份画像同时供控制器和首页使用；未注入时只声明训练点“待测”，不推算掌握度。
+- 页面在 `src/components/recommendations.js` 渲染右侧“待掌握知识点”。`#recommend` 容器默认展示前三项，`#recommend-toggle` 展开为全部 32 个考点并把列表限制在原高度内滚动，因此左侧知识卡高度不变。推荐项带 `data-coach="question"` 与 `data-value=questionId`，同时带 `data-open-coach` 让 `app.js` 进入独立训练页并定位到对应题目；未开放考点使用 `data-open=topicId` 打开考点详情。
+- `app.js` 直接注入 `recommend`，仍允许 services 覆盖。D 的画像为未作答题目保留 questionId。入口使用同一份画像，并在挂载后调用 `dispatch('open')` 预读记录，使首页摘要在保存与刷新后一致。首页复用控制器的推荐结果。
 
 ### 复验（E）
 
-用 Node.js 24 执行 `node --test tests/coach-progress.test.js`。测试通过 `createAppServer({filename,exercises,now})` 注入临时库、测试题和时钟，监听本机随机端口。写失败用临时库触发器模拟。另用独立数据库运行 `npm start`，从顶栏提交样例，重启同一数据库后核对选择和时间。再用独立浏览器配置断网打开构建文件，检查收藏和训练独立恢复。完整九题、实际隔日复测和真实试用按[任务书](COACH-MVP.md)另验。
+用 Node.js 24 执行 `node --test tests/coach-progress.test.js`。测试通过 `createAppServer({filename,exercises,now})` 注入临时库、测试题和时钟，监听本机随机端口。写失败用临时库触发器模拟。另用独立数据库运行 `npm start`，从顶栏提交初测和变式，重启同一数据库后核对选择和时间。再用独立浏览器配置断网打开构建文件，检查收藏和训练独立恢复。完整九题、实际隔日复测和真实试用按[任务书](COACH-MVP.md)另验。

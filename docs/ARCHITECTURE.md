@@ -8,7 +8,7 @@
 
 ## 本轮接入顺序
 
-A 提供训练控制器和进度适配，B 替换 `paintCoach(state)` 的视图。C 将自编题底稿补齐后写入正式题库。D 在 `src/ai/coach.js` 提供判分、提示与画像，E 在 `src/core/priority.js` 提供推荐。后两者为待接入模块。A 在入口绑定题库、注入纯函数，详见[并行开发约定](COACH-PARALLEL.md#contract)和[接线示例](COACH-PARALLEL.md#integration)。
+A 在入口绑定 C 的九题，注入 D 的 `grade`、`getHint` 和 `buildProfile`。首次加载预读进度，首页显示已提交数。B 可沿用 `paintCoach(state)` 构建完整视图。E 的 `src/core/priority.js` 已接入首页，详见[并行开发约定](COACH-PARALLEL.md#contract)和[接线示例](COACH-PARALLEL.md#integration)。
 
 ## 原看板模块
 

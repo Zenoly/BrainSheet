@@ -1,43 +1,108 @@
 import { escapeHtml as esc } from '#app/components/html'
+import { icon } from '#app/components/icons'
 
 const stages = { initial:'初测', variant:'变式', retest:'复测' }
+const hints = ['条件提醒','方法','关键步骤','完整解析']
+const labels = {correct:'回答正确',wrong:'回答错误',skip:'不会',invalid:'无法判分'}
+const date = time => esc(new Date(time).toLocaleString('zh-CN'))
 
-// A 联调用的最小视图。B 可沿用操作协议替换布局。
+function questionMenu(state, completed) {
+  const groups = Object.entries(stages).map(([stage,label]) => {
+    const group = state.questions.filter(item => item.stage === stage)
+    if (!group.length && state.sample) return ''
+    const buttons = group.map(item => {
+      const result = state.profile?.rows?.find(r => r.topicId === item.topicId)?.[stage]
+      const mark = result?.optionId === 'skip' ? ' ?' :
+        result?.correct === true ? ' ✓' : result?.correct === false ? ' ×' : ''
+      return '<button data-coach="question" data-value="'+esc(item.id)+'" aria-pressed="'+(item.id === state.question?.id)+'">' +
+        esc(item.title)+mark+'</button>'
+    })
+    let note = ''
+    if (stage === 'initial' && state.profile?.allCorrect) note = '本次初测均答对'
+    if (stage === 'variant' && !group.length) note = '完成全部初测后开放，可逐级查看提示。'
+    if (stage === 'retest' && state.pending.length) {
+      note = '下次开放 '+date(Math.min(...state.pending.map(item => item.due)))
+    } else if (stage === 'retest' && !group.length) note = '各考点完成变式 24 小时后开放。'
+    return '<section class="coach-stage"><h3>'+label+'<small>'+
+      (group.length ? '已提交 '+group.filter(item => item.submitted).length : '未开放')+'</small></h3>'+
+      (buttons.length ? '<div>'+buttons.join('')+'</div>' : '')+
+      (note ? '<p>'+note+'</p>' : '')+'</section>'
+  }).join('')
+  return '<section class="coach-progress"><h2>训练进度<span>'+completed+' / '+state.total+'</span></h2>'+
+    '<progress aria-label="已提交题数" value="'+completed+'" max="'+state.total+'"></progress>'+groups+
+    '<p class="coach-storage">'+(state.offline ? '进度仅保存在当前浏览器（离线）' : '进度仅保存在本机 SQLite')+'</p></section>'
+}
+
+function scoreNote(row, stage) {
+  const result = row?.[stage]
+  if (result?.score == null) return ''
+  const note = ['本题 '+result.score+' 分', '训练得分 '+Number(row.score.toFixed(1))+' 分']
+  if (result.maxHint) note.push('使用 P'+result.maxHint)
+  if (row.retest?.submittedAt != null) note.push(row.retest.correct ? '复测通过' : '待加强')
+  const due = row.due != null && row.retest?.submittedAt == null
+    ? '<br>复测开放时间 '+date(row.due) : ''
+  return '<p class="coach-score">'+esc(note.join(' · '))+due+'</p>'
+}
+
+function actions(state, q) {
+  if (!q.submitted) {
+    const hint = q.canHint ? '<button data-coach="hint">'+icon('logic')+'P'+(q.maxHint+1)+' · '+hints[q.maxHint]+'</button>' : ''
+    return (q.hint ? '<p class="coach-hint" role="status" tabindex="-1">P'+q.maxHint+' · '+esc(q.hint)+'</p>' : '')+
+      '<div class="coach-actions">'+hint+'<button data-coach="submit"'+(q.selected ? '' : ' disabled')+'>提交答案</button></div>'
+  }
+  const row = state.profile?.rows?.find(r => r.topicId === q.topicId)
+  const next = state.questions.find(item => !item.submitted && item.stage === 'retest') ??
+    state.questions.find(item => !item.submitted)
+  const nextLabel = next && next.stage !== q.stage ? '进入'+stages[next.stage] : '下一题'
+  return '<div class="coach-review" tabindex="-1"><h3 class="coach-result">'+(labels[q.result?.status] ?? '已提交')+
+    '<small>'+date(q.submittedAt)+'</small></h3>'+scoreNote(row,q.stage)+
+    (q.result?.feedback ? '<p class="coach-feedback"></p>' : '')+'<p class="coach-solution"></p>'+
+    (next ? '<div class="coach-actions"><button data-coach="question" class="coach-next" data-value="'+esc(next.id)+'">'+nextLabel+
+      icon('back')+'</button></div>' : '')+'</div>'
+}
+
+function exercise(state, q) {
+  if (!q) return ''
+  const choices = [...q.options,{id:'skip',text:'不会'}].map(o =>
+    '<button data-coach="choose" data-value="'+esc(o.id)+'" aria-pressed="'+(q.selected === o.id)+'"' +
+    (q.submitted ? ' disabled' : '')+'><span>'+(o.id === 'skip' ? '?' : esc(o.id))+'</span>'+esc(o.text)+'</button>')
+  return '<section class="coach-exercise"><div class="coach-meta"><strong>'+stages[q.stage]+'</strong>'+esc(q.title)+
+    '<small>自编练习 · 单选</small></div>'+
+    '<h2 tabindex="-1">关系 R 是否满足'+esc(q.title)+'？</h2>'+
+    '<p class="coach-relation">R = '+esc(q.relation)+'</p>'+choices.join('')+actions(state,q)+'</section>'
+}
+
 export function paintCoach(state) {
   const root = document.getElementById('coach-body')
   const focused = document.activeElement
+  // 保存期间会重新渲染两次。仅在用户仍停留在答题区时恢复焦点。
+  const action = focused === document.body ? root.dataset.pendingFocus : focused?.dataset.coach
+  if (state.busy && root.contains(focused) && action) root.dataset.pendingFocus = action
+  else delete root.dataset.pendingFocus
   const q = state.question
-  const storageNote = state.offline ? '进度仅保存在当前浏览器（离线）' : '进度仅保存在本机 SQLite'
-  const buttons = state.questions.map(item =>
-    '<button data-coach="question" data-value="'+esc(item.id)+'" aria-pressed="'+(item.id === q?.id)+'">' +
-    esc(item.title)+' · '+stages[item.stage]+(item.submitted ? ' · 已提交' : '')+'</button>')
-  let content = ''
-  if (q) {
-    const choices = [...q.options,{id:'skip',text:'不会'}].map(o =>
-      '<button data-coach="choose" data-value="'+esc(o.id)+'" aria-pressed="'+(q.selected === o.id)+'"' +
-      (q.submitted ? ' disabled' : '')+'>'+esc(o.text)+'</button>')
-    content = '<p>关系 R = '+esc(q.relation)+' 是否满足'+esc(q.title)+'？</p>'+choices.join('')
-    if (q.hint) content += '<p>P'+q.maxHint+' · '+esc(q.hint)+'</p>'
-    if (q.submitted) {
-      content += '<p class="coach-result">已提交 · '+esc(new Date(q.submittedAt).toLocaleString('zh-CN'))+'</p>' +
-        (q.result?.feedback ? '<p class="coach-feedback"></p>' : '')+'<p class="coach-solution"></p>'
-    } else {
-      content += '<div class="tags">'+(q.canHint ? '<button data-coach="hint">提示 P'+(q.maxHint+1)+'</button>' : '')+
-        '<button data-coach="submit"'+(q.selected ? '' : ' disabled')+'>提交答案</button></div>'
-    }
-  }
-  root.innerHTML = '<p class="note">'+(state.sample ? '初测样例 · ' : '')+storageNote+'</p>' +
-    '<fieldset '+(state.busy || state.error ? 'disabled' : '')+'><div class="tags">'+buttons.join('')+'</div>'+
-    content+'</fieldset>'+
-    (state.busy ? '<p>正在处理进度…</p>' : '')+
+  const count = document.getElementById('coach-count')
+  const completed = state.questions.filter(item => item.submitted).length
+  count.hidden = completed === 0
+  count.textContent = completed+'/'+state.total
+  root.innerHTML = '<fieldset data-result="'+esc(q?.result?.status ?? '')+'" '+(state.busy || state.error ? 'disabled' : '')+'>'+
+    exercise(state,q)+questionMenu(state,completed)+'</fieldset>'+
+    (state.busy ? '<p role="status">正在处理进度…</p>' : '')+
     (state.error ? '<p role="alert">'+esc(state.error)+' <button data-coach="retry">重试</button></p>' : '')
   if (q?.submitted) {
     root.querySelector('.coach-solution').textContent = q.solution
     if (q.result?.feedback) root.querySelector('.coach-feedback').textContent = q.result.feedback
   }
-  if (focused?.dataset.coach) {
-    const match = [...root.querySelectorAll('button')].find(b =>
-      b.dataset.coach === focused.dataset.coach && b.dataset.value === focused.dataset.value)
-    match?.focus({preventScroll:true})
+  if (state.busy || root.closest('[hidden]')) return
+  if (state.error) {
+    root.querySelector('[data-coach="retry"]').focus()
+  } else if (action === 'question') {
+    root.querySelector('.coach-exercise h2')?.focus({preventScroll:true})
+    window.scrollTo(0,0)
+  } else if (action === 'choose') {
+    root.querySelector('[data-coach="choose"][aria-pressed="true"]')?.focus({preventScroll:true})
+  } else if (['submit','hint','retry'].includes(action)) {
+    const focus = root.querySelector('.coach-review, .coach-hint') ?? root.querySelector('[data-coach="choose"]')
+    focus?.focus({preventScroll:true})
+    focus?.scrollIntoView({block:'nearest'})
   }
 }

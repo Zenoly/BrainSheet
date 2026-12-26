@@ -16,7 +16,7 @@
 <button data-mode="board" class="on">知识看板</button>
 <button data-mode="pairs">易混辨析</button>
 <button data-mode="saved">我的收藏 <b id="num">0</b></button>
-<button data-coach="open" aria-haspopup="dialog" aria-controls="coach">能力训练</button>
+<button data-coach="open" aria-controls="coach">能力训练 <b id="coach-count" hidden></b></button>
 </nav>
 <div class="live">
 <i></i>
@@ -24,7 +24,7 @@
 <button class="icon" id="full" title="切换全屏" aria-label="切换全屏" data-icon="full"></button></div>
 </div>
 </header>
-<main>
+<main id="dashboard">
 <section class="lead">
 <div class="toolbar" id="toolbar">
 <div class="title">
@@ -73,13 +73,13 @@
 </section>
 </aside>
 </main>
-<dialog id="coach" aria-labelledby="coach-title">
-<div class="modalhead">
-<h2 id="coach-title">能力训练</h2>
-<form method="dialog"><button>返回看板</button></form>
+<main id="coach" aria-labelledby="coach-title" hidden>
+<div class="toolbar">
+<div class="title"><span data-icon="rel"></span><h1 id="coach-title" tabindex="-1">能力训练</h1><small>二元关系</small></div>
+<button id="coach-return"><span data-icon="back"></span><span>返回看板</span></button>
 </div>
-<div id="coach-body" aria-live="polite"></div>
-</dialog>
+<div id="coach-body"></div>
+</main>
 <dialog id="detail">
 <div id="inside"></div>
 </dialog>

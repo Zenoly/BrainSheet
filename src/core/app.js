@@ -7,9 +7,10 @@ import { recommend } from '#app/core/priority'
 import { paintCoach } from '#app/components/coach'
 import { pendingPanel } from '#app/components/recommendations'
 import { answer } from '#app/ai/answer'
+import { grade, getHint, createProfileBuilder } from '#app/ai/coach'
 import { icon } from '#app/components/icons'
 import { showDialog } from '#app/components/dialog'
-import { get, render, paintGrid, paintPair, paintSaved, paintStudy, clock, notify } from '#app/components/dashboard'
+import { get, render, paintNav, paintGrid, paintPair, paintSaved, paintStudy, clock, notify } from '#app/components/dashboard'
 
 export function mount(data, services = {}) {
   const db = createCatalog(data)
@@ -37,7 +38,7 @@ export function mount(data, services = {}) {
   function paintPending() {
     const panel = get('recommend')
     const profile = currentProfile()
-    const result = recommend(profile,db.frequency,Date.now())
+    const result = coachState?.recommendations ?? recommend(profile,db.frequency,Date.now())
     const listHeight = panel.querySelector('.recommend-list')?.getBoundingClientRect().height
     panel.innerHTML = pendingPanel(db,result,profile,expanded ? db.topics.length : 3)
     panel.classList.toggle('expanded',expanded)
@@ -55,9 +56,11 @@ export function mount(data, services = {}) {
   const paint = state => {
     coachState = state
     paintCoach(state)
-    paintPending()
+    if (!get('dashboard').hidden) paintPending()
   }
-  const coach = createCoach(db,createProgress(db.exercises),paint,{ recommend, ...services })
+  const coach = createCoach(db,createProgress(db.exercises),paint,{
+    grade, getHint, buildProfile:createProfileBuilder(db.exercises), recommend, ...services
+  })
   for (const el of document.querySelectorAll('[data-icon]')) {
     el.innerHTML = icon(el.dataset.icon,20)
   }
@@ -68,6 +71,41 @@ export function mount(data, services = {}) {
     render(db,state)
   }
 
+  // 使用片段地址，让本机服务和单文件离线包共用浏览器历史。
+  const training = get('coach')
+  const entry = get('nav').querySelector('[data-coach="open"]')
+  const back = get('coach-return')
+  let boardScroll = 0
+  history.scrollRestoration = 'manual'
+  function syncPage() {
+    const active = location.hash === '#training'
+    if (active === !training.hidden) return
+    if (active) boardScroll = window.scrollY
+    get('dashboard').hidden = active
+    training.hidden = !active
+    document.title = active ? '能力训练 · 会了吗' : '会了吗'
+    paintNav(active ? 'coach' : state.mode)
+    if (active) {
+      back.lastElementChild.textContent = {board:'返回看板',pairs:'返回易混辨析',saved:'返回我的收藏'}[state.mode]
+      const target = history.state?.questionId
+      if (target && coachState?.questions.some(q => q.id === target)) coach.dispatch('question',target)
+      else coach.dispatch('open')
+    } else paintPending()
+    window.scrollTo(0,active ? 0 : boardScroll)
+    const focus = active ? get('coach-title') : entry
+    focus.focus({preventScroll:true})
+  }
+  function leaveCoach() {
+    if (history.state?.fromBoard) history.back()
+    else {
+      history.replaceState(null,'',location.href.split('#')[0])
+      syncPage()
+    }
+  }
+  back.onclick = leaveCoach
+  window.addEventListener('popstate',syncPage)
+  window.addEventListener('hashchange',syncPage)
+
   document.addEventListener('click', e => {
     if (e.target === dialog) {
       const { left,right,top,bottom } = dialog.getBoundingClientRect()
@@ -77,9 +115,19 @@ export function mount(data, services = {}) {
     const button = e.target.closest('button')
     if (!button) return
     const d = button.dataset
-    if (d.coach) {
-      if (d.coach === 'open' || d.openCoach) get('coach').showModal()
+    if (d.coach === 'open' || d.openCoach) {
+      if (training.hidden) {
+        history.pushState({fromBoard:true,questionId:d.value},'','#training')
+        syncPage()
+      }
+    } else if (d.coach) {
       coach.dispatch(d.coach,d.value)
+    } else if (d.mode && !training.hidden) {
+      if (d.mode !== state.mode) {
+        select(d.mode)
+        boardScroll = 0
+      }
+      leaveCoach()
     } else if (d.save) {
       board.toggleSaved(d.save)
       if (!persist(state.saved)) notify('收藏仅保留至本次关闭')
@@ -122,7 +170,7 @@ export function mount(data, services = {}) {
     }
   }
   render(db,state)
-  paintPending()
-  coach.dispatch('open')
+  syncPage()
+  if (training.hidden) coach.dispatch('open')
   window.setInterval(clock,1000)
 }

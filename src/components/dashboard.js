@@ -68,13 +68,17 @@ export function clock() {
   get('time').textContent = new Date().toTimeString().slice(0,8)
 }
 
-export function render(db, state) {
-  get('num').textContent = state.saved.size
-  for (const b of document.querySelectorAll('nav button')) {
-    const active = b.dataset.mode === state.mode
+export function paintNav(mode) {
+  for (const b of document.querySelectorAll('#nav button')) {
+    const active = mode === 'coach' ? b.dataset.coach === 'open' : b.dataset.mode === mode
     b.classList.toggle('on',active)
     b.setAttribute('aria-pressed',active)
   }
+}
+
+export function render(db, state) {
+  get('num').textContent = state.saved.size
+  paintNav(state.mode)
   const filters = [{ id:null, name:'全部' }, ...db.chapters]
   get('filters').innerHTML = filters.map(ch => {
     const active = ch.id === state.chapter
