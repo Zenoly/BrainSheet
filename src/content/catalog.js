@@ -6,16 +6,66 @@ function ensure(condition, message) {
 function unique(items, label) {
   const map = new Map()
   for (const item of items) {
-    ensure(/^[a-z][a-z0-9-]*$/.test(item.id ?? ''), label + ' ID 无效')
+    ensure(/^[a-z][a-z0-9-]*$/.test(item?.id ?? ''), label + ' ID 无效')
     ensure(!map.has(item.id), label + '重复 ' + item.id)
     map.set(item.id, item)
   }
   return map
 }
 
+export const vertices = [1, 2, 3]
+
+function indexExamples(items, byId) {
+  ensure(Array.isArray(items), '关系示例须为数组')
+  const properties = unique(items, '关系性质')
+  for (const p of items) {
+    ensure(byId.get(p.id)?.chapter === 'relations', p.id + ' 需要二元关系卡片')
+    const present = s => typeof s === 'string' && s.trim()
+    ensure(present(p.graphRule) && present(p.matrixRule), p.id + ' 缺少图或矩阵判据')
+    for (const key of ['positive','negative']) {
+      const example = p[key]
+      const edges = example?.edges
+      ensure(present(example?.reason) && Array.isArray(edges) &&
+        edges.every(e => Array.isArray(e) && e.length === 2 && e.every(x => vertices.includes(x))) &&
+        new Set(edges.map(String)).size === edges.length, p.id + ' ' + key + ' 示例无效')
+    }
+  }
+  return properties
+}
+
+function indexSummaries(data, examples) {
+  ensure(Array.isArray(data), '综合归纳卡须为数组')
+  const summaries = unique(data,'综合归纳卡')
+  for (const group of summaries.values()) {
+    ensure(group.chapter === 'relations' && [group.title,group.tip].every(s=>typeof s === 'string' && s.trim()),
+      group.id + ' 缺少章节、标题或记忆规律')
+    ensure(Array.isArray(group.members) && group.members.length >= 2 &&
+      new Set(group.members).size === group.members.length && group.members.every(id=>examples.has(id)),
+      group.id + ' 归纳成员缺失或重复')
+  }
+  return summaries
+}
+
 export function createCatalog(data) {
   const { chapters, topics, pairs, opening, defaultPair, frequency } = data
-  const byId = unique(topics, '考点')
+  // 补充卡可收藏和解析，不能进入考频排名或六卡换批。
+  if (data.properties !== undefined) {
+    ensure(data.properties?.supplement?.id === 'irreflexivity', 'properties.supplement 需要反自反性卡片')
+  }
+  const cards = data.properties ? [...topics, data.properties.supplement] : topics
+  const byId = unique(cards, '考点')
+  const properties = indexExamples(data.properties?.items ?? [],byId)
+  if (data.properties) {
+    ensure(properties.size === 5 && ['reflexivity','irreflexivity','symmetry','antisymmetry','transitivity']
+      .every(id=>properties.has(id)), '须有五种关系性质')
+  }
+  const types = indexExamples(data.properties?.types ?? [],byId)
+  const examples = new Map([...properties,...types])
+  ensure(examples.size === properties.size + types.size, '关系示例重复')
+  const summaries = indexSummaries(data.properties?.summaries ?? [],examples)
+  // 收藏同时接受知识点、补充卡和综合归纳卡。考频和速览仍只取正式考点。
+  const entries = unique([...cards,...summaries.values()],'收藏条目')
+  const topicIds = new Set(topics.map(t => t.id))
   const groups = unique(chapters, '章节')
   const links = unique(pairs, '辨析')
   const legacy = new Map()
@@ -23,12 +73,12 @@ export function createCatalog(data) {
   ensure(frequency.isMock === true, '此版本只支持明确标注的模拟数据')
   ensure(years.length === 5 && years.every((y, i) => Number.isInteger(y) &&
     (!i || y > years[i - 1])), '年份须为五个递增整数')
-  ensure(Object.keys(counts).every(id => byId.has(id)), '考频包含未知考点')
-  ensure(new Set(topics.map(t => t.title)).size === topics.length, '考点重名')
+  ensure(Object.keys(counts).every(id => topicIds.has(id)), '考频包含未知考点')
+  ensure(new Set(cards.map(t => t.title)).size === cards.length, '考点重名')
   ensure(links.has(defaultPair), '默认辨析无效')
   ensure(opening.length === 6 && new Set(opening).size === 6 &&
-    opening.every(id => byId.has(id)), '首屏须为六个不同的有效考点')
-  for (const t of topics) {
+    opening.every(id => topicIds.has(id)), '首屏须为六个不同的有效考点')
+  for (const t of cards) {
     ensure(groups.has(t.chapter), t.id + ' 所属章节缺失')
     for (const key of ['title','definition','formula','explanation','example','pitfall','diagram']) {
       ensure(typeof t[key] === 'string' && t[key].trim(), t.id + ' 缺少 ' + key)
@@ -41,6 +91,7 @@ export function createCatalog(data) {
     ensure(t.pairId === null || links.get(t.pairId)?.chapter === t.chapter, t.id + ' 辨析关联错误')
     ensure(t.check === null || ['symmetry','antisymmetry','transitivity'].includes(t.check),
       t.id + ' 未知的检验类型')
+    if (!topicIds.has(t.id)) continue
     const values = counts[t.id]
     ensure(Array.isArray(values) && values.length === years.length &&
       values.every(v => Number.isInteger(v) && v >= 0 && v <= 3), t.id + ' 考频数据无效')
@@ -53,12 +104,12 @@ export function createCatalog(data) {
   for (const ch of chapters) {
     ensure(ch.name && pairs.some(p => p.chapter === ch.id), ch.id + ' 缺少名称或辨析')
   }
-  const ids = [...new Set([...opening, ...byId.keys()])]
+  const ids = [...new Set([...opening, ...topicIds])]
   const total = t => counts[t.id].reduce((a,b) => a + b, 0)
   const rank = [...topics].sort((a,b) => total(b)-total(a) ||
     (a.legacyId ?? Infinity)-(b.legacyId ?? Infinity) || a.id.localeCompare(b.id))
   return {
-    ...data, ids, byId, groups, links, legacy,
+    ...data, properties, examples, summaries, entries, ids, byId, groups, links, legacy,
     heatRows: chapter => chapter ? topics.filter(t => t.chapter === chapter) : rank.slice(0,8),
     pairsFor: chapter => pairs.filter(p => !chapter || p.chapter === chapter)
   }

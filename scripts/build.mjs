@@ -2,7 +2,7 @@ import { readdirSync, mkdirSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { read, root, loadData } from './data.mjs'
 
-const styles = ['base','layout','toolbar','cards','panels','dialog','responsive']
+const styles = ['base','layout','toolbar','cards','panels','dialog','responsive','properties']
 
 // 源文件为原生 ESM。离线页通过 import map 内嵌同一份模块，无需下载运行库。
 export function buildPage({ smoke = false } = {}) {

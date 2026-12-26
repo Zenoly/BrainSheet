@@ -19,14 +19,19 @@ test('首屏及顺序换批覆盖全部卡片，同屏无重复', () => {
   }
   assert.equal(seen.size,32)
 })
-test('随机优先补充未出现卡片，单章保留四张', () => {
+test('全部章节随机换批不重复，具体章节固定显示全部八张', () => {
   const board = init()
-  for (const ch of [null,...db.chapters.map(c=>c.id)]) {
-    board.select('board',ch)
-    const before = board.state.visible
+  const before = [...board.state.visible]
+  board.rotate(true)
+  assert.equal(board.state.visible.filter(id=>before.includes(id)).length,0)
+  assert.equal(new Set(board.state.visible).size,6)
+  for (const ch of db.chapters) {
+    board.select('board',ch.id)
+    const expected = db.topics.filter(t=>t.chapter===ch.id).map(t=>t.id)
+    assert.equal(expected.length,8)
+    assert.deepEqual(board.state.visible,expected)
     board.rotate(true)
-    assert.equal(board.state.visible.filter(id=>before.includes(id)).length,ch ? 4 : 0)
-    assert.equal(new Set(board.state.visible).size,6)
+    assert.deepEqual(board.state.visible,expected)
   }
 })
 test('收藏和辨析页不受手动换批影响', () => {

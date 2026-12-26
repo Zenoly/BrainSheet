@@ -29,15 +29,20 @@
 </header>
 <main>
 <section class="lead">
-<div class="toolbar">
+<div class="toolbar" id="toolbar">
 <div class="title">
 <span data-icon="grid"></span>
 <h1 id="title">知识速览</h1>
 <small id="count"></small></div>
 <div class="control" id="control">
+<button id="all-topics" aria-controls="grid" aria-expanded="false">查看全部知识点</button>
 <button id="shuffle">
 <span data-icon="shuffle"></span>换一批</button></div></div>
 <div id="filters"></div>
+<section id="study" aria-label="综合归纳" hidden></section>
+<div class="toolbar" id="chapter-tools" hidden>
+<div class="title"><span data-icon="grid"></span><h2>章节知识卡</h2></div>
+</div>
 <div id="grid"></div>
 </section>
 <aside>

@@ -13,13 +13,30 @@ function shuffle(list, rng) {
 export function createBoard(db, saved = new Set(), rng = Math.random) {
   const state = {
     mode: 'board', chapter: null, pair: db.defaultPair, saved,
-    pool: [], visible: []
+    pool: [], visible: [], showAll: false,
+    summary: null
+  }
+
+  // 全部知识点沿用章节目录和各章内容文件的顺序，不改动速览队列。
+  function updateVisible() {
+    if (state.showAll) {
+      const chapters = state.chapter ? [state.chapter] : db.chapters.map(ch => ch.id)
+      state.visible = chapters.flatMap(ch => db.topics.filter(t => t.chapter === ch).map(t => t.id))
+    } else {
+      state.visible = state.mode === 'saved' ? [...state.pool] : state.pool.slice(0, SIZE)
+    }
+  }
+
+  function toggleAll() {
+    if (state.mode !== 'board' || state.chapter) return
+    state.showAll = !state.showAll
+    updateVisible()
   }
 
   function resetList() {
     const ids = state.mode === 'saved' ? [...state.saved] : db.ids
-    state.pool = ids.filter(id => !state.chapter || db.byId.get(id).chapter === state.chapter)
-    state.visible = state.mode === 'saved' ? [...state.pool] : state.pool.slice(0, SIZE)
+    state.pool = ids.filter(id => !state.chapter || db.entries.get(id).chapter === state.chapter)
+    updateVisible()
   }
 
   function select(mode, chapter = null, pair = null) {
@@ -29,6 +46,8 @@ export function createBoard(db, saved = new Set(), rng = Math.random) {
     const choices = db.pairsFor(chapter)
     if (pair && !choices.some(p => p.id === pair)) throw new Error('辨析与章节不匹配')
     state.mode = mode
+    state.summary = null
+    state.showAll = mode === 'board' && chapter !== null
     state.chapter = chapter
     state.pair = pair ?? (chapter ? choices[0].id : db.defaultPair)
     resetList()
@@ -41,21 +60,30 @@ export function createBoard(db, saved = new Set(), rng = Math.random) {
   }
 
   function rotate(random = false) {
-    if (state.mode !== 'board') return
+    if (state.mode !== 'board' || state.showAll) return
     const rest = state.pool.slice(state.visible.length)
     state.pool = random
       ? [...shuffle(rest, rng), ...shuffle(state.visible, rng)]
       : [...rest, ...state.visible]
-    state.visible = state.pool.slice(0, SIZE)
+    updateVisible()
+  }
+
+  function setSummary(id) {
+    if (id !== null) {
+      const group = db.summaries.get(id)
+      if (!group) throw new Error('未知综合归纳卡')
+      if (state.mode !== 'board' || state.chapter !== group.chapter) select('board',group.chapter)
+    }
+    state.summary = id
   }
 
   function toggleSaved(id) {
-    if (!db.byId.has(id)) throw new Error('未知考点')
+    if (!db.entries.has(id)) throw new Error('未知收藏条目')
     if (saved.has(id)) saved.delete(id)
     else saved.add(id)
     if (state.mode === 'saved') resetList()
   }
 
   resetList()
-  return { state, select, nextPair, rotate, toggleSaved }
+  return { state, select, nextPair, rotate, toggleAll, toggleSaved, setSummary }
 }

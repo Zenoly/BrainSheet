@@ -46,6 +46,13 @@ h2 {
 #shuffle:hover,.ask button:hover {
   background:#8cf3d8;
 }
+#all-topics {
+  color:var(--mint);
+  border-color:#275653;
+}
+#all-topics:hover {
+  background:#123936;
+}
 #filters {
   gap:8px;
   margin:15px 0 17px;

@@ -13,7 +13,7 @@ export function loadData() {
     if (rows.some(t => t.chapter !== ch.id)) throw new Error(ch.id + ' 文件和章节不一致')
     return rows
   })
-  const data = { ...base, topics, pairs:json('pairs'), frequency:json('exams/frequency') }
+  const data = { ...base, topics, properties:json('properties'), pairs:json('pairs'), frequency:json('exams/frequency') }
   createCatalog(data)
   return data
 }

@@ -7,7 +7,7 @@ export function loadSaved(db, getStorage = () => window.localStorage) {
     const current = store.getItem(KEY) ?? store.getItem('radar-v2')
     const raw = JSON.parse(current ?? store.getItem('radar-v1') ?? '[]')
     const ids = current === null ? raw.map(n => db.legacy.get(n)) : raw
-    return new Set(ids.filter(id => db.byId.has(id)))
+    return new Set(ids.filter(id => db.entries.has(id)))
   } catch {
     return new Set()
   }

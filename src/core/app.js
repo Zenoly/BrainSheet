@@ -4,7 +4,7 @@ import { createBoard } from '#app/core/board'
 import { answer } from '#app/ai/answer'
 import { icon } from '#app/components/icons'
 import { showDialog } from '#app/components/dialog'
-import { get, render, paintGrid, paintPair, paintSaved, clock, notify } from '#app/components/dashboard'
+import { get, render, paintGrid, paintPair, paintSaved, paintStudy, clock, notify } from '#app/components/dashboard'
 
 export function mount(data) {
   const db = createCatalog(data)
@@ -16,6 +16,7 @@ export function mount(data) {
     el.innerHTML = icon(el.dataset.icon,20)
   }
 
+  let chapterScroll = 0
   function select(mode, chapter, pair) {
     board.select(mode,chapter,pair)
     render(db,state)
@@ -37,6 +38,20 @@ export function mount(data) {
       if (state.mode === 'saved') render(db,state)
     } else if (d.open || d.ai) {
       showDialog(db, state.saved, { id: d.open || d.ai, year:d.year, ai:!!d.ai }, ask)
+    } else if (d.summary) {
+      const fromSaved = state.mode === 'saved'
+      chapterScroll = fromSaved ? 0 : window.scrollY
+      board.setSummary(d.summary)
+      if (fromSaved) render(db,state)
+      else paintStudy(db,state)
+      window.scrollTo(0,0)
+      get('back-to-chapter').focus({preventScroll:true})
+    } else if ('back' in d) {
+      const id = state.summary
+      board.setSummary(null)
+      paintStudy(db,state)
+      window.scrollTo(0,chapterScroll)
+      get('study').querySelector('[data-summary="'+id+'"]').focus({preventScroll:true})
     } else if (d.mode) select(d.mode)
     else if ('ch' in d) select(state.mode,d.ch || null)
     else if (d.pair) {
@@ -46,6 +61,7 @@ export function mount(data) {
     }
   })
 
+  get('all-topics').onclick = () => { board.toggleAll(); paintGrid(db,state) }
   get('shuffle').onclick = () => { board.rotate(true); paintGrid(db,state) }
   get('cycle').onclick = () => { board.nextPair(); paintPair(db,state) }
   get('full').onclick = async () => {
