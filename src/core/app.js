@@ -13,6 +13,21 @@ import { icon } from '#app/components/icons'
 import { showDialog } from '#app/components/dialog'
 import { get, render, paintNav, paintGrid, paintPair, paintSaved, paintStudy, clock, notify } from '#app/components/dashboard'
 import { renderRecite, bindReciteGestures, bindReciteDetails } from '#app/components/recite'
+import { createKeyStore } from '#app/ai/keystore'
+import { createSkillEngine } from '#app/ai/skills'
+import { createAgent } from '#app/ai/agent'
+import { createAiController } from '#app/core/ai-controller'
+import { DEFAULT_SKILL_CDN, DEFAULT_SKILL_TTL_MS } from '#app/ai/config'
+
+function embeddedJson(id) {
+  const node = document.getElementById(id)
+  if (!node) return null
+  try {
+    return JSON.parse(node.textContent)
+  } catch {
+    return null
+  }
+}
 
 export function mount(data, services = {}) {
   const db = createCatalog(data)
@@ -69,6 +84,25 @@ export function mount(data, services = {}) {
   for (const el of document.querySelectorAll('[data-icon]')) {
     el.innerHTML = icon(el.dataset.icon,20)
   }
+
+  const fetchImpl = services.fetch || ((...args) => fetch(...args))
+  const aiConfig = embeddedJson('ai-config') || {}
+  const localProxy = aiConfig.localProxy === true
+  const skillsBaseline = embeddedJson('skills-baseline')
+  const keyStore = services.keyStore || createKeyStore({ fetchImpl, localProxy })
+  const skillEngine = services.skillEngine || createSkillEngine({
+    cdnUrl: aiConfig.skillCdn || DEFAULT_SKILL_CDN,
+    fallback: skillsBaseline,
+    ttlMs: Number.isFinite(aiConfig.skillTtlMs) ? aiConfig.skillTtlMs : DEFAULT_SKILL_TTL_MS,
+    fetchImpl
+  })
+  const agent = services.agent || createAgent({ keyStore, skillEngine, fetchImpl, localProxy })
+  createAiController({
+    keyStore,
+    skillEngine,
+    agent,
+    notify
+  })
 
   let chapterScroll = 0
   function saveRecite() {

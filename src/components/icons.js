@@ -1,5 +1,6 @@
 export const icons={
 arrow:'M6 18 18 6M7 6h11v11',
+user:'M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10',
 list:'M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11',
 back:'M10 5l-7 7 7 7M3 12h18',
 matrix:'M7 3H3v18h4M17 3h4v18h-4M9 8h.1m6 0h.1M9 12h.1m6 0h.1M9 16h.1m6 0h.1',

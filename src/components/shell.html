@@ -22,7 +22,13 @@
 <div class="live">
 <i></i>
 <time id="time"></time>
-<button class="icon" id="full" title="切换全屏" aria-label="切换全屏" data-icon="full"></button></div>
+<button class="icon" id="full" title="切换全屏" aria-label="切换全屏" data-icon="full"></button>
+<div class="user-wrap" id="user-wrap">
+<button type="button" class="icon user-btn" id="user-btn" title="用户菜单" aria-label="用户菜单" aria-haspopup="menu" aria-expanded="false" aria-controls="user-menu" data-icon="user"></button>
+<div class="user-menu" id="user-menu" role="menu" hidden>
+<button type="button" role="menuitem" data-key-open>模型配置</button>
+</div>
+</div></div>
 </div>
 </header>
 <main id="dashboard">
@@ -86,6 +92,24 @@
 </dialog>
 <dialog id="recite-dialog" aria-label="知识点背诵">
 <div id="recite-inside"></div>
+</dialog>
+<dialog id="api-key-dialog" aria-labelledby="api-key-title">
+<div class="ai-modal">
+<div class="modalhead">
+<h2 id="api-key-title">模型配置</h2>
+<form method="dialog"><button class="icon" aria-label="关闭模型配置" title="关闭" data-icon="close"></button></form>
+</div>
+<div id="api-key-body"></div>
+</div>
+</dialog>
+<dialog id="agent-dialog" aria-labelledby="agent-title">
+<div class="ai-modal agent-modal">
+<div class="modalhead">
+<h2 id="agent-title">AI 详解</h2>
+<form method="dialog"><button class="icon" aria-label="关闭 AI 详解" title="关闭" data-icon="close"></button></form>
+</div>
+<div id="agent-body"></div>
+</div>
 </dialog>
 <div id="toast" role="status" hidden></div>
 <!-- MODULES -->
