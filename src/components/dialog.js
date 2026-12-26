@@ -4,8 +4,8 @@ import { draw } from '#app/components/diagrams'
 import { badge, bookmark } from '#app/components/cards'
 import { exampleView } from '#app/components/properties'
 
-export function details(db, t) {
-  const pair = db.links.get(t.pairId)
+export function details(db, t, withPair = true) {
+  const pair = withPair ? db.links.get(t.pairId) : null
   const link = pair ? '<button data-pair="' + pair.id + '">' +
     esc(db.byId.get(pair.left).title) + '与' + esc(db.byId.get(pair.right).title) + '</button>' : ''
   const content = db.examples.has(t.id) ? [
