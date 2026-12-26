@@ -2,10 +2,10 @@ import { readdirSync, mkdirSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { read, root, loadData } from './data.mjs'
 
-const styles = ['base','layout','toolbar','cards','panels','dialog','responsive','properties']
+const styles = ['base','layout','toolbar','cards','panels','dialog','responsive','properties','coach']
 
 // 源文件为原生 ESM。离线页通过 import map 内嵌同一份模块，无需下载运行库。
-export function buildPage({ smoke = false } = {}) {
+export function buildPage({ smoke = false, exercises } = {}) {
   const imports = {}
   const files = readdirSync(new URL('src/',root), { recursive:true })
     .filter(f => f.endsWith('.js')).map(f => f.replaceAll('\\','/')).sort()
@@ -15,7 +15,7 @@ export function buildPage({ smoke = false } = {}) {
   }
   const css = styles.map(name => read('src/styles/'+name+'.css')).join('\n')
   const brandIcon = 'data:image/svg+xml;base64,' + Buffer.from(read('src/components/brand.svg')).toString('base64')
-  const json = JSON.stringify(loadData()).replaceAll('<','\\u003c')
+  const json = JSON.stringify(loadData(exercises)).replaceAll('<','\\u003c')
   const scripts = [
     '<script type="importmap">' + JSON.stringify({imports}) + '</script>',
     '<script type="application/json" id="catalog">' + json + '</script>',

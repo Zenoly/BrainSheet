@@ -8,19 +8,29 @@
 
 **按顺序复习**　选择具体章节即可按目录顺序浏览本章全部知识点。只有“全部”提供六卡速览和随机“换一批”。点击“查看全部知识点”可按四章浏览 32 张卡，点击“返回速览”恢复刚才的六张卡。
 
+**能力训练（A 联调版）**　从顶栏进入，当前仅开放一道对称性初测样例。选择答案或“不会”后提交，首次提交锁定，重新打开可查看选择、提交时间和解析。完整九题、教练、画像与推荐的分工见[《会了吗》一天 MVP 研发任务书](docs/COACH-MVP.md)。
+
 ## 先运行
 
 - 收到完整交付 ZIP 后，解压并双击 `dist/index.html`。建议用近期桌面 Chrome 或 Edge。打开后看到“交集、逆否命题、树”等六张卡片即可开始。
-- 从 Git 克隆后，在有 `package.json` 的根目录使用 Node.js 22 或更高版本与 npm。项目没有第三方包，无需执行安装命令。开发服务只监听本机，修改源码后刷新浏览器。
+- 从 Git 克隆后，五人开发与 CI 统一使用 **Node.js 24.24.0**，以 [`.nvmrc`](.nvmrc) 为准。项目没有第三方包，无需安装 npm 依赖。开发服务只监听本机，修改练习题库后需要重启。
+
+macOS / Linux 使用 nvm 时，在仓库根目录首次执行 `nvm install`，每次新开终端执行 `nvm use`。Windows 使用 nvm-windows 时，在 PowerShell 执行 `nvm install (Get-Content .nvmrc -Raw).Trim()` 和 `nvm use (Get-Content .nvmrc -Raw).Trim()`。未使用版本管理器时，直接安装相同版本。
 
 ```bash
+node -v
+node -e "require('node:sqlite')"
+npm run env:check
 npm start
 ```
 
 打开 [本地看板](http://127.0.0.1:8010/)。按 Ctrl+C 停止。若默认端口被占用，在 macOS 或 Linux 上运行 `PORT=8011 npm start`。Windows PowerShell 中先执行 `$env:PORT=8011`，然后执行 `npm start`。
 
+本机服务自动创建 `local/brainsheet.db`，使用同一库的浏览器共享单人单轮训练记录。双击 HTML 时仅使用浏览器的 `brainsheet-coach-v1`，两边不互相同步。收藏仍保存在浏览器内。演示或测试可用 `BRAINSHEET_DB="$(mktemp -d)/demo.db" npm start`（macOS / Linux）隔离进度，重启复查时请复用同一数据库路径。
+
 | 命令 | 用途 |
 | --- | --- |
+| `npm run env:check` | 核对当前 Node.js 完整版本、`.nvmrc`、`package.json` 及内置 SQLite。启动、测试、构建和冒烟检查都会先执行该校验 |
 | `npm test` | 执行 Node 测试，包括数据、换批、收藏、解析、图解和构建检查 |
 | `npm run build` | 生成或覆盖单文件离线版 `dist/index.html` |
 | `npm run check` | 依次运行测试和构建，提交前使用 |

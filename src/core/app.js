@@ -1,16 +1,20 @@
 import { createCatalog } from '#app/content/catalog'
 import { loadSaved, persist } from '#app/core/storage'
 import { createBoard } from '#app/core/board'
+import { createProgress } from '#app/core/progress'
+import { createCoach } from '#app/core/coach'
+import { paintCoach } from '#app/components/coach'
 import { answer } from '#app/ai/answer'
 import { icon } from '#app/components/icons'
 import { showDialog } from '#app/components/dialog'
 import { get, render, paintGrid, paintPair, paintSaved, paintStudy, clock, notify } from '#app/components/dashboard'
 
-export function mount(data) {
+export function mount(data, services = {}) {
   const db = createCatalog(data)
   const board = createBoard(db,loadSaved(db))
   const { state } = board
   const dialog = get('detail')
+  const coach = createCoach(db,createProgress(db.exercises),paintCoach,services)
   const ask = (id,q) => answer(db,id,q)
   for (const el of document.querySelectorAll('[data-icon]')) {
     el.innerHTML = icon(el.dataset.icon,20)
@@ -31,7 +35,10 @@ export function mount(data) {
     const button = e.target.closest('button')
     if (!button) return
     const d = button.dataset
-    if (d.save) {
+    if (d.coach) {
+      if (d.coach === 'open') get('coach').showModal()
+      coach.dispatch(d.coach,d.value)
+    } else if (d.save) {
       board.toggleSaved(d.save)
       if (!persist(state.saved)) notify('收藏仅保留至本次关闭')
       paintSaved(db,state,d.save)

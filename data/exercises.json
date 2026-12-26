@@ -1,0 +1,16 @@
+[
+  {
+    "id": "sym-missing-back",
+    "topicId": "symmetry",
+    "stage": "initial",
+    "relation": "{(1,2),(2,1),(2,3)}",
+    "options": [
+      { "id": "A", "text": "满足，1和2之间有双向边", "feedback": "找到一组双向边还不够。再看从2到3的边。" },
+      { "id": "B", "text": "不满足，缺少从3到2的边", "feedback": "" },
+      { "id": "C", "text": "不满足，缺少从3到3的自环", "feedback": "对称性不要求每个点都有自环。" }
+    ],
+    "correctOptionId": "B",
+    "hints": [],
+    "solution": "逐对检查反向边。(1,2) 和 (2,1) 互为反向，但 (2,3) 缺少反向的 (3,2)，所以 R 不满足对称性。"
+  }
+]

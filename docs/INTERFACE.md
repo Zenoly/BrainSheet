@@ -1,10 +1,10 @@
 # V2.0 接口约定
 
-当前接口全部为同进程的 JavaScript 调用和事件。模块间传递的字符串为纯文本，引用用英文 ID，展示用中文标题。新增可选字段保持旧调用方能正常运行。字段重命名或改变同步返回方式时，由 A 先组织兼容层及联调用例。
+看板沿用同进程的 JavaScript 调用和事件，训练新增[本机进度接口](#coach)。模块间传递的字符串为纯文本，引用用英文 ID，展示用中文标题。新增可选字段保持旧调用方能正常运行。字段重命名或改变同步返回方式时，由 A 先组织兼容层及联调用例。
 
 ## 1　内容接口（C 提供，A、B、D 使用）
 
-`loadData()` 从磁盘读取 UTF-8 JSON，合并为 `{chapters,opening,defaultPair,topics,pairs,frequency,properties}`。构建和浏览器均使用 `createCatalog(data)`，结构错误会抛出含“知识库校验失败”的异常。文件缺失或 JSON 语法错误由 Node 报错。
+`loadData()` 从磁盘读取 UTF-8 JSON，合并为 `{chapters,opening,defaultPair,topics,pairs,frequency,properties,exercises}`。构建和浏览器均使用 `createCatalog(data)`，结构错误会抛出含“知识库校验失败”的异常。文件缺失或 JSON 语法错误由 Node 报错。
 
 | 字段 | 类型和约束 | 用途 |
 | --- | --- | --- |
@@ -76,3 +76,57 @@ const result = answer(db, 'antisymmetry', 'R={(1,2),(2,1)}')
 ## 4　构建与测试（A 与 E）
 
 `buildPage({smoke:false})` 返回完整 HTML 文本。开启 smoke 后额外注入 tests/browser-smoke.js。页面顶部的 pre 以 data-status=passed 或 failed 报告结果。常规产物不含该脚本。开发服务提供 /、/index.html 和 /smoke，不向外暴露本地目录。
+
+<a id="coach"></a>
+## 5　能力训练（M5、M6）
+
+### 题库与构建（C、A）
+
+`data/exercises.json` 是数组。当前提供对称性初测 `sym-missing-back` 作为联调样例，C 在同一文件补齐其余八题。练习与正式考点分开计数，考频仍只读 `data/exams/frequency.json`。
+
+- `id` 为全库唯一的英文小写字母开头的稳定 ID，后续可含小写字母、数字或短横线。更换题目版本需换 ID。旧版本进度保留在存储中，读取到页面时过滤。
+- `topicId` 引用带关系检验能力的考点。`stage` 用 `initial`、`variant`、`retest` 分别表示初测、变式、复测。每个考点同阶段至多一题。
+- `relation` 是关系字符串，如 `{(1,2),(2,1),(2,3)}`。`options` 含三个 `{id,text,feedback}` 对象，选项 ID 在题内唯一。样例使用 A、B、C，顺序不影响 ID。错选反馈必填。`correctOptionId` 指向正确项，保留值 `skip` 表示用户明确选择“不会”。
+- `hints` 为按 P1 至 P4 排列的四条非空字符串，初测和复测为空数组。`solution` 为一套标准思路。所有文字使用纯文本。构建校验结构，C、D 负责语义核对。
+
+### 进度（A、E）
+
+`createProgress(exercises)` 在 `#app/core/progress` 中提供异步的 `loadProgress()`、`saveProgress(record)` 和布尔值 `offline`。仅 `file:` 使用独立的 localStorage 键 `brainsheet-coach-v1`。本机页面使用同源 HTTP，失败时不切换存储。SQLite 数据库由服务启动时自动创建，默认在被忽略的 `local/brainsheet.db`，可用环境变量 `BRAINSHEET_DB` 指定测试路径。
+
+| 请求 | 成功响应 |
+| --- | --- |
+| `GET /api/progress` | 200，记录数组，空库返回 `[]`，不依赖顺序 |
+| `PUT /api/progress/:questionId` | 200，返回该题最终存储的单条记录，相同请求重试保留原时间 |
+
+`saveProgress` 接收 `{questionId,maxHint,optionId?}`，将题目 ID 移入 URL，正文仅发 JSON，使用 `Content-Type: application/json`。请求和响应示例如下。
+
+```js
+const {loadProgress, saveProgress} = createProgress(db.exercises)
+await loadProgress()
+await saveProgress({questionId:'sym-missing-back', maxHint:0, optionId:'B'})
+// 返回 {questionId:'sym-missing-back', maxHint:0, optionId:'B', submittedAt:毫秒时间戳}
+```
+
+- 变式请求提示时省略 `optionId`，首次写 `maxHint:1`，每次只允许增加一级。返回的 `optionId`、`submittedAt` 均为 null。提交必须携带已保存的最高等级，无提示时传 0。未提交的选择只留在页面内。
+- 完成全部初测才开放变式。同考点变式首次提交后满 86,400,000 毫秒才开放复测，含边界。提交时间由本机服务或离线浏览器生成。服务端以写事务检查与更新每题唯一记录，不接受分数、提交时间等额外字段。
+- 错误响应为 `{error:中文消息}`。400 表示无效 JSON、字段、选项或提示范围，404 表示未知题目或路径，405 表示方法不符，409 表示已锁定、尚未开放或提示进度冲突，413 表示请求体超过 4096 字节，415 表示类型不符，500 表示服务端读写失败。遇到冲突重新读取，其他失败保留操作供重试。
+
+### 页面与计算（B、D、E）
+
+A 的 `createCoach(db,progress,paint,services)` 管理选择、忙碌、锁定、重试及恢复。B 可替换 `src/components/coach.js` 中的 `paintCoach(state)` 和已登记的 `src/styles/coach.css`。保留 `#coach` 弹窗、`#coach-body` 容器，关闭弹窗不重置看板。按钮由 `app.js` 委托给 `dispatch(action,value)`。
+
+| 按钮 data-coach | data-value | 行为 |
+| --- | --- | --- |
+| open | 无 | 打开并读取，优先恢复已请求提示的未提交题 |
+| question | questionId | 打开可用题或回看已提交题 |
+| choose | optionId 或 skip | 只更新选择 |
+| hint / submit | 无 | 请求下一级提示或保存首答，成功后才显示提示或解析 |
+| retry | 无 | 重试原请求，发生冲突时重读 |
+
+`state` 含 `busy,error,offline,sample,questions,question,pending,profile,recommendations`。列表 `questions` 仅包含可打开的题，`pending` 按考点给出 `{topicId,due}`。当前题可能为空，有题时提供题目 ID、考点 ID、标题、关系、选项 ID 与文字、`selected,submitted,submittedAt,maxHint,canHint,hint`。只有提交成功后才提供 `solution,result`。B 在忙碌或失败时禁用答题操作，允许关闭和失败重试。
+
+后续在 `mount(data,services)` 注入 D 的 `grade(question,optionId)`、`getHint(question,level)`、`buildProfile(records)` 和 E 的 `recommend(profile,frequency,now)`。前两者分别返回含 `feedback` 的结果和提示文本，画像函数可在组装时绑定题库。推荐仅在初测全部提交后调用，接收原始模拟考频对象和毫秒时间戳。E 单独维护 `src/core/priority.js`。当前样例仅展示已选项和题库解析，未接入这些业务实现。原 `answer` 保持同步。
+
+### 复验（E）
+
+用 Node.js 24 执行 `node --test tests/coach-progress.test.js`。测试通过 `createAppServer({filename,exercises,now})` 注入临时库、测试题和时钟，监听本机随机端口。写失败用临时库触发器模拟。另用独立数据库运行 `npm start`，从顶栏提交样例，重启同一数据库后核对选择和时间。再用独立浏览器配置断网打开构建文件，检查收藏和训练独立恢复。完整九题、实际隔日复测和真实试用按[任务书](COACH-MVP.md)另验。
