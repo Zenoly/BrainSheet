@@ -33,7 +33,7 @@ export function createSubjectController({
     if (!option) return
     const subject = model.get(option.dataset.subject)
     close()
-    if (subject.status !== 'ready') notify('「'+subject.name+'」内容待补充，当前仅上线离散数学')
+    if (subject.status !== 'ready') notify('「'+subject.name+'」内容待补充，当前仅上线离散与组合数学')
   })
   doc.addEventListener('click',event => {
     if (!menu.hidden && !wrap.contains(event.target)) close()

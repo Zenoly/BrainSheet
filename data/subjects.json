@@ -5,8 +5,7 @@
     { "id": "professional", "name": "专业知识课程", "note": "五门任选两门，各 30 分" }
   ],
   "subjects": [
-    { "id": "discrete-math", "name": "离散数学", "group": "math", "status": "ready" },
-    { "id": "combinatorics", "name": "组合数学", "group": "math", "status": "placeholder" },
+    { "id": "discrete-math", "name": "离散与组合数学", "group": "math", "status": "ready" },
     { "id": "computer-architecture", "name": "计算机系统构造", "group": "professional", "status": "placeholder" },
     { "id": "computer-network", "name": "计算机网络", "group": "professional", "status": "placeholder" },
     { "id": "software-engineering", "name": "软件工程", "group": "professional", "status": "placeholder" },
