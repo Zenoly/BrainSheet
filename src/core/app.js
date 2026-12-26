@@ -19,6 +19,9 @@ import { createAgent } from '#app/ai/agent'
 import { createLightExplainer } from '#app/ai/light'
 import { buildTopicContext } from '#app/ai/topic-context'
 import { createAiController } from '#app/core/ai-controller'
+import { createAccountController } from '#app/core/account-controller'
+import { createSubjectController } from '#app/core/subject-controller'
+import { createSubjectModel } from '#app/core/subjects'
 import { DEFAULT_SKILL_CDN, DEFAULT_SKILL_TTL_MS } from '#app/ai/config'
 
 function embeddedJson(id) {
@@ -105,12 +108,16 @@ export function mount(data, services = {}) {
     if (!context) return null
     return lightExplainer.explain({ question, context, signal, onStart, onText })
   }
+  const account = createAccountController({ notify })
+  const subjectModel = createSubjectModel(embeddedJson('subjects'))
+  createSubjectController({ model:subjectModel, notify })
   createAiController({
     keyStore,
     skillEngine,
     agent,
     buildTopicContext: id => buildTopicContext(db, id),
-    notify
+    notify,
+    onAccountAction: action => account.handle(action)
   })
 
   let chapterScroll = 0

@@ -1,0 +1,131 @@
+/* 账户设置下拉框与表单 */
+.user-btn.has-avatar {
+  position:relative;
+  padding:0;
+  flex:none;
+  overflow:hidden;
+}
+.user-btn.has-avatar img,
+.user-btn img,
+.user-menu-avatar img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  max-width:100%;
+  max-height:100%;
+  object-fit:cover;
+  object-position:center;
+  display:block;
+  border-radius:50%;
+}
+.user-menu {
+  min-width:210px;
+}
+.user-menu-head {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:8px 10px 10px;
+  margin-bottom:5px;
+  border-bottom:1px solid #2d4358;
+  flex-wrap:wrap;
+}
+.user-menu-avatar {
+  position:relative;
+  width:34px;
+  height:34px;
+  flex:none;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:#15263a;
+  border:1px solid #2b4055;
+  color:#c7d6e6;
+  overflow:hidden;
+}
+.user-menu-name {
+  font-size:.92rem;
+  color:#e4eef8;
+  max-width:120px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.user-menu-head small {
+  font-size:.72rem;
+  color:var(--mint);
+  border:1px solid #2d6e60;
+  border-radius:999px;
+  padding:1px 7px;
+}
+.user-menu button b {
+  margin-left:auto;
+  min-width:22px;
+  text-align:center;
+  padding:1px 6px;
+  border-radius:6px;
+  background:#22354a;
+  color:#c5d8ec;
+  font-size:.78rem;
+}
+.user-menu button.on {
+  background:#123936;
+  color:var(--mint);
+}
+
+#account-dialog {
+  width:min(460px,94%);
+}
+.account-form {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.account-form label {
+  font-size:.88rem;
+  color:#c5d8ec;
+}
+.account-form input {
+  width:100%;
+  box-sizing:border-box;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid #30465d;
+  background:#0d1827;
+  color:#e4eef8;
+  font-size:.95rem;
+}
+.account-form input:focus {
+  outline:none;
+  border-color:#389b87;
+}
+.account-note {
+  margin:2px 0 0;
+  font-size:.82rem;
+  line-height:1.6;
+  color:var(--muted);
+}
+.account-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:12px;
+}
+.account-qr {
+  width:150px;
+  height:150px;
+  display:grid;
+  place-items:center;
+  margin:0 auto 14px;
+  border:1px dashed #46647f;
+  border-radius:12px;
+  background:#0d1827;
+  color:#8aa0b8;
+  font-size:.84rem;
+}
+.account-bound {
+  margin:0 0 8px;
+  color:var(--mint);
+  font-weight:600;
+}
