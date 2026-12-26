@@ -80,7 +80,7 @@ aside {
   color:var(--muted);
   font-size:.72rem;
 }
-.heat {
+.profile {
   flex:1;
   display:flex;
   flex-direction:column;
@@ -92,6 +92,122 @@ aside {
   font-size:.78rem;
   padding:3px 8px;
   border-radius:5px;
+}
+#profile {
+  display:grid;
+  gap:12px;
+  margin:14px 0 15px;
+  flex:1;
+  align-content:start;
+}
+.profile-summary {
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:10px;
+}
+.profile-summary strong {
+  font-size:.9rem;
+}
+.profile-summary span {
+  color:var(--muted);
+  font-size:.72rem;
+  text-align:right;
+}
+.profile-chart {
+  display:grid;
+  gap:10px;
+}
+.profile-topic {
+  padding:11px 12px;
+  border:1px solid #26394c;
+  border-radius:10px;
+  background:#111f30;
+}
+.profile-line {
+  display:grid;
+  grid-template-columns:minmax(60px,auto) minmax(50px,1fr) auto;
+  gap:10px;
+  align-items:center;
+}
+.profile-name {
+  font-size:.94rem;
+}
+.profile-value {
+  display:flex;
+  align-items:baseline;
+  gap:4px;
+  white-space:nowrap;
+}
+.profile-value b {
+  font:600 1.05rem/1.2 ui-monospace,monospace;
+}
+.profile-value span {
+  color:var(--muted);
+  font-size:.72rem;
+}
+.profile-label {
+  margin-right:3px;
+}
+.profile-info {
+  position:relative;
+  margin-left:2px;
+}
+.profile-info summary {
+  color:var(--muted);
+  cursor:pointer;
+  font-size:.78rem;
+  list-style:none;
+}
+.profile-info summary::-webkit-details-marker {
+  display:none;
+}
+.profile-info p {
+  position:absolute;
+  z-index:5;
+  top:22px;
+  right:0;
+  width:230px;
+  max-width:70vw;
+  padding:9px 11px;
+  border:1px solid #365069;
+  border-radius:8px;
+  background:#0c1a29;
+  box-shadow:0 8px 24px #0008;
+  color:var(--text);
+  font-size:.75rem;
+  line-height:1.55;
+  white-space:normal;
+}
+.profile-track {
+  height:7px;
+  min-width:0;
+  overflow:hidden;
+  border-radius:999px;
+  background:#213247;
+}
+.profile-track i {
+  display:block;
+  height:100%;
+  border-radius:inherit;
+  background:linear-gradient(90deg,#238e82,var(--mint));
+  transition:width .25s ease;
+}
+.profile-entry {
+  justify-self:start;
+  padding:7px 11px;
+  border-radius:7px;
+  background:#1b4547;
+  color:var(--mint);
+  font-size:.8rem;
+}
+.profile-entry:hover {
+  background:#205457;
+}
+.heat {
+  flex:1;
+  display:flex;
+  flex-direction:column;
 }
 #heat {
   display:grid;

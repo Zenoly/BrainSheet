@@ -56,7 +56,7 @@ nav {
   flex:0;
   grid-auto-rows:35px;
 }
-.heat {
+.profile,.heat {
   flex:0;
 }
 .tile {
@@ -241,6 +241,9 @@ aside {
 }
 .compare .duo p,.compare .hint {
   line-height:1.45;
+}
+#profile {
+  margin:9px 0;
 }
 #heat {
   margin:9px 0;

@@ -34,6 +34,8 @@
     check(!cards().includes('交集'),'换批')
     click('[data-ch="relations"]')
     check(one('#count').textContent.includes('8 个考点'),'章节筛选')
+    check(document.querySelectorAll('#profile .profile-topic').length === 3 &&
+      one('#profile [data-coach="open"]'),'用户画像与能力测试入口')
     check(document.querySelectorAll('#heat [data-year]').length === 40,'热力图')
     const save = '#grid [data-save="antisymmetry"]'
     if (one(save).getAttribute('aria-pressed') === 'true') click(save)

@@ -6,6 +6,7 @@ import { createCoach } from '#app/core/coach'
 import { recommend } from '#app/core/priority'
 import { paintCoach } from '#app/components/coach'
 import { pendingPanel } from '#app/components/recommendations'
+import { learningProfile } from '#app/components/profile'
 import { answer } from '#app/ai/answer'
 import { grade, getHint, createProfileBuilder } from '#app/ai/coach'
 import { icon } from '#app/components/icons'
@@ -38,6 +39,7 @@ export function mount(data, services = {}) {
   function paintPending() {
     const panel = get('recommend')
     const profile = currentProfile()
+    get('profile').innerHTML = learningProfile(db,profile,Date.now())
     const result = coachState?.recommendations ?? recommend(profile,db.frequency,Date.now())
     const listHeight = panel.querySelector('.recommend-list')?.getBoundingClientRect().height
     panel.innerHTML = pendingPanel(db,result,profile,expanded ? db.topics.length : 3)
