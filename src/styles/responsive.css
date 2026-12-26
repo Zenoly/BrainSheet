@@ -52,11 +52,7 @@ nav {
   flex-wrap:wrap;
   gap:12px;
 }
-#heat {
-  flex:0;
-  grid-auto-rows:35px;
-}
-.profile,.heat {
+.profile,.guide {
   flex:0;
 }
 .tile {
@@ -104,9 +100,6 @@ nav {
 }
 .live button {
   margin-left:0;
-}
-#heat {
-  grid-auto-rows:30px;
 }
 .tile {
   padding:14px 17px 0;
@@ -176,9 +169,6 @@ nav button {
 #inside {
   padding:17px;
 }
-#heat .row>:first-child {
-  width:92px;
-}
 #toast {
   width:max-content;
   max-width:95%;
@@ -242,12 +232,8 @@ aside {
 .compare .duo p,.compare .hint {
   line-height:1.45;
 }
-#profile {
+#profile,#progress-guide {
   margin:9px 0;
-}
-#heat {
-  margin:9px 0;
-  grid-auto-rows:minmax(22px,1fr);
 }
 }
 @media(min-width:671px) and (max-width:835px) {

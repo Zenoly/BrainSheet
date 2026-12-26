@@ -35,14 +35,21 @@
     click('[data-ch="relations"]')
     check(one('#count').textContent.includes('8 个考点'),'章节筛选')
     check(document.querySelectorAll('#profile .profile-topic').length === 3 &&
-      one('#profile [data-coach="open"]'),'用户画像与能力测试入口')
-    check(document.querySelectorAll('#heat [data-year]').length === 40,'热力图')
+      one('#profile [data-coach="open"]'),'默认三章与训练入口')
+    check(document.querySelectorAll('#progress-guide .status-guide-row').length === 4,'能力状态说明')
+    click('#profile-toggle')
+    const expandedProgress = one('#profile-chart')
+    const canScroll = expandedProgress.scrollHeight > expandedProgress.clientHeight
+    const nineVisible = document.querySelectorAll('#profile .profile-topic').length === 9
+    click('#profile-toggle')
+    check(nineVisible && canScroll && document.querySelectorAll('#profile .profile-topic').length === 3,
+      '章节进度展开滑动与收起')
     const save = '#grid [data-save="antisymmetry"]'
     if (one(save).getAttribute('aria-pressed') === 'true') click(save)
     click(save)
     check(JSON.parse(localStorage.getItem(key)).includes('antisymmetry'),'收藏持久化')
-    click('#heat [data-open="antisymmetry"][data-year="2023"]')
-    check(one('#detail').open && one('#inside').textContent.includes('涉及 3 题'),'热力图详情')
+    click('#grid [data-open="antisymmetry"]')
+    check(one('#detail').open && one('#inside').textContent.includes('反对称性'),'知识点详情')
     const beforeDialog = cards().join(',')
     click('#inside [data-ai]')
     const ask = query => {

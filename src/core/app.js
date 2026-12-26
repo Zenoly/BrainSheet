@@ -6,7 +6,7 @@ import { createCoach } from '#app/core/coach'
 import { recommend } from '#app/core/priority'
 import { paintCoach } from '#app/components/coach'
 import { pendingPanel } from '#app/components/recommendations'
-import { learningProfile } from '#app/components/profile'
+import { chapterProgress, chapterProgressGuide } from '#app/components/profile'
 import { createRecite } from '#app/core/recite'
 import { answer } from '#app/ai/answer'
 import { grade, getHint, createProfileBuilder } from '#app/ai/coach'
@@ -55,13 +55,24 @@ export function mount(data, services = {}) {
 
   let coachState = null
   let expanded = false
+  let progressExpanded = false
   function currentProfile() {
     return coachState?.profile ?? untestedProfile()
   }
   function paintPending() {
     const panel = get('recommend')
     const profile = currentProfile()
-    get('profile').innerHTML = learningProfile(db,profile,Date.now())
+    const profilePanel = get('profile')
+    const progressHeight = profilePanel.querySelector('.profile-chart')?.getBoundingClientRect().height
+    profilePanel.innerHTML = chapterProgress(db,profile,progressExpanded ? 9 : 3)
+    profilePanel.classList.toggle('expanded',progressExpanded)
+    if (progressExpanded && progressHeight !== undefined) {
+      profilePanel.querySelector('.profile-chart').style.height = progressHeight + 'px'
+    }
+    const progressToggle = get('profile-toggle')
+    progressToggle.textContent = progressExpanded ? '收起' : '查看全部 9 章'
+    progressToggle.setAttribute('aria-expanded',progressExpanded)
+    get('progress-guide').innerHTML = chapterProgressGuide(db,profile)
     const result = coachState?.recommendations ?? recommend(profile,db.frequency,Date.now())
     const listHeight = panel.querySelector('.recommend-list')?.getBoundingClientRect().height
     panel.innerHTML = pendingPanel(db,result,profile,expanded ? db.topics.length : 3)
@@ -75,6 +86,10 @@ export function mount(data, services = {}) {
   }
   get('recommend-toggle').onclick = () => {
     expanded = !expanded
+    paintPending()
+  }
+  get('profile-toggle').onclick = () => {
+    progressExpanded = !progressExpanded
     paintPending()
   }
   const paint = state => {

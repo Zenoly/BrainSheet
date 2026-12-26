@@ -1,7 +1,6 @@
 import { icon, palette } from '#app/components/icons'
 import { escapeHtml as esc } from '#app/components/html'
 import { badge, card, compare } from '#app/components/cards'
-import { heatmap } from '#app/components/heat'
 import { summaryCard, summaryMenu, savedSummary } from '#app/components/properties'
 
 export const get = id => document.getElementById(id)
@@ -88,7 +87,6 @@ export function render(db, state) {
   get('count').textContent = '共 ' + (state.mode === 'pairs'
     ? db.pairsFor(state.chapter).length + ' 组' : state.pool.length + (state.mode === 'saved' ? ' 项' : ' 个考点'))
   get('control').hidden = state.mode !== 'board' || state.chapter !== null
-  get('heat').innerHTML = heatmap(db,state.chapter)
   paintStudy(db,state)
   paintGrid(db,state)
   paintPair(db,state)
