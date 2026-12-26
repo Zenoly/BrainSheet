@@ -50,7 +50,8 @@
 
 /* 模型配置与 AI 详解弹窗 */
 #api-key-dialog,
-#agent-dialog {
+#agent-dialog,
+#account-dialog {
   color:inherit;
   padding:0;
   border:1px solid #31475b;
@@ -68,7 +69,8 @@
   max-height:90svh;
 }
 #api-key-dialog::backdrop,
-#agent-dialog::backdrop {
+#agent-dialog::backdrop,
+#account-dialog::backdrop {
   background:#020812b8;
   backdrop-filter:blur(6px);
 }

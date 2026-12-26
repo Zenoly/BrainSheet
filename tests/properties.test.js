@@ -16,7 +16,7 @@ test('二元关系按需进入综合归纳，从收藏进入后可返回原章',
   const html = buildPage()
   assert.doesNotMatch(html,/data-density|id="density"|id="individual"/)
   const nav = html.match(/<nav[^>]*>([\s\S]*?)<\/nav>/)[1]
-  assert.deepEqual([...nav.matchAll(/data-mode="([^"]+)"/g)].map(m=>m[1]), ['board','pairs','saved','recite'])
+  assert.deepEqual([...nav.matchAll(/data-mode="([^"]+)"/g)].map(m=>m[1]), ['board','pairs','recite'])
   const b = createBoard(db)
   assert.throws(()=>b.select('study'))
   b.select('saved')

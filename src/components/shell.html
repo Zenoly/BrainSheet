@@ -11,11 +11,15 @@
 <header>
 <div class="bar">
 <div class="brand"><img src="{{brandIcon}}" width="38" height="38" alt="">会了吗</div>
-<div class="subject">同等学力<span>/</span>离散数学</div>
+<div class="subject-wrap" id="subject-wrap">
+<button type="button" class="subject" id="subject-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="subject-menu" title="切换学科">
+<span class="subject-root">同等学力</span><span class="subject-sep">/</span><span class="subject-current" id="subject-name">离散与组合数学</span><span class="subject-caret" aria-hidden="true"></span>
+</button>
+<div class="subject-menu" id="subject-menu" role="menu" hidden></div>
+</div>
 <nav id="nav">
 <button data-mode="board" class="on">知识看板</button>
 <button data-mode="pairs">易混辨析</button>
-<button data-mode="saved">我的收藏 <b id="num">0</b></button>
 <button data-coach="open" aria-controls="coach">能力训练 <b id="coach-count" hidden></b></button>
 <button data-mode="recite" class="recite-entry">知识背诵</button>
 </nav>
@@ -24,10 +28,21 @@
 <time id="time"></time>
 <button class="icon" id="full" title="切换全屏" aria-label="切换全屏" data-icon="full"></button>
 <div class="user-wrap" id="user-wrap">
-<button type="button" class="icon user-btn" id="user-btn" title="用户菜单" aria-label="用户菜单" aria-haspopup="menu" aria-expanded="false" aria-controls="user-menu" data-icon="user"></button>
+<button type="button" class="icon user-btn" id="user-btn" title="账户设置" aria-label="账户设置" aria-haspopup="menu" aria-expanded="false" aria-controls="user-menu" data-icon="user"></button>
 <div class="user-menu" id="user-menu" role="menu" hidden>
+<div class="user-menu-head" id="user-menu-head">
+<span class="user-menu-avatar" id="user-menu-avatar" data-icon="user"></span>
+<span class="user-menu-name" id="user-menu-name">未设置昵称</span>
+<small id="user-menu-wechat" hidden>已绑定微信</small>
+</div>
+<button type="button" role="menuitem" data-mode="saved">我的收藏 <b id="num">0</b></button>
+<button type="button" role="menuitem" data-account="avatar">从本地获取头像</button>
+<button type="button" role="menuitem" data-account="wechat">绑定微信</button>
+<button type="button" role="menuitem" data-account="nickname">修改昵称</button>
+<button type="button" role="menuitem" data-account="password">修改密码</button>
 <button type="button" role="menuitem" data-key-open>模型配置</button>
 </div>
+<input type="file" id="avatar-input" accept="image/*" hidden>
 </div></div>
 </div>
 </header>
@@ -109,6 +124,15 @@
 <form method="dialog"><button class="icon" aria-label="关闭 AI 详解" title="关闭" data-icon="close"></button></form>
 </div>
 <div id="agent-body"></div>
+</div>
+</dialog>
+<dialog id="account-dialog" aria-labelledby="account-title">
+<div class="ai-modal account-modal">
+<div class="modalhead">
+<h2 id="account-title">账户设置</h2>
+<form method="dialog"><button class="icon" aria-label="关闭账户设置" title="关闭" data-icon="close"></button></form>
+</div>
+<div id="account-body"></div>
 </div>
 </dialog>
 <div id="toast" role="status" hidden></div>

@@ -74,6 +74,12 @@ export function paintNav(mode) {
     b.classList.toggle('on',active)
     b.setAttribute('aria-pressed',active)
   }
+  const saved = document.querySelector('#user-menu [data-mode="saved"]')
+  if (saved) {
+    const active = mode === 'saved'
+    saved.classList.toggle('on',active)
+    saved.setAttribute('aria-current',active ? 'page' : 'false')
+  }
 }
 
 export function render(db, state) {

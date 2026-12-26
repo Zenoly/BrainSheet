@@ -1,0 +1,133 @@
+/* 学科下拉框（仅展示学科清单，不做实际切换） */
+.subject-wrap {
+  position:relative;
+  border-left:1px solid #354353;
+  padding-left:22px;
+  flex:none;
+}
+.subject-wrap .subject {
+  gap:8px;
+  padding:7px 8px;
+  border-radius:8px;
+  font-size:.94rem;
+  color:#c2cfdf;
+  border:none;
+  white-space:nowrap;
+}
+.subject-wrap .subject:hover,
+.subject-wrap .subject[aria-expanded="true"] {
+  background:#1a2d42;
+  color:var(--mint);
+}
+.subject-root {
+  color:#c2cfdf;
+}
+.subject-sep {
+  color:#506478;
+}
+.subject-current {
+  color:var(--mint);
+  font-weight:600;
+}
+.subject-caret {
+  width:0;
+  height:0;
+  border-left:4px solid transparent;
+  border-right:4px solid transparent;
+  border-top:5px solid #7d93aa;
+  margin-left:2px;
+}
+.subject-menu {
+  position:absolute;
+  top:calc(100% + 10px);
+  left:0;
+  width:270px;
+  max-height:min(70vh,520px);
+  overflow-y:auto;
+  padding:8px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  border-radius:12px;
+  border:1px solid #2d4358;
+  background:#111e2d;
+  box-shadow:0 16px 38px #00000080;
+  z-index:20;
+}
+.subject-menu-head {
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  padding:5px 8px 8px;
+  border-bottom:1px solid #2d4358;
+  color:#d5e2ef;
+  font-size:.9rem;
+  font-weight:600;
+}
+.subject-menu-head small {
+  color:var(--muted);
+  font-size:.74rem;
+  font-weight:400;
+}
+.subject-group {
+  margin-top:8px;
+}
+.subject-group-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  padding:2px 8px 5px;
+  color:#8aa0b8;
+  font-size:.78rem;
+}
+.subject-group-head small {
+  color:#6b839b;
+  font-size:.72rem;
+}
+.subject-option {
+  width:100%;
+  height:36px;
+  justify-content:space-between;
+  padding:0 9px;
+  border-radius:8px;
+  color:#d5e2ef;
+  font-size:.9rem;
+  text-align:left;
+}
+.subject-option:hover,
+.subject-option.on {
+  background:#1a2d42;
+  color:var(--mint);
+}
+.subject-tag {
+  font-size:.72rem;
+  color:#8aa0b8;
+  border:1px solid #334a60;
+  border-radius:999px;
+  padding:1px 7px;
+  white-space:nowrap;
+}
+.subject-tag.ready {
+  color:var(--mint);
+  border-color:#2d6e60;
+}
+@media(max-width:1050px) {
+  .subject-wrap {
+    padding-left:14px;
+  }
+}
+@media(max-width:670px) {
+  .subject-wrap {
+    border-left:none;
+    padding-left:0;
+  }
+  .subject-root,
+  .subject-sep {
+    display:none;
+  }
+  .subject-menu {
+    left:auto;
+    right:0;
+    width:240px;
+  }
+}

@@ -21,6 +21,7 @@ export function createAiController({
   agent,
   buildTopicContext = null,
   notify = () => {},
+  onAccountAction = null,
   document: doc = globalThis.document
 } = {}) {
   const $ = id => doc.getElementById(id)
@@ -447,6 +448,13 @@ export function createAiController({
       return
     }
     if (!userMenu.hidden && !closest('#user-wrap')) closeUserMenu()
+    if (closest('#user-menu [data-mode="saved"]')) closeUserMenu()
+    if (closest('[data-account]')) {
+      event.preventDefault()
+      closeUserMenu()
+      onAccountAction?.(closest('[data-account]').dataset.account)
+      return
+    }
     if (closest('[data-key-open]')) {
       event.preventDefault()
       closeUserMenu()
