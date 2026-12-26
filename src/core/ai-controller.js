@@ -13,11 +13,13 @@ import {
   renderAgentEmpty,
   fillModelOptions
 } from '#app/components/ai'
+import { formatTopicContext } from '#app/ai/topic-context'
 
 export function createAiController({
   keyStore,
   skillEngine,
   agent,
+  buildTopicContext = null,
   notify = () => {},
   document: doc = globalThis.document
 } = {}) {
@@ -307,8 +309,25 @@ export function createAiController({
     bindAgentEvents()
   }
 
-  async function openAgent() {
+  async function openAgent({ topicId = null } = {}) {
     if (keyDialog.open) keyDialog.close()
+    let nextContext = null
+    if (topicId && typeof buildTopicContext === 'function') {
+      try {
+        nextContext = buildTopicContext(topicId)
+      } catch {
+        nextContext = null
+      }
+    }
+    const nextKey = nextContext ? nextContext.kind + ':' + nextContext.id : ''
+    if (nextKey !== contextKey) {
+      // 切换知识点或切回通用助手时开启新会话，避免上一张卡的内容混入提示词。
+      conversation = []
+      agentContext = nextContext
+      contextKey = nextKey
+    } else {
+      agentContext = nextContext
+    }
     ensureAgentShell()
     await loadSaved()
     paintAgentModel()
@@ -358,7 +377,7 @@ export function createAiController({
         providerId: record.provider,
         model,
         messages: conversation,
-        context: '',
+        context: agentContext ? formatTopicContext(agentContext) : '',
         signal: abort.signal,
         onEvent: event => {
           if (!event) return

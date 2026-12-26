@@ -16,6 +16,8 @@ import { renderRecite, bindReciteGestures, bindReciteDetails } from '#app/compon
 import { createKeyStore } from '#app/ai/keystore'
 import { createSkillEngine } from '#app/ai/skills'
 import { createAgent } from '#app/ai/agent'
+import { createLightExplainer } from '#app/ai/light'
+import { buildTopicContext } from '#app/ai/topic-context'
 import { createAiController } from '#app/core/ai-controller'
 import { DEFAULT_SKILL_CDN, DEFAULT_SKILL_TTL_MS } from '#app/ai/config'
 
@@ -97,10 +99,17 @@ export function mount(data, services = {}) {
     fetchImpl
   })
   const agent = services.agent || createAgent({ keyStore, skillEngine, fetchImpl, localProxy })
+  const lightExplainer = services.lightExplainer || createLightExplainer({ keyStore, fetchImpl, localProxy })
+  const lightAsk = async ({ topicId, question, signal, onStart, onText }) => {
+    const context = buildTopicContext(db, topicId)
+    if (!context) return null
+    return lightExplainer.explain({ question, context, signal, onStart, onText })
+  }
   createAiController({
     keyStore,
     skillEngine,
     agent,
+    buildTopicContext: id => buildTopicContext(db, id),
     notify
   })
 
@@ -225,7 +234,7 @@ export function mount(data, services = {}) {
       paintSaved(db,state,d.save)
       if (state.mode === 'saved') render(db,state)
     } else if (d.open || d.ai) {
-      showDialog(db, state.saved, { id: d.open || d.ai, year:d.year, ai:!!d.ai }, ask)
+      showDialog(db, state.saved, { id: d.open || d.ai, year:d.year, ai:!!d.ai }, ask, lightAsk)
     } else if ('reciteReveal' in d) {
       recite.reveal()
       paintRecite()
