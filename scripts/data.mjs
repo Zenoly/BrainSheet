@@ -43,7 +43,9 @@ export function loadData(exercises = json('exercises')) {
     if (rows.some(t => t.chapter !== ch.id)) throw new Error(ch.id + ' 文件和章节不一致')
     return rows
   })
-  validateExercises(exercises,topics)
+  // null 用于现行考纲站点，三阶段旧题只在兼容性测试中使用。
+  if (exercises === null) exercises = []
+  else validateExercises(exercises,topics)
   const data = { ...base, topics, exercises, properties:json('properties'), pairs:json('pairs'), frequency:json('exams/frequency') }
   createCatalog(data)
   return data

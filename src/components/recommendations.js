@@ -1,6 +1,6 @@
 import { escapeHtml as esc } from '#app/components/html'
 
-const actions = { retest:'待复测', variant:'去训练' }
+const actions = { review:'到期复习', practice:'去训练' }
 const round = value => Math.round(value * 10) / 10
 
 function meta(entry) {

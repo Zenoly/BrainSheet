@@ -9,7 +9,7 @@ const source = JSON.parse(readFileSync(new URL('../docs/tasks/exercise-source.js
 const { exercises, topics, frequency } = loadData()
 const byId = items => new Map(items.map(item => [item.id,item]))
 
-test('正式九题覆盖三考点的初测、变式和复测，保留首题与模拟口径', () => {
+test('兼容样本覆盖三考点的初测、变式和复测，保留首题与模拟口径', () => {
   assert.equal(exercises.length,9)
   assert.equal(byId(exercises).size,9)
   for (const topicId of ['symmetry','antisymmetry','transitivity']) {
@@ -66,9 +66,12 @@ test('变式独有 12 条递进提示，P4 与标准思路一致，初测和复�
   }
 })
 
-test('离线页内嵌正式题库，不依赖原始题表', () => {
+test('离线页仅内嵌考纲练习，旧九题不进入页面', () => {
   const html = buildPage()
   const catalog = JSON.parse(html.match(/id="catalog">([^<]+)<\/script>/)[1])
-  assert.deepEqual(catalog.exercises,exercises)
+  assert.deepEqual(catalog.exercises,[])
+  const bank = JSON.parse(html.match(/id="practice-data">([^<]+)<\/script>/)[1])
+  assert.equal(bank.length,598)
+  for (const q of exercises) assert(!html.includes(q.id))
   assert.doesNotMatch(html,/exercise-source\.json|coach-mvp\.csv/)
 })

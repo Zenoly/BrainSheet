@@ -2,6 +2,7 @@ import { mkdirSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { nextAttempt } from '#app/core/attempts'
+import { advance, progressView } from '#app/core/practice'
 
 export function openProgress(filename) {
   mkdirSync(dirname(filename),{recursive:true})
@@ -19,7 +20,28 @@ export function openProgress(filename) {
     VALUES (?,?,?,?) ON CONFLICT(question_id) DO UPDATE SET
     option_id=excluded.option_id, max_hint=excluded.max_hint, submitted_at=excluded.submitted_at`)
 
+  db.exec('CREATE TABLE IF NOT EXISTS practice_progress (id TEXT PRIMARY KEY, state TEXT NOT NULL) STRICT')
+  const practiceRows = db.prepare('SELECT id,state FROM practice_progress')
+  const find = db.prepare('SELECT state FROM practice_progress WHERE id=?')
+  const upsert = db.prepare('INSERT INTO practice_progress VALUES (?,?) ON CONFLICT(id) DO UPDATE SET state=excluded.state')
   return {
+    practiceAll(bank) {
+      return Object.fromEntries(practiceRows.all().filter(row => bank.has(row.id))
+        .map(row => [row.id,progressView(bank.get(row.id),JSON.parse(row.state))]))
+    },
+    practiceSave(q, body, now) {
+      db.exec('BEGIN IMMEDIATE')
+      try {
+        const previous = find.get(q.id)
+        const record = advance(q,previous && JSON.parse(previous.state),body,now())
+        upsert.run(q.id,JSON.stringify(record))
+        db.exec('COMMIT')
+        return progressView(q,record)
+      } catch (error) {
+        if (db.isTransaction) db.exec('ROLLBACK')
+        throw error
+      }
+    },
     all: () => rows.all(),
     save(exercises, id, body, now) {
       // 同库多实例也要先取得写锁，再检查首次提交与最高提示。

@@ -80,7 +80,11 @@ const result = answer(db, 'antisymmetry', 'R={(1,2),(2,1)}')
 
 <a id="coach" name="coach"></a>
 
-## 5　能力训练（M1–M6）
+## 5　考纲练习
+
+当前页面使用 #training。本机 GET /api/practice 返回 items 和 records，题面不附答案。PUT /api/practice/{id} 接收 revision、action 及提交时的 input 字符串。action 为 hint、submit、skip 或 retry。初始 revision 为 0，成功后使用响应的新版本，过期请求返回 409。只返回已解锁的提示和提交后的解答。SQLite 表 practice_progress 与离线键 brainsheet-practice-v1 分开保存进度。本机为单人共享库。旧接口 /api/progress 返回 410。
+
+### 历史能力训练（下列 M1–M6 契约已停用）
 
 ### 题库与构建（C、A）
 
