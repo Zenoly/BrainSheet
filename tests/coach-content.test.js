@@ -1,0 +1,74 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { verify } from '#app/ai/relations'
+import { loadData } from '../scripts/data.mjs'
+import { buildPage } from '../scripts/build.mjs'
+
+const source = JSON.parse(readFileSync(new URL('../docs/tasks/exercise-source.json',import.meta.url),'utf8'))
+const { exercises, topics, frequency } = loadData()
+const byId = items => new Map(items.map(item => [item.id,item]))
+
+test('正式九题覆盖三考点的初测、变式和复测，保留首题与模拟口径', () => {
+  assert.equal(exercises.length,9)
+  assert.equal(byId(exercises).size,9)
+  for (const topicId of ['symmetry','antisymmetry','transitivity']) {
+    const questions = exercises.filter(q => q.topicId === topicId)
+    assert.deepEqual(questions.map(q => q.stage).sort(),['initial','retest','variant'])
+    assert.equal(new Set(questions.map(q => q.relation)).size,3)
+    assert.equal(byId(topics).get(topicId).check,topicId)
+  }
+  assert.equal(byId(exercises).get('sym-missing-back').correctOptionId,'B')
+  assert.equal(frequency.isMock,true)
+  assert.equal(Object.keys(frequency.counts).length,32)
+  assert.ok(exercises.every(q => !Object.hasOwn(frequency.counts,q.id)))
+})
+
+test('按 ID 对照底稿和关系检验，乱序后九题答案与 18 条错因一致', () => {
+  const original = byId(source)
+  const shuffled = exercises.toReversed().map(q => ({...q,options:q.options.toReversed()}))
+  let wrong = 0
+  for (const q of loadData(shuffled).exercises) {
+    const draft = original.get(q.id)
+    assert.ok(draft,q.id)
+    for (const key of ['topicId','stage','relation','correctOptionId']) {
+      assert.equal(q[key],draft[key],q.id+' '+key)
+    }
+    assert.deepEqual(byId(q.options),byId(draft.options),q.id)
+    const check = verify(q.topicId,q.relation)
+    assert.equal(check.kind,'check',q.id)
+    for (const option of q.options) {
+      if (option.id === q.correctOptionId) {
+        assert.ok(option.text.startsWith(check.holds ? '满足' : '不满足'),q.id)
+      } else {
+        assert.ok(option.feedback.trim(),q.id+' '+option.id)
+        wrong++
+      }
+    }
+  }
+  assert.equal(wrong,18)
+})
+
+test('变式独有 12 条递进提示，P4 与标准思路一致，初测和复测均无提示', () => {
+  const hints = exercises.flatMap(q => q.hints)
+  assert.equal(hints.length,12)
+  assert.equal(new Set(hints).size,12)
+  assert.equal(new Set(exercises.map(q => q.solution)).size,9)
+  for (const q of exercises) {
+    if (q.stage === 'variant') {
+      assert.equal(q.hints.length,4)
+      assert.equal(q.hints[3],q.solution)
+      assert.ok(q.hints.slice(0,3).every(s => !s.includes(q.solution)))
+    } else assert.deepEqual(q.hints,[])
+    for (const text of [q.relation,q.solution,...q.hints,...q.options.flatMap(o => [o.text,o.feedback])]) {
+      assert.doesNotMatch(text,/<[^>]+>|真题预测|测试思路/,q.id)
+    }
+  }
+})
+
+test('离线页内嵌正式题库，不依赖原始题表', () => {
+  const html = buildPage()
+  const catalog = JSON.parse(html.match(/id="catalog">([^<]+)<\/script>/)[1])
+  assert.deepEqual(catalog.exercises,exercises)
+  assert.doesNotMatch(html,/exercise-source\.json|coach-mvp\.csv/)
+})
