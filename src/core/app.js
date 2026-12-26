@@ -1,14 +1,10 @@
 import { createCatalog } from '#app/content/catalog'
 import { loadSaved, persist, loadRecite, persistRecite } from '#app/core/storage'
 import { createBoard } from '#app/core/board'
-import { createProgress } from '#app/core/progress'
-import { createCoach } from '#app/core/coach'
-import { recommend } from '#app/core/priority'
-import { paintCoach } from '#app/components/coach'
+import { mountPractice } from '#app/components/practice'
 import { pendingPanel } from '#app/components/recommendations'
 import { createRecite } from '#app/core/recite'
 import { answer } from '#app/ai/answer'
-import { grade, getHint, createProfileBuilder } from '#app/ai/coach'
 import { icon } from '#app/components/icons'
 import { showDialog } from '#app/components/dialog'
 import { get, render, paintNav, paintGrid, paintPair, paintSaved, paintStudy, clock, notify } from '#app/components/dashboard'
@@ -44,28 +40,12 @@ export function mount(data, services = {}) {
   const reciteInside = get('recite-inside')
   const ask = (id,q) => answer(db,id,q)
 
-  // D 的画像未注入时，只声明训练点尚未测试，不推算任何掌握度。
-  function untestedProfile() {
-    const rows = []
-    for (const question of db.exercises) {
-      if (rows.some(row => row.topicId === question.topicId)) continue
-      rows.push({ topicId:question.topicId, score:null, maxHint:0, due:null,
-        initial:null, variant:null, retest:null })
-    }
-    return { initialComplete:false, allCorrect:false, rows }
-  }
-
-  let coachState = null
+  let overview = { rows:[], items:[] }
   let expanded = false
-  function currentProfile() {
-    return coachState?.profile ?? untestedProfile()
-  }
   function paintPending() {
     const panel = get('recommend')
-    const profile = currentProfile()
-    const result = coachState?.recommendations ?? recommend(profile,db.frequency,Date.now())
     const listHeight = panel.querySelector('.recommend-list')?.getBoundingClientRect().height
-    panel.innerHTML = pendingPanel(db,result,profile,expanded ? db.topics.length : 3)
+    panel.innerHTML = pendingPanel(db,overview,overview,expanded ? db.topics.length : 3)
     panel.classList.toggle('expanded',expanded)
     if (expanded && listHeight !== undefined) {
       panel.querySelector('.recommend-list').style.height = listHeight + 'px'
@@ -78,13 +58,12 @@ export function mount(data, services = {}) {
     expanded = !expanded
     paintPending()
   }
-  const paint = state => {
-    coachState = state
-    paintCoach(state)
+  const practice = mountPractice(get('practice'),embeddedJson('practice-data'),db,(next,total) => {
+    overview = next
+    const count = get('coach-count')
+    count.hidden = !total.count
+    count.textContent = total.count+'/'+total.size
     if (!get('dashboard').hidden) paintPending()
-  }
-  const coach = createCoach(db,createProgress(db.exercises),paint,{
-    grade, getHint, buildProfile:createProfileBuilder(db.exercises), recommend, ...services
   })
   for (const el of document.querySelectorAll('[data-icon]')) {
     el.innerHTML = icon(el.dataset.icon,20)
@@ -185,9 +164,7 @@ export function mount(data, services = {}) {
     paintNav(active ? 'coach' : state.mode)
     if (active) {
       back.lastElementChild.textContent = {board:'返回看板',pairs:'返回易混辨析',saved:'返回我的收藏'}[state.mode]
-      const target = history.state?.questionId
-      if (target && coachState?.questions.some(q => q.id === target)) coach.dispatch('question',target)
-      else coach.dispatch('open')
+      practice.open(history.state?.questionId)
     } else paintPending()
     window.scrollTo(0,active ? 0 : boardScroll)
     const focus = active ? get('coach-title') : entry
@@ -227,8 +204,9 @@ export function mount(data, services = {}) {
         history.pushState({fromBoard:true,questionId:d.value},'','#training')
         syncPage()
       }
-    } else if (d.coach) {
-      coach.dispatch(d.coach,d.value)
+    } else if (d.mode === 'recite') {
+      // 背诵是覆盖当前页面的弹窗，不能作为看板模式传入 select。
+      openRecite()
     } else if (d.mode && !training.hidden) {
       if (d.mode !== state.mode) {
         select(d.mode)
@@ -280,8 +258,6 @@ export function mount(data, services = {}) {
       try { recite.rate(d.rate) } catch (err) { notify(err.message || '请先查看知识点'); return }
       saveRecite()
       paintRecite()
-    } else if (d.mode === 'recite') {
-      openRecite()
     } else if (d.mode) select(d.mode)
     else if ('ch' in d) select(state.mode,d.ch || null)
     else if (d.summary) {
@@ -318,6 +294,9 @@ export function mount(data, services = {}) {
   }
   render(db,state)
   syncPage()
-  if (training.hidden) coach.dispatch('open')
+  if (training.hidden) {
+    paintPending()
+    practice.open()
+  }
   window.setInterval(clock,1000)
 }

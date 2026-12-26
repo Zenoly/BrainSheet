@@ -2,7 +2,13 @@
 
 在项目根目录运行 `npm run env:check`，确认当前 Node.js 与 [`.nvmrc`](../.nvmrc) 版本一致且内置 SQLite 可用，再运行 `npm run check`。无第三方 npm 依赖。Node 测试直接导入生产模块，任何一项失败都应先查原因，再重新构建。生成 HTML 前的失败可能留下上次构建文件，不能把它当作本次成功结果。
 
-## 训练验收 M1–M6
+## 考纲题库验收
+
+运行 `node --test tests/practice-review.test.js` 复查优先试练、考纲覆盖、按长度盲选、重复提示、重点题计算与分阶段记录。浏览器回归应覆盖试练筛选、重置、知识背诵往返及重启恢复。
+
+运行 `node --test tests/practice.test.js` 检查 598 道答案、提示计分、反馈、存储与旧接口停用。按原冒烟配置设置 CHROME_BIN 后运行 `node scripts/practice-smoke.mjs`。该脚本使用内存 SQLite、独立浏览器目录与临时离线页。
+
+## 历史训练验收 M1–M6（已停用）
 
 A 的进度测试已在基线中。运行 `node --test tests/coach-progress.test.js` 可验证临时库、重复提交、写失败、恢复、离线和时间边界。执行 `node --test tests/coach-content.test.js tests/coach-ai.test.js` 核对正式题库、判分和画像。注入时间和推荐替身仅用于接口验证。22 项冒烟覆盖看板和推荐面板。完成初测后，从“待掌握知识点”点选推荐，核对训练页选中的题目与推荐一致，返回后检查列表高度和排序。
 

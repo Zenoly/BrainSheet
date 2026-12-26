@@ -1,0 +1,1080 @@
+[
+  {
+    "id": "QB00294",
+    "stem": "分别只用存在量词和只用全称量词表示“并非所有在中国居住的人都是中国人”。",
+    "options": [],
+    "answer": {
+      "value": "∃x(L(x)∧¬C(x))；¬∀x(L(x)→C(x))",
+      "explanation": "L 表示在中国居住，C 表示是中国人。否定全称蕴含，即存在满足 L 而不满足 C 的人。",
+      "mode": "reference"
+    },
+    "syllabusId": "02-02",
+    "syllabusTitle": "复杂自然语句的形式化",
+    "module": "谓词逻辑",
+    "topicIds": [
+      "existential",
+      "universal",
+      "quantifier-negation"
+    ],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00297",
+    "stem": "设数列{an}满足的递推关系𝑎𝑛= 𝑎𝑛−1 + 2 且 𝑎1 = 1，求满足\n此递推关系𝑎𝑛的解是____。",
+    "options": [],
+    "answer": {
+      "value": "aₙ=2n−1",
+      "explanation": "每步增加 2，由首项 1 加上 n−1 次公差。",
+      "mode": "reference"
+    },
+    "syllabusId": "08-02",
+    "syllabusTitle": "递推关系",
+    "module": "母函数与递推",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00298",
+    "stem": "设G 是一个有n 个顶点和f 个面的连通平面图则G 有____条\n边。",
+    "options": [],
+    "answer": {
+      "value": "n+f−2",
+      "explanation": "连通平面图满足 n−m+f=2，移项解出边数 m。",
+      "mode": "reference"
+    },
+    "syllabusId": "05-05",
+    "syllabusTitle": "平面图与极大平面图",
+    "module": "树与平面图",
+    "topicIds": [
+      "euler-formula"
+    ],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00302",
+    "stem": "用2、4、6、8组成n位数，数字可重复，2出现奇数次、6出现偶数次且8至少出现一次。设这样的数有aₙ个，n≥2。写出指数型母函数并求通项。",
+    "options": [],
+    "answer": {
+      "value": "g(x)=sinh(x)cosh(x)eˣ(eˣ−1)，aₙ=(4ⁿ−3ⁿ+(−1)ⁿ)/4，n≥2",
+      "explanation": "2、6 的奇偶限制分别对应双曲正弦与余弦，4 无限制，8 至少一次。展开指数函数后读取 xⁿ/n! 的系数。",
+      "mode": "reference"
+    },
+    "syllabusId": "08-06",
+    "syllabusTitle": "指数型母函数",
+    "module": "母函数与递推",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00304",
+    "stem": "（6 分）设 A ={1,2,3} ，\n（1）计算 A 上二元关系的个数。\n（2）求出 A 上所有的等价关系。",
+    "options": [],
+    "answer": {
+      "value": "512。令Δ为A上恒等关系，五者为Δ、Δ∪{(1,2),(2,1)}、Δ∪{(1,3),(3,1)}、Δ∪{(2,3),(3,2)}、A×A",
+      "explanation": "2⁹个关系。三个单元块、一个二元块加单元块、整块分别给1、3、1个等价关系。",
+      "mode": "reference"
+    },
+    "syllabusId": "03-06",
+    "syllabusTitle": "等价关系和划分，偏序关系与哈斯图",
+    "module": "集合与关系",
+    "topicIds": [
+      "equivalence"
+    ],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00308",
+    "stem": "设集合A 有100 个元素，则A 有____个子集。其中有____个子\n集其元素个数为奇数。",
+    "options": [],
+    "answer": {
+      "value": "2¹⁰⁰，2⁹⁹",
+      "explanation": "每个元素独立决定是否选入。固定一个元素，切换它的选中状态，就把奇数大小与偶数大小的子集一一配对。",
+      "mode": "reference"
+    },
+    "syllabusId": "03-01",
+    "syllabusTitle": "集合的概念、性质和基本运算，集合间的关系和特殊集合",
+    "module": "集合与关系",
+    "topicIds": [
+      "powerset"
+    ],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00311",
+    "stem": "非空有限无向图 G=(V,E) 的平均度 D(G)=Σ_{v∈V}d(v)/|V|。用 D(G) 和 |V| 表示边数。",
+    "options": [],
+    "answer": {
+      "value": "|E|=D(G)|V|/2",
+      "explanation": "将平均度乘以顶点数得到度数和，每条边贡献两度。",
+      "mode": "reference"
+    },
+    "syllabusId": "04-01",
+    "syllabusTitle": "图的基本概念与性质",
+    "module": "图论基础",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00314",
+    "stem": "定义 P↑Q=¬(P∧Q)。仅用 ↑ 和变量分别表示 ¬P、P∧Q、P→Q。",
+    "options": [],
+    "answer": {
+      "value": "P↑P；(P↑Q)↑(P↑Q)；P↑(Q↑Q)",
+      "explanation": "令两个输入相同实现否定。合取是与非再否定，蕴含等价于 ¬(P∧¬Q)。",
+      "mode": "reference"
+    },
+    "syllabusId": "01-04",
+    "syllabusTitle": "命题公式与真值表的关系、联结词的完备集",
+    "module": "命题逻辑",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00321",
+    "stem": "已知 1/(1−2x)²=Σ_{k≥0} aₖxᵏ，求 aₖ。",
+    "options": [],
+    "answer": {
+      "value": "aₖ=(k+1)2ᵏ，k≥0",
+      "explanation": "把两个几何级数相乘，指数之和为 k 的非负整数对有 k+1 个，每对贡献 2ᵏ。",
+      "mode": "reference"
+    },
+    "syllabusId": "08-01",
+    "syllabusTitle": "母函数",
+    "module": "母函数与递推",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00322",
+    "stem": "n 个男同学和n 个女同学参加舞会，当第一首舞曲响起时，每个\n男同学要找一位女同学跳舞，n 个男同学一共有_____种方法选择女\n同学。当第二首舞曲响起时，要求每个人都要更换舞伴，这时n 个\n男同学选择女同学的方法有_____种。",
+    "options": [],
+    "answer": {
+      "value": "n!；Dₙ",
+      "explanation": "第一轮任选一个双射。按第一轮的配对给舞伴编号，第二轮要求无固定点，故为错排数。",
+      "mode": "reference"
+    },
+    "syllabusId": "08-08",
+    "syllabusTitle": "错排问题",
+    "module": "母函数与递推",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00323",
+    "stem": "设G 是n 个顶点的简单连通平面图且每个面的度数（也称次\n数）都是3，则此图的边数是_____。",
+    "options": [],
+    "answer": {
+      "value": "3n−6",
+      "explanation": "每面度数为 3，故 3f=2m，代入欧拉公式 n−m+f=2。",
+      "mode": "reference"
+    },
+    "syllabusId": "05-05",
+    "syllabusTitle": "平面图与极大平面图",
+    "module": "树与平面图",
+    "topicIds": [
+      "euler-formula"
+    ],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00325",
+    "stem": "设 𝑎𝑛 满足的递推关系和初始条件分别为 𝑎𝑛= 3𝑎𝑛−1 + 1，\n𝑎1 = 2， 则 𝑎𝑛 的精确表达式是_____。",
+    "options": [],
+    "answer": {
+      "value": "aₙ=(5×3ⁿ⁻¹−1)/2",
+      "explanation": "令 bₙ=aₙ+1/2，则 bₙ=3bₙ₋₁，且 b₁=5/2。",
+      "mode": "reference"
+    },
+    "syllabusId": "08-04",
+    "syllabusTitle": "线性常系数递推关系",
+    "module": "母函数与递推",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00326",
+    "stem": "(3 分) 设集合A={1,2}，B={a, b, c}。\n（1）问从A 到B 有多少个单射函数。\n（2）试写出从A 到B 所有的非单射函数。",
+    "options": [],
+    "answer": {
+      "value": "6 个单射；非单射分别为 (a,a)、(b,b)、(c,c)",
+      "explanation": "按 f(1)、f(2) 的顺序列像。单射有 3×2 种，非单射必须同像。",
+      "mode": "reference"
+    },
+    "syllabusId": "03-07",
+    "syllabusTitle": "任意集合上的函数定义与性质、特殊函数，满射、单射与双射",
+    "module": "集合与关系",
+    "topicIds": [
+      "injection"
+    ],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00327",
+    "stem": "(3 分) 已知集合A={1,2,…,6}上的等价关系R 定义为：\nR = I_A ∪ {<1,5>, <5,1>, <2,3>, <3,2>, <2,6>, <6,2>, <3,6>, <6,3>}\n求出由R 诱导的A 的划分（即由R 的商集诱导的划分）。 其中 I_A 是 A 上的恒等关系。",
+    "options": [],
+    "answer": {
+      "value": "{{1,5},{2,3,6},{4}}",
+      "explanation": "1 和 5 等价，2、3、6 互相等价，4 仅与自己等价。每个元素只保留在一个块中。",
+      "mode": "reference"
+    },
+    "syllabusId": "03-06",
+    "syllabusTitle": "等价关系和划分，偏序关系与哈斯图",
+    "module": "集合与关系",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00328",
+    "stem": "(6 分) 已知A 是由54 的所有正因子组成的集合，设∣为A 上的整\n除关系。\n（1）画出偏序集<A, ∣>的哈斯图。\n（2）确定A 中最长链的长度，并按字典序写出A 中所有最长的\n链。\n（3）A 中元素至少可以划分成多少个互不相交的反链，并完整写出\n这些反链。 链长按元素数计。",
+    "options": [],
+    "answer": {
+      "value": "按元素数最长链长 5，按边数为 4；最少 5 个反链",
+      "explanation": "正因子排为两列 1,3,9,27 与 2,6,18,54，连同列相邻点和同一行两点。最长链为 (1,2,6,18,54)、(1,3,6,18,54)、(1,3,9,18,54)、(1,3,9,27,54)。分层为 {1}、{2,3}、{6,9}、{18,27}、{54}，每一层都是反链。 覆盖边为 1→2,3，2→6，3→6,9，6→18，9→18,27，18→54，27→54。任一反链与五元素链至多交于一点，至少需要五组。",
+      "mode": "reference"
+    },
+    "syllabusId": "03-06",
+    "syllabusTitle": "等价关系和划分,偏序关系与哈斯图",
+    "module": "集合与关系",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00331",
+    "stem": "集合A 的任一元素的元素都是A 的元素。",
+    "options": [],
+    "answer": {
+      "value": "∀x(x∈A → ∀y(y∈x → y∈A))",
+      "explanation": "先任取 A 中的 x，再任取 x 中的 y，要求 y 仍在 A 中。",
+      "mode": "reference"
+    },
+    "syllabusId": "02-02",
+    "syllabusTitle": "复杂自然语句的形式化",
+    "module": "谓词逻辑",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00332",
+    "stem": "分别用全称量词与存在量词表示“没有两个不同的人长相完全一样”。",
+    "options": [],
+    "answer": {
+      "value": "∀x∀y(x≠y → ¬L(x,y))；¬∃x∃y(x≠y ∧ L(x,y))",
+      "explanation": "论域为人，L 表示两人长相完全一样。必须排除同一个人。",
+      "mode": "reference"
+    },
+    "syllabusId": "02-02",
+    "syllabusTitle": "复杂自然语句的形式化",
+    "module": "谓词逻辑",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00333",
+    "stem": "设A={∅, {∅}},计算∅-A=____，A-P(∅)=____，P(A)- {∅}=____，P(A)\n⊕A=____。（其中P(A)表示A 的幂集）",
+    "options": [],
+    "answer": {
+      "value": "∅；{{∅}}；{{∅},{{∅}},A}；{{{∅}},A}",
+      "explanation": "令 u=∅，v={∅}，则 A={u,v}。幂集为 {u,v,{v},A}。依次做差集，最后用 A 是幂集的子集求对称差。",
+      "mode": "reference"
+    },
+    "syllabusId": "03-01",
+    "syllabusTitle": "集合的概念、性质和基本运算，集合间的关系和特殊集合",
+    "module": "集合与关系",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00334",
+    "stem": "自然数用冯·诺依曼序数表示，采用连续统假设。N、R 分别表示自然数集和实数集，X^X 表示 X 到自身的所有函数。求 ∩30、∩{18,27}、|N^N|、|R^R|。",
+    "options": [],
+    "answer": {
+      "value": "0、18、ℵ₁、2^(ℵ₁)",
+      "explanation": "30 含空集，18⊆27。二进制序列可嵌入自然数序列，后者由可数集上的函数图表示，故势为连续统。实函数集的势为 (2^ℵ₀)^ℵ₁=2^ℵ₁。",
+      "mode": "reference"
+    },
+    "syllabusId": "03-03",
+    "syllabusTitle": "集合论公理系统，无穷公理和自然数集合",
+    "module": "集合与关系",
+    "editorNote": "原页后两项为下标 N_N、R_R，未见记法定义。函数集是改编约定，原意待核。",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00335",
+    "stem": "求 (1+x+x²+x³)²(x²+x³+x⁴+⋯)³ 展开式中 x¹⁴ 的系数。",
+    "options": [],
+    "answer": {
+      "value": "356",
+      "explanation": "先提出 x⁶，再取 (1−x⁴)²/(1−x)⁵ 的 x⁸ 系数，得 C(12,4)−2C(8,4)+1=356。",
+      "mode": "reference"
+    },
+    "syllabusId": "08-01",
+    "syllabusTitle": "母函数",
+    "module": "母函数与递推",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00336",
+    "stem": "如果平面图和它的对偶图是同构的，则称此平面图是自对偶的。\n设G 是有n 个顶点m 条边的自对偶图，则n 和m 满足的关系式是",
+    "options": [],
+    "answer": {
+      "value": "m=2n−2",
+      "explanation": "自对偶图的面数等于顶点数。对偶图连通，因此原图也连通，代入 n−m+f=2。",
+      "mode": "reference"
+    },
+    "syllabusId": "05-06",
+    "syllabusTitle": "对偶图",
+    "module": "树与平面图",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00339",
+    "stem": "求满足的递推关系h𝑛= 5h𝑛−1 −6h𝑛−2中h𝑛的表达式，其中初始条\n件h0 = 1, h1 = −2。",
+    "options": [],
+    "answer": {
+      "value": "hₙ=5·2ⁿ−4·3ⁿ",
+      "explanation": "特征根为 2 和 3，由 A+B=1 与 2A+3B=−2 解出 A=5，B=−4。",
+      "mode": "reference"
+    },
+    "syllabusId": "08-04",
+    "syllabusTitle": "线性常系数递推关系",
+    "module": "母函数与递推",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00342",
+    "stem": "用一阶逻辑表达“过平面上任意两个不同的点，有且只有一条直线”。",
+    "options": [],
+    "answer": {
+      "value": "∀p∀q(p≠q → ∃l(H(l,p,q) ∧ ∀k(H(k,p,q) → k=l)))",
+      "explanation": "p、q 取平面上的点，l、k 取直线。H 表示直线经过两点。题意按两个不同的点理解，后半式保证唯一。",
+      "mode": "reference"
+    },
+    "syllabusId": "02-02",
+    "syllabusTitle": "复杂自然语句的形式化",
+    "module": "谓词逻辑",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00343",
+    "stem": "以士兵为论域，用同时含全称和存在量词的式子表示“并非所有士兵都想当将军，且有不想当将军的好士兵”。",
+    "options": [],
+    "answer": {
+      "value": "¬∀xW(x) ∧ ∃x(¬W(x)∧G(x))",
+      "explanation": "论域为士兵，W 表示想当将军，G 表示好士兵。按存在反例解释“未必不是”。",
+      "mode": "reference"
+    },
+    "syllabusId": "02-02",
+    "syllabusTitle": "复杂自然语句的形式化",
+    "module": "谓词逻辑",
+    "editorNote": "原页“未必不是”按存在断言改写。",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00345",
+    "stem": "A={a,b,c,d}，R₁={(a,a),(a,b),(b,c)}，R₂={(a,b),(b,c),(c,d),(d,b)}。求 R₂² 和 R₂∘R₁，本题约定先走 R₁ 再走 R₂。",
+    "options": [],
+    "answer": {
+      "value": "R₂²={(a,c),(b,d),(c,b),(d,c)}，R₂∘R₁={(a,b),(a,c),(b,d)}",
+      "explanation": "从起点枚举两步走法。复合时 a 经 a 或 b 到 b 或 c，b 经 c 到 d，其余起点无第一步。",
+      "mode": "reference"
+    },
+    "syllabusId": "03-05",
+    "syllabusTitle": "关系的逆、合成,关系的基本性质,关系的闭包",
+    "module": "集合与关系",
+    "editorNote": "首空确认是平方。原页未明示执行顺序，若先走 R₂ 再走 R₁，第二空为 {(a,c),(d,c)}。",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00347",
+    "stem": "完全二部图 K_{m,n} 的两部均非空。正常顶点着色最少需要几种颜色？",
+    "options": [],
+    "answer": {
+      "value": "2（两部分均非空）",
+      "explanation": "两部各涂一种颜色即可。有边时至少需要两色。若某一部为空且另一部非空，则只需一色。",
+      "mode": "reference"
+    },
+    "syllabusId": "05-07",
+    "syllabusTitle": "色数与色多项式",
+    "module": "树与平面图",
+    "topicIds": [
+      "bipartite"
+    ],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00348",
+    "stem": "有限树 T 有 n≥1 个顶点，平均度 D=(Σᵢd(vᵢ))/n。用 D 表示 n。",
+    "options": [],
+    "answer": {
+      "value": "n=2/(2−D)",
+      "explanation": "树有 n−1 条边，因此 D=2(n−1)/n，解出 n。",
+      "mode": "reference"
+    },
+    "syllabusId": "05-01",
+    "syllabusTitle": "树的定义及等价条件",
+    "module": "树与平面图",
+    "editorNote": "原页写成顶点求和。依据“平均度”定义改为度数求和。",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00349",
+    "stem": "写出集合A 上的一种关系，它既是等价关系，又是偏序关系，\n并简要说明这种关系的特点。",
+    "options": [],
+    "answer": {
+      "value": "恒等关系 Δ={(a,a)∣a∈A}",
+      "explanation": "对称与反对称排除所有异点序偶，自反性要求全部自环。恒等关系同时满足传递性。",
+      "mode": "reference"
+    },
+    "syllabusId": "03-06",
+    "syllabusTitle": "等价关系和划分，偏序关系与哈斯图",
+    "module": "集合与关系",
+    "topicIds": [
+      "partial-order",
+      "equivalence"
+    ],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00350",
+    "stem": "已知 h₀=0，h₁=1，h₂=2，n≥3 时 hₙ=hₙ₋₁+9hₙ₋₂−9hₙ₋₃，求通项。",
+    "options": [],
+    "answer": {
+      "value": "hₙ=−1/4+3ⁿ/3−(−3)ⁿ/12",
+      "explanation": "特征式为 (r−1)(r−3)(r+3)。设 hₙ=A+B·3ⁿ+C·(−3)ⁿ，代入得 A+B+C=0，A+3B−3C=1，A+9B+9C=2，解得 A=−1/4，B=1/3，C=−1/12。回代前三项依次为0、1、2。",
+      "mode": "reference"
+    },
+    "syllabusId": "08-04",
+    "syllabusTitle": "线性常系数递推关系",
+    "module": "母函数与递推",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00351",
+    "stem": "个体域为{a, b, c}，将下列公式写成命题逻辑公式 (∀𝑥)𝑃(𝑥) →\n(∃𝑦)𝑄(𝑦) 。",
+    "options": [],
+    "answer": {
+      "value": "(P(a)∧P(b)∧P(c))→(Q(a)∨Q(b)∨Q(c))",
+      "explanation": "有限论域中全称量词展开为合取，存在量词展开为析取。",
+      "mode": "reference"
+    },
+    "syllabusId": "02-01",
+    "syllabusTitle": "谓词、量词的基本概念及表示法",
+    "module": "谓词逻辑",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00352",
+    "stem": "计算下式的主析取范式和主合取范式 (¬𝑃∨𝑄) →(𝑄∧¬𝑅) 写\n出求解步骤，结果用极小项和极大项数字表示简洁形式。",
+    "options": [],
+    "answer": {
+      "value": "Σm(2,4,5,6)=ΠM(0,1,3,7)",
+      "explanation": "化简为 (P∧¬Q)∨(Q∧¬R)。按 P、Q、R 编号，前项覆盖 4、5，后项覆盖 2、6。",
+      "mode": "reference"
+    },
+    "syllabusId": "01-05",
+    "syllabusTitle": "析取范式、合取范式、主析取范式和主合取范式",
+    "module": "命题逻辑",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00357",
+    "stem": "求 1/(1−3x)² 展开式中 x⁴ 的系数。",
+    "options": [],
+    "answer": {
+      "value": "405",
+      "explanation": "卷积中两个指数之和为4，共5对，每对贡献3⁴，得5×81。",
+      "mode": "reference"
+    },
+    "syllabusId": "08-01",
+    "syllabusTitle": "母函数",
+    "module": "母函数与递推",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00358",
+    "stem": "定义P ↑Q = ¬(𝑃⋀𝑄) ,试仅用与非联结词↑分别表示出。\n(1) ¬𝑃  ; (2) 𝑃⋀𝑄  ; (3) 𝑃⟶𝑄  ; 均要求结果简洁。",
+    "options": [],
+    "answer": {
+      "value": "P↑P；(P↑Q)↑(P↑Q)；P↑(Q↑Q)",
+      "explanation": "同一变元做与非得到否定，再利用双重否定和蕴含式的等值变换。",
+      "mode": "reference"
+    },
+    "syllabusId": "01-04",
+    "syllabusTitle": "命题公式与真值表的关系、联结词的完备集",
+    "module": "命题逻辑",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00359",
+    "stem": "整数 n≥2，化简 C(n,1)+C(n,2)+⋯+C(n,n)。",
+    "options": [],
+    "answer": {
+      "value": "2ⁿ−1",
+      "explanation": "所有子集按大小分类，扣除未被计入的空集，得 2ⁿ−C(n,0)。",
+      "mode": "reference"
+    },
+    "syllabusId": "07-07",
+    "syllabusTitle": "若干等式及其组合意义",
+    "module": "排列组合",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00360",
+    "stem": "5人各带一把不同的伞，下班各取一把，所有5!种排列等可能。问全部拿错有几种排列，至少一人拿对的概率是多少？",
+    "options": [],
+    "answer": {
+      "value": "44；19/30",
+      "explanation": "错排数 D₅=4(D₄+D₃)=4(9+2)。至少一人拿对是其补事件，概率为 1−44/120。",
+      "mode": "reference"
+    },
+    "syllabusId": "08-08",
+    "syllabusTitle": "错排问题",
+    "module": "母函数与递推",
+    "editorNote": "原页未明示等可能，按均匀随机排列改编。",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00361",
+    "stem": "用2、4、6、8组成长度为n的串，允许重复，2出现偶数次，4出现奇数次，6至少出现一次，8不限。设合法串数为αₙ，求指数型母函数 G(x)=Σ_{n≥0}αₙxⁿ/n! 及通项。",
+    "options": [],
+    "answer": {
+      "value": "α₀=0，G(x)=cosh(x)sinh(x)(eˣ−1)eˣ，αₙ=(4ⁿ−3ⁿ+(−1)ⁿ)/4，n≥1",
+      "explanation": "指数型母函数按偶数次、奇数次、至少一次和任意次相乘。常数项为 0。",
+      "mode": "reference"
+    },
+    "syllabusId": "08-06",
+    "syllabusTitle": "指数型母函数",
+    "module": "母函数与递推",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00368",
+    "stem": "有10个顶点的简单连通无向图不含奇圈。正常顶点着色最少需要几种颜色？",
+    "options": [],
+    "answer": {
+      "value": "2",
+      "explanation": "无奇圈的无向图可二染色。十个顶点且连通，至少有一条边，故一种颜色不够。",
+      "mode": "reference"
+    },
+    "syllabusId": "05-07",
+    "syllabusTitle": "色数与色多项式",
+    "module": "树与平面图",
+    "topicIds": [
+      "bipartite"
+    ],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00369",
+    "stem": "已知 1/(1−2x)²=Σ_{k≥0} aₖxᵏ，求 aₖ。",
+    "options": [],
+    "answer": {
+      "value": "aₖ=(k+1)2ᵏ，k≥0",
+      "explanation": "把两个几何级数相乘，指数之和为 k 的非负整数对有 k+1 个，每对贡献 2ᵏ。",
+      "mode": "reference"
+    },
+    "syllabusId": "08-01",
+    "syllabusTitle": "母函数",
+    "module": "母函数与递推",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00373",
+    "stem": "A 至 F 六人从周一到周六每天恰有一人值班，每人恰好值班一天。A 不能在周一，B 不能在周二，C 不能在周三值班。共有多少种排班？",
+    "options": [],
+    "answer": {
+      "value": "426",
+      "explanation": "从 6! 种一一分配中减去三种单人违规，补回两人同时违规，再扣除三人同时违规。6!−3×5!+3×4!−3!=426。",
+      "mode": "reference"
+    },
+    "syllabusId": "09-01",
+    "syllabusTitle": "容斥原理",
+    "module": "容斥与计数",
+    "editorNote": "原页未限定每人次数。这里补入每天一人且每人一天。若允许重复、允许缺勤，则前三天各有5种选择，后三天各有6种，共5³×6³=27000。",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00375",
+    "stem": "给定集合A={1, 2, 3, 4, 5, 6}\n(1) (4 分)写出一个A 上的既是等价关系又是偏序关系的例子。\n(2) (5 分)证明(1)中例子的正确性。",
+    "options": [],
+    "answer": {
+      "value": "取全部六个自环组成的恒等关系",
+      "explanation": "每个元素都与自身有关。若两元素有关则相等，故对称、反对称、传递均成立。",
+      "mode": "reference"
+    },
+    "syllabusId": "03-06",
+    "syllabusTitle": "等价关系和划分，偏序关系与哈斯图",
+    "module": "集合与关系",
+    "topicIds": [
+      "equivalence",
+      "partial-order"
+    ],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00376",
+    "stem": "任意一个自然数，有且只有一个后继（论域为一切自然数）。",
+    "options": [],
+    "answer": {
+      "value": "∀x∃y(S(x,y)∧∀z(S(x,z)→z=y))",
+      "explanation": "S(x,y) 表示 y 是 x 的后继。先要求存在，再让任一后继 z 与 y 相等。",
+      "mode": "reference"
+    },
+    "syllabusId": "02-02",
+    "syllabusTitle": "复杂自然语句的形式化",
+    "module": "谓词逻辑",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00377",
+    "stem": "在经典命题逻辑中，前提 ¬(P∨R)、¬(P→¬Q)、¬R 能否同时为真？说明理由。",
+    "options": [],
+    "answer": {
+      "value": "不能",
+      "explanation": "第一式推出 ¬P，第二式等价于 P∧Q，因此不存在满足全部前提的赋值。",
+      "mode": "reference"
+    },
+    "syllabusId": "01-06",
+    "syllabusTitle": "命题逻辑的推理规则与推理演算，归结推理证明方法",
+    "module": "命题逻辑",
+    "editorNote": "原页两个否定号均存在。前提不相容，可推出任何公式，原填空无唯一答案，改问相容性。",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00378",
+    "stem": "整数集上 xRy 当且仅当 y=x²+1。A={0,1,2}，B={0,−2}，⊕ 表示对称差，R[S] 表示 S 中各元素的像构成的集合。求 R[A⊕B]。",
+    "options": [],
+    "answer": {
+      "value": "{2,5}",
+      "explanation": "先取对称差得到 {1,2,−2}，再分别求像。2 和 −2 的像相同，集合中只保留一次。",
+      "mode": "reference"
+    },
+    "syllabusId": "03-07",
+    "syllabusTitle": "任意集合上的函数定义与性质、特殊函数,满射、单射与双射",
+    "module": "集合与关系",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00381",
+    "stem": "顶点𝒏 ≥ 𝟑的简单连通平面图，每个面的度数为 3，则此图的边\n数为____。",
+    "options": [],
+    "answer": {
+      "value": "3n−6",
+      "explanation": "全部面度之和 3f 等于边数的两倍，用欧拉公式消去 f。",
+      "mode": "reference"
+    },
+    "syllabusId": "05-05",
+    "syllabusTitle": "平面图与极大平面图",
+    "module": "树与平面图",
+    "topicIds": [
+      "euler-formula"
+    ],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00383",
+    "stem": "(8 分)设集合 A = {1, 2, 3} , B = {1, 2} , 在A 的幂集P(A)上定义\n二元关系R 如下: 对于任意的S, T ∈ P(A) , <S, T> ∈ R 当且仅当\nS ∪ B = T ∪ B。\n(1) 求幂集P(A)的基数, 并画出 R 的关系图。\n(2) 试问R 是否为P(A)上的等价关系，如果是则写明依据，并给出\n商集P(A)/R；如果不是，则说明原因。",
+    "options": [],
+    "answer": {
+      "value": "8，R为等价关系。商集为 {{∅,{1},{2},{1,2}},{{3},{1,3},{2,3},{1,2,3}}}。",
+      "explanation": "是否含 3 决定与 B 并集的值。相同的像定义等价关系，图有两个四顶点块，每块内部全双向并含全部自环，块间无边。 共2×4²=32条有向边。",
+      "mode": "reference"
+    },
+    "syllabusId": "03-06",
+    "syllabusTitle": "等价关系和划分,偏序关系与哈斯图",
+    "module": "集合与关系",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00388",
+    "stem": "自然数不是奇数就是偶数，且奇数不能被2 整除。",
+    "options": [],
+    "answer": {
+      "value": "∀x((O(x)∨E(x))∧¬(O(x)∧E(x))∧(O(x)→¬D(x)))",
+      "explanation": "论域为自然数，O、E、D 依次表示奇数、偶数、能被 2 整除。第一部分表达恰好属于一类。",
+      "mode": "reference"
+    },
+    "syllabusId": "02-02",
+    "syllabusTitle": "复杂自然语句的形式化",
+    "module": "谓词逻辑",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00389",
+    "stem": "有限集 A、B 的大小分别为正整数 m、n。分别给出从 A 到 B 存在双射、存在单射的充要条件及条件成立时的映射个数。",
+    "options": [],
+    "answer": {
+      "value": "双射要求 m=n，有 m! 个；单射要求 m≤n，有 n!/(n−m)! 个",
+      "explanation": "像互不重复时依次可选 n、n−1、…、n−m+1 个。还要覆盖整个陪域时需 m=n。",
+      "mode": "reference"
+    },
+    "syllabusId": "03-07",
+    "syllabusTitle": "任意集合上的函数定义与性质、特殊函数,满射、单射与双射",
+    "module": "集合与关系",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00395",
+    "stem": "求1,4,5,8,9 这五个数字构成的n 位数的个数，规定4，8 出现\n的次数均为偶数，而1，5，9 出现的次数不加限制。",
+    "options": [],
+    "answer": {
+      "value": "(5ⁿ+2·3ⁿ+1)/4",
+      "explanation": "对 4、8 的出现次数分别引入正负号。四种符号对应的幂相加后，奇数次项抵消，偶数次项出现四次。",
+      "mode": "reference"
+    },
+    "syllabusId": "08-06",
+    "syllabusTitle": "指数型母函数",
+    "module": "母函数与递推",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00398",
+    "stem": "成绩达标的人才有资格参加奥运会，不是每个参加奥运会的人都\n能获得奖牌。（使用全称量词和存在量词分别表示）。",
+    "options": [],
+    "answer": {
+      "value": "只用全称量词 (∀x(Q(x)→D(x)))∧¬∀y(P(y)→M(y))。只用存在量词 ¬∃x(Q(x)∧¬D(x))∧∃y(P(y)∧¬M(y))",
+      "explanation": "论域取所有人。Q、D、P、M依次表示有资格、达标、参赛、获奖。“才”给出有资格者必须达标。第二句否定所有参赛者都获奖，等价于至少有一名参赛者未获奖。",
+      "mode": "reference"
+    },
+    "syllabusId": "02-02",
+    "syllabusTitle": "复杂自然语句的形式化",
+    "module": "谓词逻辑",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00406",
+    "stem": "在A={2,3,4,5,6,7,8,9,10,11,12}的整除偏序下，按元素个数计长度。依次填写最长链长度、最长链条数、极大元集合、极小元集合、最大元、最小元、最长反链长度、最长反链条数。",
+    "options": [],
+    "answer": {
+      "value": "3、4、{7,8,9,10,11,12}、{2,3,5,7,11}、不存在、不存在、6、6",
+      "explanation": "最长链有 (2,4,8)、(2,4,12)、(2,6,12)、(3,6,12)。集合中没有更大倍数的元素是 7 至 12，没有更小因数的是五个素数，因此无最大元和最小元。按奇数部分分成 {2,4,8}、{3,6,12}、{5,10}、{7}、{9}、{11} 六条链，每条至多取一点。取后面三个单点后不能选3，再检查前三链的互不整除条件，得到6种大小为6的反链。",
+      "mode": "reference"
+    },
+    "syllabusId": "03-06",
+    "syllabusTitle": "等价关系和划分，偏序关系与哈斯图",
+    "module": "集合与关系",
+    "editorNote": "2024年整理卷第3页与2024年度摘录第2页均为八空。链长按元素数计。",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00409",
+    "stem": "a₀=5，n≥1 时 aₙ=2aₙ₋₁−7。求 a₄ 及通项。",
+    "options": [],
+    "answer": {
+      "value": "a₄=−25，aₙ=7−2^(n+1)",
+      "explanation": "令bₙ=aₙ−7。由aₙ=2aₙ₋₁−7得bₙ=2bₙ₋₁，b₀=5−7=−2，所以aₙ=7−2^(n+1)，a₄=7−32=−25。",
+      "mode": "reference"
+    },
+    "syllabusId": "08-04",
+    "syllabusTitle": "线性常系数递推关系",
+    "module": "母函数与递推",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00412",
+    "stem": "没有两个不同的人指纹完全相同。请分别使用全称量词与存在量词表示。",
+    "options": [],
+    "answer": {
+      "value": "∀x∀y(x≠y→¬F(x,y))；¬∃x∃y(x≠y∧F(x,y))",
+      "explanation": "论域为人，F 表示指纹完全相同。对存在一对异人指纹相同进行否定。",
+      "mode": "reference"
+    },
+    "syllabusId": "02-02",
+    "syllabusTitle": "复杂自然语句的形式化",
+    "module": "谓词逻辑",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00416",
+    "stem": "求 1/(1−3t)² 展开式中 t³ 的系数。",
+    "options": [],
+    "answer": {
+      "value": "108",
+      "explanation": "两个几何级数相乘，三次项来自四组指数，每组贡献3³，合计108。",
+      "mode": "reference"
+    },
+    "syllabusId": "08-01",
+    "syllabusTitle": "母函数",
+    "module": "母函数与递推",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00417",
+    "stem": "求 (3x₁−5x₂+8x₃)⁴ 展开式中 x₁²x₂x₃ 的系数。",
+    "options": [],
+    "answer": {
+      "value": "−4320",
+      "explanation": "从四个因子中选两次第一项、一次第二项和一次第三项，得 4!/(2!1!1!)×3²×(−5)×8=−4320。",
+      "mode": "reference"
+    },
+    "syllabusId": "07-07",
+    "syllabusTitle": "若干等式及其组合意义",
+    "module": "排列组合",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00418",
+    "stem": "m≥1，m 名男生和 m 名女生均不同，排成一行，男女相间，末位必须是女生，女生人选不限。共有多少种排列？",
+    "options": [],
+    "answer": {
+      "value": "(m!)²",
+      "explanation": "女生站在最后时交替顺序唯一，男女各自排列有 m! 种。",
+      "mode": "reference"
+    },
+    "syllabusId": "07-02",
+    "syllabusTitle": "排列与组合",
+    "module": "排列组合",
+    "editorNote": "原页写“最有一位”，按“最后一位”改编，原意待核。",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00421",
+    "stem": "某图有n 个顶点，m 条边，求邻接矩阵的行和列是多少？",
+    "options": [],
+    "answer": {
+      "value": "n 行 n 列",
+      "explanation": "每行和每列都对应一个顶点，边数不改变矩阵阶数。",
+      "mode": "reference"
+    },
+    "syllabusId": "04-02",
+    "syllabusTitle": "图的代数表示",
+    "module": "图论基础",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00422",
+    "stem": "证明集合差运算：A，B，C 是集合，证明:(A-B)-C=(A-C)-(B-C)。",
+    "options": [],
+    "answer": {
+      "value": "两边都等于 A−(B∪C)",
+      "explanation": "左侧要求属于 A 且不属于 B、C。右侧先排除 C，此时排除 B−C 就等于排除 B。",
+      "mode": "reference"
+    },
+    "syllabusId": "03-01",
+    "syllabusTitle": "集合的概念、性质和基本运算，集合间的关系和特殊集合",
+    "module": "集合与关系",
+    "topicIds": [
+      "intersection",
+      "union"
+    ],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00921",
+    "stem": "并非所有的有理数都是整数。（个体域为全体数；R(x)：x 是有理数，Z(x)：x 是整数）",
+    "options": [],
+    "answer": {
+      "value": "∃x(R(x)∧¬Z(x))",
+      "explanation": "将全称命题 ∀x(R(x)→Z(x)) 取否定，再化简蕴含式。",
+      "mode": "reference"
+    },
+    "syllabusId": "02-01",
+    "syllabusTitle": "谓词、量词的基本概念及表示法",
+    "module": "谓词逻辑",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00922",
+    "stem": "有的学生既会讲英语又会讲法语，并且有的学生不会讲英语。（个体域为全体学生；\nS(x)：x 是学生，E(x)：x 会讲英语，F(x)：x 会讲法语）",
+    "options": [],
+    "answer": {
+      "value": "∃x(E(x)∧F(x)) ∧ ∃y¬E(y)",
+      "explanation": "论域已限定为学生。前一个人会两种语言，后一个人不会英语，不能合并为同一见证。",
+      "mode": "reference"
+    },
+    "syllabusId": "02-02",
+    "syllabusTitle": "复杂自然语句的形式化",
+    "module": "谓词逻辑",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00928",
+    "stem": "设A={1,2,3,4,5}上的关系R={⟨1,2⟩,⟨2,3⟩,⟨3,4⟩,⟨4,5⟩}，写出R 的传递闭包t(R)的全部有序\n对，并画出R 的关系图。",
+    "options": [],
+    "answer": {
+      "value": "图为1→2→3→4→5。t(R)={(1,2),(1,3),(1,4),(1,5),(2,3),(2,4),(2,5),(3,4),(3,5),(4,5)}",
+      "explanation": "每个顶点可到所有后继，反向不可达，共4+3+2+1=10对。图画原关系的4条边。",
+      "mode": "reference"
+    },
+    "syllabusId": "03-05",
+    "syllabusTitle": "关系的逆、合成，关系的基本性质，关系的闭包",
+    "module": "集合与关系",
+    "topicIds": [
+      "transitivity"
+    ],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00929",
+    "stem": "用等值演算法判断公式(p∧(p→q))→q 的类型（永真式、矛盾式或非永真的可满足式），并写出\n主要演算步骤。",
+    "options": [],
+    "answer": {
+      "value": "永真式",
+      "explanation": "p∧(p→q) 等价于 p∧(¬p∨q)，化简为 p∧q。原式化为 ¬p∨¬q∨q，恒真。",
+      "mode": "reference"
+    },
+    "syllabusId": "01-03",
+    "syllabusTitle": "等值定理、基本等值公式以及等值演算",
+    "module": "命题逻辑",
+    "topicIds": [
+      "implication",
+      "tautology"
+    ],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00931",
+    "stem": "设R 是集合A 上的二元关系，若R 是自反的且可传递的，定义关系S 如下：⟨a,b⟩∈S\n当且仅当⟨a,b⟩∈R 且⟨b,a⟩∈R。证明S 是A 上的等价关系。",
+    "options": [],
+    "answer": {
+      "value": "S 是等价关系",
+      "explanation": "R 自反给出 aSa；定义交换 a、b 不变，故 S 对称。若 aSb、bSc，则 aRb、bRc 推出 aRc，同时 cRb、bRa 推出 cRa，故 aSc。",
+      "mode": "reference"
+    },
+    "syllabusId": "03-06",
+    "syllabusTitle": "等价关系和划分，偏序关系与哈斯图",
+    "module": "集合与关系",
+    "topicIds": [
+      "equivalence"
+    ],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00932",
+    "stem": "证明：在任意6 个人中，必有3 个人彼此认识，或必有3 个人彼此互不认识。（提示：\n用图论语言建模，并利用R(3,3)=6）",
+    "options": [],
+    "answer": {
+      "value": "总能找到满足要求的三个人",
+      "explanation": "任选一人，其余五人中至少三人与他同为认识或同为不认识。若这三人中有一对关系也属该类，连同原人即得结论；否则这三人两两均属另一类。",
+      "mode": "reference"
+    },
+    "syllabusId": "09-06",
+    "syllabusTitle": "Ｒａｍｓｅｙ问题和Ｒａｍｓｅｙ数",
+    "module": "容斥与计数",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00933",
+    "stem": "每个计算机专业学生都学习离散数学，并且有的学习离散数学的学生不学习编译原理；\n同时并非所有学生都学习离散数学。（个体域为全体学生；C(x)：x 是计算机专业学生，\nD(x)：x 学习离散数学，P(x)：x 学习编译原理）",
+    "options": [],
+    "answer": {
+      "value": "∀x(C(x)→D(x)) ∧ ∃x(D(x)∧¬P(x)) ∧ ¬∀xD(x)",
+      "explanation": "三个分句分别表示全称条件、一个同时满足两项条件的见证以及至少一个反例。",
+      "mode": "reference"
+    },
+    "syllabusId": "02-02",
+    "syllabusTitle": "复杂自然语句的形式化",
+    "module": "谓词逻辑",
+    "topicIds": [
+      "existential",
+      "universal"
+    ],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00946",
+    "stem": "设A={1,2,3}上的关系R={⟨1,1⟩,⟨2,2⟩,⟨2,3⟩,⟨3,1⟩}，写出R 的关系矩阵，求R 的自反闭\n包、对称闭包，并判定R 是否为等价关系或偏序关系。",
+    "options": [],
+    "answer": {
+      "value": "矩阵按行100、011、100。r(R)=R∪{(3,3)}，s(R)=R∪{(3,2),(1,3)}。既不是等价关系，也不是偏序关系",
+      "explanation": "缺(3,3)破坏自反性，2→3→1缺2→1也破坏传递性，两个闭包分别取自原关系。",
+      "mode": "reference"
+    },
+    "syllabusId": "03-05",
+    "syllabusTitle": "关系的逆、合成，关系的基本性质，关系的闭包",
+    "module": "集合与关系",
+    "topicIds": [
+      "reflexivity",
+      "symmetry",
+      "equivalence",
+      "partial-order"
+    ],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00947",
+    "stem": "用主析取范式法求公式(p∨q)∧r 的主析取范式，并写出其编号表示。",
+    "options": [],
+    "answer": {
+      "value": "(¬p∧q∧r)∨(p∧¬q∧r)∨(p∧q∧r)=Σm(3,5,7)",
+      "explanation": "r=1且p、q不全为0，真行011、101、111。 编号按 p、q、r 从高位到低位排列。",
+      "mode": "reference"
+    },
+    "syllabusId": "01-05",
+    "syllabusTitle": "析取范式、合取范式、主析取范式和主合取范式",
+    "module": "命题逻辑",
+    "topicIds": [],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00948",
+    "stem": "设A、B 为任意集合，用元素归属法证明：(A−B)∪(B−A)=(A∪B)−(A∩B)。",
+    "options": [],
+    "answer": {
+      "value": "两边都表示恰好属于一个集合的元素",
+      "explanation": "若 x 在左边，则 x 属于 A、B 中的一个且不属于另一个，因此属于并集且不属于交集。反向由这两个条件也必得 x 属于 A−B 或 B−A。",
+      "mode": "reference"
+    },
+    "syllabusId": "03-01",
+    "syllabusTitle": "集合的概念、性质和基本运算，集合间的关系和特殊集合",
+    "module": "集合与关系",
+    "topicIds": [
+      "intersection",
+      "union"
+    ],
+    "revision": "review-v2"
+  },
+  {
+    "id": "QB00949",
+    "stem": "设简单平面图G 有v 个顶点、e 条边、f 个面。证明：若G 连通，则欧拉公式v−e+f=2\n成立。",
+    "options": [],
+    "answer": {
+      "value": "v−e+f=2",
+      "explanation": "依次删除环上的边，图保持连通，每步边数和面数各减一，表达式不变。最终树有 v−1 条边和一个面，代入得 2。",
+      "mode": "reference"
+    },
+    "syllabusId": "05-05",
+    "syllabusTitle": "平面图与极大平面图",
+    "module": "树与平面图",
+    "topicIds": [
+      "euler-formula"
+    ],
+    "revision": "review-v2"
+  }
+]

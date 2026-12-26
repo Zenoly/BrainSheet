@@ -80,7 +80,15 @@ const result = answer(db, 'antisymmetry', 'R={(1,2),(2,1)}')
 
 <a id="coach" name="coach"></a>
 
-## 5　能力训练（M1–M6）
+## 5　考纲练习
+
+题面新增布尔字段 trial，供筛选优先试练题。每题以完整 id 独立保存。记录新增 lastSubmittedAt 与按阶段汇总的 phases，每阶段包含 attempts、correct、submittedAt 和 level。result.phase 标出本次阶段。
+
+无提示首次提交为 independent。距上次提交不足 24 小时的重做为 repair，仍记下提示等级。其余使用提示时为 assisted，无提示复测为 retest。跳过记 skip，沿用首答与到期规则，不计入四类作答次数。旧记录可缺少这些字段，不推测旧历史。
+
+当前页面使用 #training。本机 GET /api/practice 返回 items 和 records，题面不附答案。PUT /api/practice/{id} 接收 revision、action 及提交时的 input 字符串。action 为 hint、submit、skip 或 retry。初始 revision 为 0，成功后使用响应的新版本，过期请求返回 409。只返回已解锁的提示和提交后的解答。SQLite 表 practice_progress 与离线键 brainsheet-practice-v1 分开保存进度。本机为单人共享库。旧接口 /api/progress 返回 410。
+
+### 历史能力训练（下列 M1–M6 契约已停用）
 
 ### 题库与构建（C、A）
 
