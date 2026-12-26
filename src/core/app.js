@@ -1,22 +1,44 @@
 import { createCatalog } from '#app/content/catalog'
-import { loadSaved, persist } from '#app/core/storage'
+import { loadSaved, persist, loadRecite, persistRecite } from '#app/core/storage'
 import { createBoard } from '#app/core/board'
 import { createProgress } from '#app/core/progress'
 import { createCoach } from '#app/core/coach'
 import { recommend } from '#app/core/priority'
 import { paintCoach } from '#app/components/coach'
 import { pendingPanel } from '#app/components/recommendations'
+import { createRecite } from '#app/core/recite'
 import { answer } from '#app/ai/answer'
 import { grade, getHint, createProfileBuilder } from '#app/ai/coach'
 import { icon } from '#app/components/icons'
 import { showDialog } from '#app/components/dialog'
 import { get, render, paintNav, paintGrid, paintPair, paintSaved, paintStudy, clock, notify } from '#app/components/dashboard'
+import { renderRecite, bindReciteGestures, bindReciteDetails } from '#app/components/recite'
+import { createKeyStore } from '#app/ai/keystore'
+import { createSkillEngine } from '#app/ai/skills'
+import { createAgent } from '#app/ai/agent'
+import { createLightExplainer } from '#app/ai/light'
+import { buildTopicContext } from '#app/ai/topic-context'
+import { createAiController } from '#app/core/ai-controller'
+import { DEFAULT_SKILL_CDN, DEFAULT_SKILL_TTL_MS } from '#app/ai/config'
+
+function embeddedJson(id) {
+  const node = document.getElementById(id)
+  if (!node) return null
+  try {
+    return JSON.parse(node.textContent)
+  } catch {
+    return null
+  }
+}
 
 export function mount(data, services = {}) {
   const db = createCatalog(data)
   const board = createBoard(db,loadSaved(db))
+  const recite = createRecite(db,loadRecite())
   const { state } = board
   const dialog = get('detail')
+  const reciteDialog = get('recite-dialog')
+  const reciteInside = get('recite-inside')
   const ask = (id,q) => answer(db,id,q)
 
   // D 的画像未注入时，只声明训练点尚未测试，不推算任何掌握度。
@@ -65,7 +87,76 @@ export function mount(data, services = {}) {
     el.innerHTML = icon(el.dataset.icon,20)
   }
 
+  const fetchImpl = services.fetch || ((...args) => fetch(...args))
+  const aiConfig = embeddedJson('ai-config') || {}
+  const localProxy = aiConfig.localProxy === true
+  const skillsBaseline = embeddedJson('skills-baseline')
+  const keyStore = services.keyStore || createKeyStore({ fetchImpl, localProxy })
+  const skillEngine = services.skillEngine || createSkillEngine({
+    cdnUrl: aiConfig.skillCdn || DEFAULT_SKILL_CDN,
+    fallback: skillsBaseline,
+    ttlMs: Number.isFinite(aiConfig.skillTtlMs) ? aiConfig.skillTtlMs : DEFAULT_SKILL_TTL_MS,
+    fetchImpl
+  })
+  const agent = services.agent || createAgent({ keyStore, skillEngine, fetchImpl, localProxy })
+  const lightExplainer = services.lightExplainer || createLightExplainer({ keyStore, fetchImpl, localProxy })
+  const lightAsk = async ({ topicId, question, signal, onStart, onText }) => {
+    const context = buildTopicContext(db, topicId)
+    if (!context) return null
+    return lightExplainer.explain({ question, context, signal, onStart, onText })
+  }
+  createAiController({
+    keyStore,
+    skillEngine,
+    agent,
+    buildTopicContext: id => buildTopicContext(db, id),
+    notify
+  })
+
   let chapterScroll = 0
+  function saveRecite() {
+    if (!persistRecite(recite.snapshot())) notify('背诵进度仅保留至本次关闭')
+  }
+  function closeReportMenu(suppress = false) {
+    if (recite.state.showReport) recite.closeReport()
+    const help = reciteInside.querySelector('.recite-help-wrap')
+    if (!help) return
+    help.classList.remove('open')
+    if (suppress && help.matches(':hover')) help.classList.add('suppressed')
+    help.querySelector('[data-recite-report]')?.setAttribute('aria-expanded','false')
+  }
+  function paintRecite() {
+    if (!reciteDialog.open) return
+    reciteInside.innerHTML = renderRecite(db,board,recite)
+    bindReciteDetails(reciteInside, db, recite.currentId())
+    const help = reciteInside.querySelector('.recite-help-wrap')
+    if (help) {
+      const closeMenu = () => {
+        closeReportMenu()
+        help.classList.remove('suppressed')
+      }
+      help.addEventListener('mouseleave', closeMenu)
+      help.addEventListener('focusout', e => {
+        if (!help.contains(e.relatedTarget)) closeMenu()
+      })
+      help.addEventListener('mouseenter', () => {
+        help.querySelector('[data-recite-report]')?.setAttribute('aria-expanded','true')
+      })
+    }
+    bindReciteGestures(reciteInside, level => {
+      try { recite.rate(level) } catch (err) { notify(err.message || '请先查看知识点'); return }
+      saveRecite()
+      paintRecite()
+    })
+  }
+  function openRecite() {
+    dialog.close()
+    reciteDialog.showModal()
+    document.body.classList.add('reciting')
+    paintRecite()
+  }
+  reciteDialog.addEventListener('close', () => document.body.classList.remove('reciting'))
+
   function select(mode, chapter, pair) {
     board.select(mode,chapter,pair)
     render(db,state)
@@ -112,6 +203,15 @@ export function mount(data, services = {}) {
       if (e.clientX < left || e.clientX > right || e.clientY < top || e.clientY > bottom) dialog.close()
       return
     }
+    if (e.target === reciteDialog) {
+      closeReportMenu(true)
+      const { left,right,top,bottom } = reciteDialog.getBoundingClientRect()
+      if (e.clientX < left || e.clientX > right || e.clientY < top || e.clientY < bottom) reciteDialog.close()
+      return
+    }
+    if (reciteDialog.open && !e.target.closest('.recite-help-wrap')) {
+      closeReportMenu(true)
+    }
     const button = e.target.closest('button')
     if (!button) return
     const d = button.dataset
@@ -134,8 +234,50 @@ export function mount(data, services = {}) {
       paintSaved(db,state,d.save)
       if (state.mode === 'saved') render(db,state)
     } else if (d.open || d.ai) {
-      showDialog(db, state.saved, { id: d.open || d.ai, year:d.year, ai:!!d.ai }, ask)
-    } else if (d.summary) {
+      showDialog(db, state.saved, { id: d.open || d.ai, year:d.year, ai:!!d.ai }, ask, lightAsk)
+    } else if ('reciteReveal' in d) {
+      recite.reveal()
+      paintRecite()
+    } else if ('recitePrev' in d) {
+      recite.prev()
+      saveRecite()
+      paintRecite()
+    } else if ('reciteNextView' in d) {
+      recite.nextView()
+      saveRecite()
+      paintRecite()
+    } else if ('reciteReport' in d) {
+      const help = button.closest('.recite-help-wrap')
+      const hoverVisible = !!help && help.matches(':hover') && !help.classList.contains('suppressed')
+      if (recite.state.showReport || hoverVisible) {
+        if (recite.state.showReport) recite.closeReport()
+        help?.classList.remove('open')
+        help?.classList.add('suppressed')
+        button.setAttribute('aria-expanded','false')
+      } else {
+        if (!recite.state.showReport) recite.toggleReport()
+        help?.classList.remove('suppressed')
+        help?.classList.add('open')
+        button.setAttribute('aria-expanded','true')
+      }
+    } else if ('reciteAgain' in d) {
+      if (!recite.startExtraRound()) return
+      saveRecite()
+      paintRecite()
+    } else if ('reciteClose' in d) {
+      reciteDialog.close()
+    } else if (d.rate) {
+      if (Number(reciteInside.dataset.rateLock || 0) > Date.now()) return
+      if (d.rate === 'master' && button.hidden) return
+      if (!recite.state.revealed) return
+      try { recite.rate(d.rate) } catch (err) { notify(err.message || '请先查看知识点'); return }
+      saveRecite()
+      paintRecite()
+    } else if (d.mode === 'recite') {
+      openRecite()
+    } else if (d.mode) select(d.mode)
+    else if ('ch' in d) select(state.mode,d.ch || null)
+    else if (d.summary) {
       const fromSaved = state.mode === 'saved'
       chapterScroll = fromSaved ? 0 : window.scrollY
       board.setSummary(d.summary)
@@ -149,9 +291,7 @@ export function mount(data, services = {}) {
       paintStudy(db,state)
       window.scrollTo(0,chapterScroll)
       get('study').querySelector('[data-summary="'+id+'"]').focus({preventScroll:true})
-    } else if (d.mode) select(d.mode)
-    else if ('ch' in d) select(state.mode,d.ch || null)
-    else if (d.pair) {
+    } else if (d.pair) {
       dialog.close()
       select('pairs',db.links.get(d.pair).chapter,d.pair)
       window.scrollTo(0,0)

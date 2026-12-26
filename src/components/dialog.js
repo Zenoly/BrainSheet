@@ -4,8 +4,8 @@ import { draw } from '#app/components/diagrams'
 import { badge, bookmark } from '#app/components/cards'
 import { exampleView } from '#app/components/properties'
 
-export function details(db, t) {
-  const pair = db.links.get(t.pairId)
+export function details(db, t, withPair = true) {
+  const pair = withPair ? db.links.get(t.pairId) : null
   const link = pair ? '<button data-pair="' + pair.id + '">' +
     esc(db.byId.get(pair.left).title) + '与' + esc(db.byId.get(pair.right).title) + '</button>' : ''
   const content = db.examples.has(t.id) ? [
@@ -25,7 +25,7 @@ export function details(db, t) {
   ].join('')
 }
 
-function questionForm(db, t) {
+export function questionForm(db, t) {
   const pair = db.links.get(t.pairId)
   const options = ['怎么理解','举个例子','哪里容易错']
   if (t.members || (pair && [pair.left,pair.right].includes(t.id))) options.push('概念对比')
@@ -37,22 +37,107 @@ function questionForm(db, t) {
     '<form class="ask" id="ask"><input aria-label="关于当前考点的问题" placeholder="针对这张卡提问…" maxlength="100" id="question" autocomplete="off"><button>解析</button></form>',
     '<div class="tags">' + options.map(q => '<button data-q="' + q + '">' + q + '</button>').join('') + '</div>',
     '<div class="hint" id="result" aria-live="polite"></div>',
+    '<div class="ai-light" id="ai-light" hidden>',
+    '<div class="label">' + icon('ai') + ' AI 解析</div>',
+    '<div id="ai-result" class="ai-light-result" aria-live="polite"></div>',
+    '</div>',
     t.members ? '' : '<div class="tags"><button data-open="' + t.id + '">查看知识卡</button></div>'
   ].join('')
 }
 
-function bindQuestions(panel,id,ask) {
+const LIGHT_KINDS = new Set(['definition', 'method', 'example', 'pitfall', 'compare'])
+
+export function bindQuestions(panel, id, ask, lightAsk) {
   const field = panel.querySelector('#question')
-  const submit = q => { panel.querySelector('#result').textContent = ask(id,q).message }
+  const result = panel.querySelector('#result')
+  const aiBox = panel.querySelector('#ai-light')
+  const aiResult = panel.querySelector('#ai-result')
+  let abort = null
+  let seq = 0
+
+  const resetAi = () => {
+    seq++
+    if (abort) {
+      abort.abort()
+      abort = null
+    }
+    if (aiBox) aiBox.hidden = true
+    if (aiResult) aiResult.textContent = ''
+  }
+
+  const submit = (q, { ai = true } = {}) => {
+    const local = ask(id, q)
+    if (result) result.textContent = local.message
+    resetAi()
+    if (!ai || !lightAsk || !LIGHT_KINDS.has(local.kind)) return
+    const current = seq
+    const controller = new AbortController()
+    abort = controller
+    let started = false
+    let received = false
+    const showBox = () => {
+      if (current !== seq) return
+      if (aiBox) aiBox.hidden = false
+    }
+    lightAsk({
+      topicId: id,
+      question: q,
+      signal: controller.signal,
+      onStart: () => {
+        if (current !== seq) return
+        started = true
+        showBox()
+        if (aiResult && !received) aiResult.textContent = 'AI 解析中…'
+      },
+      onText: text => {
+        if (current !== seq || !text) return
+        if (!started) {
+          started = true
+          showBox()
+        }
+        if (!received) {
+          received = true
+          if (aiResult) aiResult.textContent = ''
+        }
+        if (aiResult) aiResult.textContent += text
+      }
+    }).then(res => {
+      if (current !== seq || !res) return
+      if (!started) {
+        started = true
+        showBox()
+      }
+      if (aiResult && !received) {
+        aiResult.textContent = res.text || '（模型没有返回文本内容）'
+      }
+    }).catch(error => {
+      if (current !== seq || error?.name === 'AbortError') return
+      if (!started) {
+        started = true
+        showBox()
+      }
+      if (aiResult) aiResult.textContent = 'AI 解析失败：' + String(error?.message || '未知错误')
+    })
+  }
+
   panel.querySelector('#ask').onsubmit = e => { e.preventDefault(); submit(field.value) }
   for (const button of panel.querySelectorAll('[data-q]')) {
-    button.onclick = () => { field.value = button.dataset.q; submit(field.value) }
+    // 快捷问题只填入输入框并展示离线解析；必须由用户点击“解析”才调用模型。
+    button.onclick = () => { field.value = button.dataset.q; submit(field.value, { ai: false }) }
   }
-  submit('怎么理解')
+  // 打开页面时只展示本地解析，避免用户尚未提问就自动请求模型。
+  submit('怎么理解', { ai: false })
   field.focus()
+  return () => {
+    seq++
+    if (abort) {
+      abort.abort()
+      abort = null
+    }
+  }
 }
 
-export function showDialog(db, saved, { id, year, ai }, ask) {
+export function showDialog(db, saved, { id, year, ai }, ask, lightAsk = null) {
   const t = db.entries.get(id)
   const panel = document.getElementById('inside')
   const dialog = document.getElementById('detail')
@@ -74,17 +159,28 @@ export function showDialog(db, saved, { id, year, ai }, ask) {
   // 示例选择只属于这次弹窗。查看解析再返回时仍保留，重新打开时从正例开始。
   let example = 'positive'
   let figure = 'both'
+  let cleanupAsk = null
   function paintExample() {
     body.querySelector('#examples').innerHTML = exampleView(db,id,example,figure)
   }
   function display(asking) {
+    if (cleanupAsk) {
+      cleanupAsk()
+      cleanupAsk = null
+    }
     dialog.classList.toggle('with-examples',!asking && db.examples.has(id))
     body.innerHTML = asking ? questionForm(db,t) : details(db,t)
     if (!asking && db.examples.has(id)) paintExample()
     if (!dialog.open) dialog.showModal()
     dialog.scrollTop = 0
-    if (asking) bindQuestions(panel,id,ask)
+    if (asking) cleanupAsk = bindQuestions(panel,id,ask,lightAsk)
     else close.focus()
+  }
+  dialog.onclose = () => {
+    if (cleanupAsk) {
+      cleanupAsk()
+      cleanupAsk = null
+    }
   }
   body.onclick = e => {
     const d = e.target.closest('button')?.dataset

@@ -47,7 +47,7 @@ node --input-type=module -e "import {loadData} from './scripts/data.mjs'; import
 | 收藏 | toggleSaved(id)、persist(state.saved) | 切换内存状态后写存储，写入失败返回 false，不撤销当前选择 |
 | 侧栏 | nextPair() | 只切换当前章节内的辨析，不影响卡片 |
 | 渲染 | render(db,state)、paintGrid(db,state)、paintPair(db,state)、clock() | 首次或切换视图完整渲染，换卡、换辨析时局部渲染；每秒调用 clock() 仅更新顶部时钟 |
-| 弹窗 | showDialog(db,saved,{id,year?,ai?},ask) | 章节卡和对比列共用详情，year 是可选年份字符串，ai 为布尔值，ask(id,q) 同步返回。正反例和图示选择仅在当前弹窗内保留，重新打开默认正例和图矩阵对照 |
+| 弹窗 | showDialog(db,saved,{id,year?,ai?},ask,lightAsk?) | 章节卡和对比列共用详情，year 是可选年份字符串，ai 为布尔值，ask(id,q) 同步返回本地解析结果；lightAsk({topicId,question,signal,onStart,onText}) 可选，仅在用户提交且已配置模型时流式返回 AI 轻解析。正反例和图示选择仅在当前弹窗内保留，重新打开默认正例和图矩阵对照 |
 
 ### DOM 操作契约
 
@@ -56,10 +56,11 @@ node --input-type=module -e "import {loadData} from './scripts/data.mjs'; import
 | data-mode、data-ch | 模式名、章节 ID，空字符串表示全部 | B 生成，A 处理 |
 | data-open、data-year | 考点 ID 和可选年份，0 题可点 | B 生成，A 路由 |
 | data-ai、data-save、data-pair | 前两者接受考点或专题 ID，后者接受配对 ID | B 生成，A 路由 |
+| data-agent-prompt | 保留的 AI 详解弹窗空会话中的快捷提问文本 | AI 组件生成，AI 控制器发送 |
 | #all-topics、#shuffle、#cycle、#full | 切换完整列表、手动换批、换辨析、切换全屏。仅看板的“全部”展示 #control，展开时隐藏 #shuffle | B 保留标识，A 绑定 |
 | data-summary、data-back | 专题 ID、返回章节 | B 生成，A 路由 |
 | data-example、data-figure | positive 或 negative，both、graph 或 matrix | B 在详情弹窗内处理 |
-| #detail、#ask、#question、#result、data-q | 模态框、问题表单、输入框、文本答案和快捷问题 | B 处理，E 验收 |
+| #detail、#ask、#question、#result、#ai-light、#ai-result、data-q | 模态框、问题表单、输入框、本地文本答案、AI 轻解析区域与结果、快捷问题 | B 处理，E 验收 |
 
 ## 3　解析接口（D 提供，A 注入 B）
 
@@ -144,3 +145,18 @@ A 的 `createCoach(db,progress,paint,services)` 管理选择、忙碌、锁定�
 ### 复验（E）
 
 用 Node.js 24 执行 `node --test tests/coach-progress.test.js`。测试通过 `createAppServer({filename,exercises,now})` 注入临时库、测试题和时钟，监听本机随机端口。写失败用临时库触发器模拟。另用独立数据库运行 `npm start`，从顶栏提交初测和变式，重启同一数据库后核对选择和时间。再用独立浏览器配置断网打开构建文件，检查收藏和训练独立恢复。完整九题、实际隔日复测和真实试用按[任务书](COACH-MVP.md)另验。
+
+<a id="ai-agent" name="ai-agent"></a>
+
+## 6　模型配置与 AI 轻解析（前端 + 可选本机代理）
+
+右上角用户图标菜单仅包含 `data-key-open`（模型配置），该弹窗只管理模型参数，不包含聊天框；原 `data-agent-open` 通用 AI 助手入口已移除。知识点详情只保留原 `data-ai`（AI 解析）入口，不再生成 `data-topic-ai` 或额外“AI 详解”按钮。打开后保留原“AI 实时解析”页面：`ask(id,q)` 同步返回本地结果并立即显示；若已保存模型配置，`lightAsk({topicId,question,signal,onStart,onText})` 再以当前知识点上下文流式追加“AI 轻解析”到 `#ai-result`。关系校验、格式残缺、空输入和越界问题不调用模型，打开页面时也不会自动请求模型。原 AI 详解弹窗、Agent 循环与 Skill 引擎仍保留在代码中，当前界面不再提供额外入口；模型配置页的“AI 解析使用”标记对应最近保存的配置。相关源码在 `src/ai/`、`src/components/ai.js`、`src/components/dialog.js`、`src/core/ai-controller.js` 和 `src/styles/ai.css`，完整说明见 [AI Agent 与 SKILL 运行时](AI-AGENT.md)。
+
+- **KeyStore**：`createKeyStore({indexedDB,fetchImpl,adapterFactory,localProxy=false,now})` 提供 `save(input)`、`get(provider)`、`list()`、`remove(provider)`。只使用 IndexedDB `brainsheet-ai` / `keys`；`save` 先调用模型列表接口验证，失败不写存储，错误文本移除 Key。`localProxy` 原样传给适配器。
+- **适配器**：`createAdapter({provider,apiKey,baseUrl,model},{fetchImpl,localProxy=false})` 返回 `{listModels,streamChat}`。`streamChat({model,system,messages,tools,signal,onText})` 返回 `{role:'assistant',content,toolCalls}`。OpenAI 兼容厂商统一访问 `/chat/completions`，Anthropic 访问 `/v1/messages`；Key 仅放在认证请求头。`localProxy:true` 且厂商为 `alibaba-token-plan-cn`、地址仍是预设值时，请求基础地址自动改为同源 `/api/ai/alibaba-token-plan-cn`；自定义地址保持直连；`localProxy:false` 使用默认地址时返回需通过 `npm start` 的错误。
+- **Skill 引擎**：`createSkillEngine({cdnUrl,fallback,fetchImpl,now,ttlMs})` 提供 `load({force})`、`refresh()`、`getSystemPrompt({context}={})`、`listTools()`、`callTool(name,args)`、`status()`。清单是 JSON 数据，支持内联 `instructions`、`url` 文本或 `mcp.url` MCP 服务；构建时 `#skills-baseline` 嵌入基线数据，`#ai-config` 保存 CDN 地址，本机服务提供 `/skills/manifest.json`。`getSystemPrompt` 可选传入已格式化的知识点上下文。
+- **知识点上下文**：`buildTopicContext(db,id)` 支持正式考点、补充卡或专题 ID，返回 `{kind,id,title,subject,chapterId,chapterName,topic|members,comparison,summaries,relationExample,quickPrompts}` 或 `null`；`formatTopicContext(context,{mode})` 返回带 `<knowledge_point_context>` 边界与回答范围约束的纯文本，`mode` 默认“单个知识点 AI 详解”，AI 轻解析传入“单个知识点 AI 轻解析”。上下文只包含当前知识点、直接对比、易混内容和所属归纳，不读取其他章节条目。
+- **AI 轻解析**：`createLightExplainer({keyStore,adapterFactory,fetchImpl,localProxy=false})` 返回 `{explain}`。`explain({question,context,signal,onStart,onText})` 读取最近保存的模型配置；未配置时返回 `null` 且不发请求；已配置时用 `formatTopicContext(context,{mode:'单个知识点 AI 轻解析'})` 构造单轮、无工具的系统提示词，流式调用所选模型并返回 `{text,provider,model}`。错误文本沿用适配器脱敏。
+- **Agent**：`createAgent({keyStore,skillEngine,adapterFactory,fetchImpl,localProxy=false,maxSteps})` 的 `run({providerId,model,messages,context,signal,onEvent})` 先强制刷新 SKILL、生成系统提示词（`context` 存在时附带当前知识点上下文），再流式调用模型、执行 MCP 工具并循环，返回 `{text,messages,steps,skills}`。事件类型为 `skills`、`delta`、`tool`（`start` / `done` / `error`）。该能力保留给原 AI 详解弹窗，当前界面不再提供额外入口。
+- **本机代理**：仅 `scripts/server.mjs` 的 `npm start` 模式提供，且只在 `127.0.0.1` 监听。`GET /api/ai/alibaba-token-plan-cn/models` 与 `POST /api/ai/alibaba-token-plan-cn/chat/completions` 分别转发到固定上游 `https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1` 的 `/models` 与 `/chat/completions`。要求 `Authorization: Bearer ...`，拒绝非本机 Host（仅 `localhost`、`127.0.0.1`、`[::1]`）、跨 `Origin`、其他路径/方法、查询参数、非 JSON 或超过 1 MiB 的对话请求（403/404/405/413/415），错误为 `{error:中文消息}`。上游状态、`Content-Type` 与响应体（含 SSE）原样透传，不复制 Cookie 等无关头；上游网络失败返回 502，等待响应头超时返回 504。代理不写请求日志、不落盘、不保存 Key。`createAppServer({...,aiProxyFetch,proxyTimeoutMs})` 可注入测试上游与超时。
+- **构建**：`buildPage({smoke,exercises,skillCdn,localProxy=false})` 嵌入 `data/skills.json` 与 AI 配置（`#ai-config.localProxy`）。`scripts/server.mjs` 生成页面时传 `localProxy:true`，离线 `npm run build` 默认保持 `false`。可用 `BRAINSHEET_SKILL_CDN` 指定默认 CDN 地址。页面首屏不请求 AI 网络，IndexedDB、CDN、MCP 与模型/代理请求只在打开相关功能后发生。
