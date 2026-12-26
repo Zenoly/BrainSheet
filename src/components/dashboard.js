@@ -1,4 +1,4 @@
-import { icon, icons } from '#app/components/icons'
+import { icon } from '#app/components/icons'
 import { escapeHtml as esc } from '#app/components/html'
 import { card, compare } from '#app/components/cards'
 import { heatmap } from '#app/components/heat'
@@ -29,16 +29,8 @@ export function paintSaved(db, state, id) {
   }
 }
 
-export function clock(state) {
+export function clock() {
   get('time').textContent = new Date().toTimeString().slice(0,8)
-  const button = get('play')
-  button.title = state.playing ? '暂停自动轮换' : '继续自动轮换'
-  button.setAttribute('aria-label',button.title)
-  const percent = state.left * 100 / state.seconds
-  button.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
-    '<circle cx="12" cy="12" r="10" opacity=".2"/><circle cx="12" cy="12" r="10" pathLength="100" stroke-dasharray="' +
-    percent + ' 100" transform="rotate(-90 12 12)"/><path d="' +
-    icons[state.playing ? 'pause' : 'play'] + '"/></svg>' + (state.playing ? state.left+'s' : '已暂停')
 }
 
 export function render(db, state) {
@@ -58,11 +50,10 @@ export function render(db, state) {
   get('count').textContent = '共 ' + (state.mode === 'pairs'
     ? db.pairsFor(state.chapter).length + ' 组' : state.pool.length + ' 个考点')
   get('control').hidden = state.mode !== 'board'
-  get('interval').value = String(state.seconds)
   get('heat').innerHTML = heatmap(db,state.chapter)
   paintGrid(db,state)
   paintPair(db,state)
-  clock(state)
+  clock()
 }
 
 let timeout

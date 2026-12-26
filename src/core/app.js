@@ -46,12 +46,7 @@ export function mount(data) {
     }
   })
 
-  get('interval').onchange = e => {
-    board.setIntervalSeconds(Number(e.target.value))
-    clock(state)
-  }
-  get('play').onclick = () => { board.pauseOrResume(); clock(state) }
-  get('shuffle').onclick = () => { board.rotate(true); paintGrid(db,state); clock(state) }
+  get('shuffle').onclick = () => { board.rotate(true); paintGrid(db,state) }
   get('cycle').onclick = () => { board.nextPair(); paintPair(db,state) }
   get('full').onclick = async () => {
     try {
@@ -62,8 +57,5 @@ export function mount(data) {
     }
   }
   render(db,state)
-  window.setInterval(() => {
-    if (board.tick(document.hidden || dialog.open)) paintGrid(db,state)
-    clock(state)
-  },1000)
+  window.setInterval(clock,1000)
 }

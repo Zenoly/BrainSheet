@@ -1,5 +1,4 @@
 const SIZE = 6
-export const intervals = [10, 30, 60, 300, 900]
 
 function shuffle(list, rng) {
   const copy = [...list]
@@ -10,18 +9,17 @@ function shuffle(list, rng) {
   return copy
 }
 
-// 所有状态改变均经此模块。视图不直接写队列、收藏或倒计时。
+// 所有状态改变均经此模块。视图不直接写队列或收藏。
 export function createBoard(db, saved = new Set(), rng = Math.random) {
   const state = {
     mode: 'board', chapter: null, pair: db.defaultPair, saved,
-    seconds: 30, left: 30, playing: true, pool: [], visible: []
+    pool: [], visible: []
   }
 
   function resetList() {
     const ids = state.mode === 'saved' ? [...state.saved] : db.ids
     state.pool = ids.filter(id => !state.chapter || db.byId.get(id).chapter === state.chapter)
     state.visible = state.mode === 'saved' ? [...state.pool] : state.pool.slice(0, SIZE)
-    state.left = state.seconds
   }
 
   function select(mode, chapter = null, pair = null) {
@@ -49,20 +47,6 @@ export function createBoard(db, saved = new Set(), rng = Math.random) {
       ? [...shuffle(rest, rng), ...shuffle(state.visible, rng)]
       : [...rest, ...state.visible]
     state.visible = state.pool.slice(0, SIZE)
-    state.left = state.seconds
-  }
-
-  function tick(blocked = false) {
-    if (blocked || !state.playing || state.mode !== 'board') return false
-    if (--state.left > 0) return false
-    rotate()
-    return true
-  }
-
-  function setIntervalSeconds(seconds) {
-    if (!intervals.includes(seconds)) throw new RangeError('不支持该轮换间隔')
-    state.seconds = state.left = seconds
-    state.playing = true
   }
 
   function toggleSaved(id) {
@@ -73,6 +57,5 @@ export function createBoard(db, saved = new Set(), rng = Math.random) {
   }
 
   resetList()
-  return { state, select, nextPair, rotate, tick, toggleSaved, setIntervalSeconds,
-    pauseOrResume() { state.playing = !state.playing } }
+  return { state, select, nextPair, rotate, toggleSaved }
 }

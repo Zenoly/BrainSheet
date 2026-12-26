@@ -28,17 +28,15 @@ node --input-type=module -e "import {loadData} from './scripts/data.mjs'; import
 
 ## 2　核心与渲染（A 与 B）
 
-`createBoard(db, saved = new Set(), rng = Math.random)` 创建单个控制器，rng 的取值范围为 [0,1)。state 由核心持有，组件只读。mode 为 board、pairs、saved 之一。chapter 为 null 或章节 ID。pair 是当前辨析 ID。saved 是 Set。pool 和 visible 分别为候选队列和展示列表。seconds、left 以秒为单位，playing 为布尔值。
+`createBoard(db, saved = new Set(), rng = Math.random)` 创建单个控制器，rng 的取值范围为 [0,1)。state 由核心持有，组件只读。mode 为 board、pairs、saved 之一。chapter 为 null 或章节 ID。pair 是当前辨析 ID。saved 是 Set。pool 和 visible 分别为候选队列和展示列表。知识速览仅手动换批，不再提供 seconds、left、playing 状态或 tick、pauseOrResume、setIntervalSeconds 接口。受影响角色为 A（核心和入口）、B（控件和渲染）、E（消费者测试）。
 
 | 操作 | 调用 | 结果 |
 | --- | --- | --- |
-| 顶栏和章节 | select(mode, chapter = null, pair = null) | 刷新范围和计时，失配的模式、章节或配对抛错 |
-| 手动与自动 | rotate(true)、rotate() | 手动打乱当前屏外卡片并优先选取，自动将首批移至队尾 |
-| 时钟 | tick(blocked) | 每秒由 A 调一次，返回 true 时重绘卡片，blocked 表示弹窗开启或页面隐藏 |
-| 播放开关 | pauseOrResume()、setIntervalSeconds(n) | 暂停保留剩余时间，合法新间隔恢复播放，非法值抛 RangeError |
+| 顶栏和章节 | select(mode, chapter = null, pair = null) | 切换范围并展示首批，失配的模式、章节或配对抛错 |
+| 手动换批 | rotate(true)、rotate() | 前者打乱当前屏外卡片并优先选取，后者按队列顺序将首批移至队尾；仅 board 模式生效 |
 | 收藏 | toggleSaved(id)、persist(state.saved) | 切换内存状态后写存储，写入失败返回 false，不撤销当前选择 |
 | 侧栏 | nextPair() | 只切换当前章节内的辨析，不影响卡片 |
-| 渲染 | render(db,state)、paintGrid(db,state)、paintPair(db,state)、clock(state) | 首次或切换视图完整渲染，换卡、换辨析、更新时钟时局部渲染 |
+| 渲染 | render(db,state)、paintGrid(db,state)、paintPair(db,state)、clock() | 首次或切换视图完整渲染，换卡、换辨析时局部渲染；每秒调用 clock() 仅更新顶部时钟 |
 | 弹窗 | showDialog(db,saved,{id,year?,ai?},ask) | year 接受年份字符串，ai 为布尔值，ask(id,q) 同步返回结果 |
 
 ### DOM 操作契约
@@ -48,7 +46,7 @@ node --input-type=module -e "import {loadData} from './scripts/data.mjs'; import
 | data-mode、data-ch | 模式名、章节 ID，空字符串表示全部 | B 生成，A 处理 |
 | data-open、data-year | 考点 ID 和可选年份，0 题可点 | B 生成，A 路由 |
 | data-ai、data-save、data-pair | 考点 ID、考点 ID、配对 ID | B 生成，A 路由 |
-| #play、#interval、#shuffle、#cycle、#full | 暂停、秒数、换批、换辨析、切换全屏 | B 保留标识，A 绑定 |
+| #shuffle、#cycle、#full | 手动换批、换辨析、切换全屏 | B 保留标识，A 绑定；移除 #play、#interval |
 | #detail、#ask、#question、#result、data-q | 模态框、问题表单、输入框、文本答案和快捷问题 | B 处理，E 验收 |
 
 ## 3　解析接口（D 提供，A 注入 B）

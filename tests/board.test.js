@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { createBoard, intervals } from '#app/core/board'
+import { createBoard } from '#app/core/board'
 import { createCatalog } from '#app/content/catalog'
 import { loadSaved, persist } from '#app/core/storage'
 import { loadData } from '../scripts/data.mjs'
@@ -8,7 +8,7 @@ import { loadData } from '../scripts/data.mjs'
 const db = createCatalog(loadData())
 const init = () => createBoard(db,new Set(),() => 0.42)
 
-test('首屏及自动轮换覆盖全部卡片，同屏无重复', () => {
+test('首屏及顺序换批覆盖全部卡片，同屏无重复', () => {
   const board = init()
   assert.deepEqual(board.state.visible,db.opening)
   const seen = new Set()
@@ -29,28 +29,15 @@ test('随机优先补充未出现卡片，单章保留四张', () => {
     assert.equal(new Set(board.state.visible).size,6)
   }
 })
-test('暂停、弹窗、后台、收藏和辨析均不消耗倒计时', () => {
+test('收藏和辨析页不受手动换批影响', () => {
   const b = init()
-  b.tick(true)
-  b.pauseOrResume()
-  b.tick()
-  assert.equal(b.state.left,30)
-  b.pauseOrResume()
+  b.toggleSaved('tree')
   for (const mode of ['pairs','saved']) {
     b.select(mode)
-    assert.equal(b.tick(),false)
-    assert.equal(b.state.left,30)
+    const before = [...b.state.visible]
+    b.rotate(true)
+    assert.deepEqual(b.state.visible,before)
   }
-})
-test('五个间隔到期后只换一次并复位', () => {
-  const b = init()
-  for (const n of intervals) {
-    b.setIntervalSeconds(n)
-    for (let i=1;i<n;i++) assert.equal(b.tick(),false)
-    assert.equal(b.tick(),true)
-    assert.equal(b.state.left,n)
-  }
-  assert.throws(()=>b.setIntervalSeconds(0))
 })
 test('章节辨析不越界，切回总览清除章节', () => {
   const b = init()

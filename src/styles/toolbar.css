@@ -29,25 +29,13 @@ h2 {
 .control {
   gap:8px;
 }
-.control button,.control select,#filters button,.tags button {
+.control button,#filters button,.tags button {
   border:1px solid #293d51;
   background:#122132;
   border-radius:8px;
   height:36px;
   padding:0 12px;
   font-size:.88rem;
-}
-.control select {
-  appearance:none;
-  background:#122132 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%239aacbf' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center;
-  padding-right:28px;
-}
-#play {
-  border-color:transparent;
-  background:none;
-  padding:0 3px;
-  font-variant-numeric:tabular-nums;
-  color:var(--mint);
 }
 #shuffle,.ask button {
   background:var(--mint);
