@@ -4,7 +4,7 @@
 
 ## 训练验收 M1–M6
 
-A 的进度测试已在基线中。运行 `node --test tests/coach-progress.test.js` 可验证临时库、重复提交、写失败、恢复、离线和时间边界。执行 `node --test tests/coach-content.test.js tests/coach-ai.test.js` 核对正式题库、判分和画像。注入时间和推荐替身仅用于接口验证。22 项冒烟覆盖看板和推荐面板。完成初测后，从“待掌握知识点”点选推荐，核对训练页选中的题目与推荐一致，返回后检查列表高度和排序。
+A 的进度测试已在基线中。运行 `node --test tests/coach-progress.test.js` 可验证临时库、重复提交、写失败、恢复、离线和时间边界。执行 `node --test tests/coach-content.test.js tests/coach-ai.test.js` 核对正式题库、判分和画像。注入时间和推荐替身仅用于接口验证。23 项冒烟覆盖看板和推荐面板。完成初测后，从“待掌握知识点”点选推荐，核对训练页选中的题目与推荐一致，返回后检查列表高度和排序。
 
 ### 当前九题流程
 
@@ -34,6 +34,17 @@ Windows PowerShell 使用 `$env:BRAINSHEET_DB = Join-Path $env:TEMP ("coach-" + 
 
 15:00 联调，16:00 后用[试用任务](PRD.md)记录真实反馈。分别注明自动测试、模拟时钟、实际操作和未测项。确认同一提交下的 SQLite 与离线结果后再给出验收结论。
 
+## 模型配置与 AI 轻解析人工验收
+
+自动测试见上表“模型配置与 AI 轻解析”。真实验收需要自带厂商 Key 并在独立浏览器配置中打开页面：
+
+1. 点击右上角用户图标，菜单应只出现“模型配置”，不再出现“AI 助手”或“API Key”选项；点击外部可关闭。
+2. 打开“模型配置”，页面不应有聊天框、BYOK 标签或“厂商 / 模型 / 刷新 Skill”混排控件。粘贴 Key 后点击“验证并保存”，保存前应发起一次只读 `/models` 验证；失败时显示脱敏错误且不写入，成功后已配置列表只显示厂商、模型、时间与“AI 解析使用”标记，不回显明文 Key。查看浏览器存储：`localStorage` 中不应出现 Key。
+3. 刷新页面后重新打开“模型配置”，确认记录仍在。打开任意知识点详情：只应看到原“AI 解析”按钮，不应多出“AI 详解”按钮；点击“AI 解析”进入原“AI 实时解析”页面，点击输入框下的常见问题按钮应只把问题填入输入框并显示离线回答，不发起模型请求；再点击“解析”后本地结果应立即出现，若已配置模型，下方再流式显示“AI 轻解析”。仅打开页面时不应自动请求模型。
+4. 检查网络面板：普通厂商的 Key 只出现在发往对应模型厂商的认证请求头中，不出现在 URL、请求体、Skill CDN、MCP 或本机进度接口。选择 Alibaba Token Plan（中国站）并通过 `npm start` 页面保存/解析时，浏览器只请求同源 `/api/ai/alibaba-token-plan-cn/models` 与 `/chat/completions`，由本机 Node 服务转发到固定阿里云地址；请求头仍为 `Authorization: Bearer sk-sp-...`，检查本机服务终端不输出 Key，且离线双击 HTML 时提示需通过 `npm start`。若把 API 地址改为支持 CORS 的自定义网关，则保持浏览器直连。
+5. 在“AI 实时解析”页输入 `R={(1,2),(2,1)}`、残缺关系、空输入或“天气怎么样”等越界问题：应只显示本地确定性结果或提示，不出现 AI 轻解析区域，也不应发起模型请求。切换问题或关闭详情弹窗应中止上一轮 AI 请求；模型请求失败时只影响轻解析区域，本地结果仍保留。
+6. 原 AI 详解弹窗、Skill CDN 热更新与 MCP 工具循环仍保留在代码中，当前界面不再提供额外入口；相关回归由 `tests/ai-agent.test.js` 与 `tests/ai-topic-skill.test.js` 覆盖。真实厂商跨域限制与真机流式需在对应浏览器环境中另验。
+
 ## 看板自动化入口
 
 | 用途 | 命令或入口 | 范围 |
@@ -44,6 +55,10 @@ Windows PowerShell 使用 `$env:BRAINSHEET_DB = Join-Path $env:TEMP ("coach-" + 
 | 内容 | `node --test tests/content.test.js` | 4/32/8、引用校验、图解、热力图、文本转义、内嵌模块 |
 | AI | `node --test tests/ai.test.js` | 意图、配对、拒答、反例、残缺输入 |
 | 推荐排序 | `node --test tests/coach-priority.test.js` | 权重分母、未测与缺失、并列、到期边界、推荐与自主巩固分组、最多三条 |
+| 模型配置与保留的 AI 详解能力 | `node --test tests/ai-agent.test.js` | OpenAI 兼容与 Anthropic 流式、IndexedDB KeyStore 与 models 验证、Key 脱敏、Skill CDN 热更新/离线回退、MCP 工具循环、模型配置与保留弹窗结构及转义 |
+| 知识点上下文与保留的 AI 详解 | `node --test tests/ai-topic-skill.test.js` | 单点/归纳上下文边界、范围与风格 Skill、Agent 上下文注入与通用模式隔离、入口与转义 |
+| 知识点 AI 轻解析 | `node --test tests/ai-light.test.js` | 轻解析单轮上下文、流式输出、无模型跳过、代理与脱敏、本地结果优先与关系校验不调用模型、页面无额外 AI 详解入口 |
+| 本机 AI 代理 | `node --test tests/ai-proxy.test.js` | 代理厂商预设与同源路径改写、固定上游转发、流式响应透传、同源/Host/方法/体积限制、错误透传与 Key 脱敏、离线构建不启用代理 |
 | 交互 | `npm start` 后用独立测试窗口打开 [冒烟页](http://127.0.0.1:8010/smoke) | 页首应出现 PASS，并报告 23 项。会短暂操作此来源的收藏，测试结束尝试恢复，勿与真实试用并发 |
 | 离线检查 | `npm run smoke` | 调用本机 Chrome，在临时配置中打开 file 地址，输出结果后清理临时目录。若找不到浏览器，请设置 CHROME_BIN |
 
