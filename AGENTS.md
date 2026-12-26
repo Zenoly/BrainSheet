@@ -20,7 +20,7 @@
 
 ## 工程约束
 
-- Node.js 22+，原生 ESM，源码目录下的运行时导入统一使用 `#app/目录/模块名`，省略 .js。保持 package.json 和构建 import map 对应。浏览器运行时无网络、无 npm 依赖。
+- Node.js 24 的完整版本以仓库根目录 `.nvmrc` 为准，开发前执行 `npm run env:check` 核对版本与内置 SQLite。原生 ESM，源码目录下的运行时导入统一使用 `#app/目录/模块名`，省略 .js。保持 package.json 和构建 import map 对应。浏览器运行时无网络、无 npm 依赖。
 - 不编辑 dist/index.html。修改 JS、CSS、HTML 模板或 UTF-8 JSON 后重新构建。新增样式表时同步登记 scripts/build.mjs。
 - 不用数组位置、中文名称或展示顺序作主键。数据文件不包含 HTML。渲染时转义来自数据的文本，用户问题和解析结果用 textContent。
 - 模拟题数必须标注。不得生成虚假的题号、教材页码、试用记录或“真题预测”。问答超出资料范围时明确提示，残缺的关系输入不得输出真假判断。

@@ -1,5 +1,11 @@
 # GitHub 建仓与五人协作
 
+## 全组开发环境
+
+A 至 E 和 GitHub Actions 使用根目录 [`.nvmrc`](.nvmrc) 指定的完整 Node.js 版本。首次安装和 Windows 步骤见 [README](README.md#先运行)。每次打开终端先切换版本，在项目根目录运行 `npm run env:check`，确认版本一致且 `node:sqlite` 可加载后再开始工作。
+
+升级时在同一次变更中更新 `.nvmrc`、`package.json` 的 `engines.node` 及 README，通知组员重新安装和切换。CI 直接读取 `.nvmrc`。
+
 ## A 首次提交
 
 建议用空的私有仓库 BrainSheet，先不创建远端 README 或许可证。解压后进入含 package.json、README.md 和 .github 的目录。执行下面的命令，把 OWNER 替换为实际账号，远端也可换成自己的 SSH 地址。
@@ -27,6 +33,8 @@ git push -u origin main
 git clone https://github.com/OWNER/BrainSheet.git
 cd BrainSheet
 git switch -c feature/content
+nvm use
+npm run env:check
 npm start
 ```
 
