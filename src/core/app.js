@@ -3,7 +3,9 @@ import { loadSaved, persist } from '#app/core/storage'
 import { createBoard } from '#app/core/board'
 import { createProgress } from '#app/core/progress'
 import { createCoach } from '#app/core/coach'
+import { recommend } from '#app/core/priority'
 import { paintCoach } from '#app/components/coach'
+import { pendingPanel } from '#app/components/recommendations'
 import { answer } from '#app/ai/answer'
 import { icon } from '#app/components/icons'
 import { showDialog } from '#app/components/dialog'
@@ -14,8 +16,48 @@ export function mount(data, services = {}) {
   const board = createBoard(db,loadSaved(db))
   const { state } = board
   const dialog = get('detail')
-  const coach = createCoach(db,createProgress(db.exercises),paintCoach,services)
   const ask = (id,q) => answer(db,id,q)
+
+  // D 的画像未注入时，只声明训练点尚未测试，不推算任何掌握度。
+  function untestedProfile() {
+    const rows = []
+    for (const question of db.exercises) {
+      if (rows.some(row => row.topicId === question.topicId)) continue
+      rows.push({ topicId:question.topicId, score:null, maxHint:0, due:null,
+        initial:null, variant:null, retest:null })
+    }
+    return { initialComplete:false, allCorrect:false, rows }
+  }
+
+  let coachState = null
+  let expanded = false
+  function currentProfile() {
+    return coachState?.profile ?? untestedProfile()
+  }
+  function paintPending() {
+    const panel = get('recommend')
+    const profile = currentProfile()
+    const result = recommend(profile,db.frequency,Date.now())
+    const listHeight = panel.querySelector('.recommend-list')?.getBoundingClientRect().height
+    panel.innerHTML = pendingPanel(db,result,profile,expanded ? db.topics.length : 3)
+    panel.classList.toggle('expanded',expanded)
+    if (expanded && listHeight !== undefined) {
+      panel.querySelector('.recommend-list').style.height = listHeight + 'px'
+    }
+    const toggle = get('recommend-toggle')
+    toggle.textContent = expanded ? '收起' : '查看全部 ' + db.topics.length + ' 项'
+    toggle.setAttribute('aria-expanded',expanded)
+  }
+  get('recommend-toggle').onclick = () => {
+    expanded = !expanded
+    paintPending()
+  }
+  const paint = state => {
+    coachState = state
+    paintCoach(state)
+    paintPending()
+  }
+  const coach = createCoach(db,createProgress(db.exercises),paint,{ recommend, ...services })
   for (const el of document.querySelectorAll('[data-icon]')) {
     el.innerHTML = icon(el.dataset.icon,20)
   }
@@ -36,7 +78,7 @@ export function mount(data, services = {}) {
     if (!button) return
     const d = button.dataset
     if (d.coach) {
-      if (d.coach === 'open') get('coach').showModal()
+      if (d.coach === 'open' || d.openCoach) get('coach').showModal()
       coach.dispatch(d.coach,d.value)
     } else if (d.save) {
       board.toggleSaved(d.save)
@@ -80,5 +122,7 @@ export function mount(data, services = {}) {
     }
   }
   render(db,state)
+  paintPending()
+  coach.dispatch('open')
   window.setInterval(clock,1000)
 }

@@ -130,6 +130,15 @@ A 的 `createCoach(db,progress,paint,services)` 管理选择、忙碌、锁定�
 
 后续在 `mount(data,services)` 注入 D 的 `grade(question,optionId)`、`getHint(question,level)`、`buildProfile(records)` 和 E 的 `recommend(profile,frequency,now)`。前两者分别返回含 `feedback` 的结果和提示文本。D 导出 `createProfileBuilder(exercises)`，A 调用它获取只接收 records 的画像函数。推荐仅在初测全部提交后调用，接收原始模拟考频对象和毫秒时间戳。E 单独维护 `src/core/priority.js`。当前样例仅展示已选项和题库解析，未接入这些业务实现。原 `answer` 保持同步。
 
+### 推荐排序（E）
+
+`#app/core/priority` 导出同步纯函数 `recommend(profile,frequency,now)`，不读存储、不取当前时间。`profile` 为 D 的 `buildProfile(records)` 结果，`frequency` 为原始模拟考频，`now` 为毫秒时间戳，非法时抛错。返回 `{rows,items,optional}`。
+
+- `rows` 覆盖全部训练点，每项为 `{topicId,total,priority}`。`total` 是五年模拟题数之和；考频缺失为 `null`，有效零题为 `0`。`F = 100 × total ÷ 全库最大五年合计`，`priority = F × (1 − score/100)`。分母遍历全库全部考点；未测、缺考频或全库最大值为 0 时 `priority` 为 `null`，不冒充 0。
+- `items` 与 `optional` 每项为 `{topicId,questionId,stage,reason}`，`reason` 为中文纯文本并标注模拟口径。初测未完成时两组为空。先取 `due` 非空、`now >= due` 且复测未提交的考点，再取初测错误且变式未提交的薄弱项；初测正确的考点只进 `optional`。组内按未舍入的 `priority` 降序，同分按 `topicId` 升序，无分置后。`items` 最多三条，不凑满，已提交题不重复推荐。
+- 页面在 `src/components/recommendations.js` 渲染右侧“待掌握知识点”。`#recommend` 容器默认展示前三项，`#recommend-toggle` 展开为全部 32 个考点并把列表限制在原高度内滚动，因此左侧知识卡高度不变。推荐项带 `data-coach="question"` 与 `data-value=questionId`，同时带 `data-open-coach` 让 `app.js` 打开训练弹窗；未开放考点使用 `data-open=topicId` 打开考点详情。
+- `app.js` 以 `{ recommend, ...services }` 注入控制器，并在挂载后调用 `dispatch('open')` 预读记录，使首页摘要在保存与刷新后一致。A 接入 D 的 `buildProfile` 后，同一份画像同时供控制器和首页使用；未注入时只声明训练点“待测”，不推算掌握度。
+
 ### 复验（E）
 
 用 Node.js 24 执行 `node --test tests/coach-progress.test.js`。测试通过 `createAppServer({filename,exercises,now})` 注入临时库、测试题和时钟，监听本机随机端口。写失败用临时库触发器模拟。另用独立数据库运行 `npm start`，从顶栏提交样例，重启同一数据库后核对选择和时间。再用独立浏览器配置断网打开构建文件，检查收藏和训练独立恢复。完整九题、实际隔日复测和真实试用按[任务书](COACH-MVP.md)另验。
