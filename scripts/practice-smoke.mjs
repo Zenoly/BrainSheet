@@ -49,6 +49,11 @@ async function checkPractice() {
     await ready()
     check(!one('#coach').hidden && !one('#coach-body'),'题库入口')
     check(one('#pb-found').textContent==='598 道题','题数')
+    const state = one('#pb-state')
+    state.value='trial'
+    state.dispatchEvent(new Event('input'))
+    check(one('#pb-found').textContent==='293 道题','优先试练')
+    click('[data-pb="reset"]')
     find('QB00682')
     recite()
     check(location.hash === '#training' && !one('#coach').hidden && one('#pb-search').value === 'QB00682','背诵返回训练')
@@ -69,6 +74,7 @@ async function checkPractice() {
       click('.pb-choice[data-id="A"]')
       await act('submit')
       check(one('#pb-card').textContent.includes('首答 0 分'),'首答锁定')
+      check(one('#pb-stages').textContent.includes('提示后作答 0/1') && one('#pb-stages').textContent.includes('即时订正 1/1'),'分阶段记录')
       find('QB00299')
       const box=one('#pb-answer')
       box.value='3628800，28800'

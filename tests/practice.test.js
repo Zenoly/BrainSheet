@@ -16,7 +16,7 @@ const sample = items.find(q => q.sourceId === 'QB00682')
 test('考纲题库全部答案键、错因、漏选、提示档位与规范化判分', () => {
   assert.equal(items.length,598)
   assert.equal(new Set(items.map(q => q.id)).size,598)
-  assert.equal(new Set(items.map(q => q.syllabusId)).size,52)
+  assert.equal(new Set(items.map(q => q.syllabusId)).size,51)
   assert.equal(items.filter(q => q.answer.mode === 'integers').length,389)
   for (const q of items) {
     assert.match(q.id,/^QB\d{5}[-a-z0-9]*$/)

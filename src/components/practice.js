@@ -21,8 +21,9 @@ export function mountPractice(root, offline, db, onProfile) {
     root.innerHTML = `
       <div class="pb-row pb-stats"><strong id="pb-count"></strong><span id="pb-score"></span>
         <span id="pb-due"></span>${offline ? '<small>当前浏览器 · 离线</small>' : ''}</div>
-      <details><summary>考点掌握度与复习计划</summary>
-        <p>首次答对得 100 分，每级提示减 20 分。错答或跳过得 0 分，重做不改首分。掌握度为已提交题首分均值。答错、跳过或借助提示完成的题，24 小时后列入到期复习。独立答对后移出计划。</p>
+      <details><summary>分阶段记录与复习计划</summary>
+        <p>首次答对得 100 分，每级提示减 20 分。错答或跳过得 0 分，重做不改首分。首答均分只反映已练题目的表现。答错、跳过或借助提示后，24 小时后到期。独立答对后移出计划。</p>
+        <p id="pb-stages"></p>
         <div class="pb-row" id="pb-profile"></div></details>
       <div class="pb-row pb-filter">
         <input id="pb-search" type="search" aria-label="搜索题库" placeholder="搜题号、题干、知识点">
@@ -31,7 +32,7 @@ export function mountPractice(root, offline, db, onProfile) {
         <select id="pb-type" aria-label="题型"><option value="">全部题型</option></select>
         <select id="pb-state" aria-label="练习状态"><option value="">全部状态</option><option value="new">未提交</option>
           <option value="wrong">错题与跳过</option><option value="plan">待复习</option><option value="due">到期复习</option>
-          <option value="star">已收藏</option></select><button data-pb="reset">重置</button>
+          <option value="trial">优先试练</option><option value="star">已收藏</option></select><button data-pb="reset">重置</button>
       </div>
       <div class="pb-layout">
         <article class="coach-exercise"><div id="pb-card"></div><p id="pb-notice" role="alert"></p></article>
@@ -59,7 +60,13 @@ export function mountPractice(root, offline, db, onProfile) {
     const total = mastery(items,records)
     onProfile(practiceOverview(items,records,db.frequency,Date.now()),{...total,size:items.length})
     get('count').textContent = '已练 '+total.count+' / '+items.length
-    get('score').textContent = '掌握度 '+metric(total)
+    get('score').textContent = '首答均分 '+metric(total)
+    const phases = {independent:'独立首答', assisted:'提示后作答', repair:'即时订正', retest:'延迟复测'}
+    get('stages').textContent = '本版答对次数 / 提交次数　'+Object.entries(phases).map(([key,label]) => {
+      const rows = items.map(q => records[q.id]?.phases?.[key]).filter(Boolean)
+      const sum = field => rows.reduce((n,row) => n+row[field],0)
+      return label+' '+sum('correct')+'/'+sum('attempts')
+    }).join('　')
     get('due').textContent = '到期复习 '+items.filter(q => matches(q,'due')).length+' 题'
     const profile = Object.entries(groups).map(([id,g]) => ({ id, title:g[0].syllabusTitle, ...mastery(g,records) }))
       .filter(m => m.count).sort((a,b) => a.mean-b.mean)
@@ -70,6 +77,7 @@ export function mountPractice(root, offline, db, onProfile) {
   function matches(q,mode) {
     const r = records[q.id]
     if (mode === 'star') return stars.has(q.id)
+    if (mode === 'trial') return q.trial
     if (mode === 'new') return !r?.first
     if (mode === 'wrong') return (r?.result || r?.first)?.right === false
     if (mode === 'plan') return r?.due != null
@@ -133,7 +141,7 @@ export function mountPractice(root, offline, db, onProfile) {
           '<button data-pb="skip">跳过 · 计 0 分</button>'}
         <small>${r.first?'首答 '+r.first.score+' 分 · 重做不改分':'答对可得 '+(100-r.level*20)+' 分'}</small>
       </div>
-      <p class="pb-caption">本考点掌握度　${metric(mastery(groups[q.syllabusId],records))}${r.due?'　安排复习 '+date(r.due):''}</p>
+      <p class="pb-caption">本考点首答均分　${metric(mastery(groups[q.syllabusId],records))}${r.due?'　安排复习 '+date(r.due):''}</p>
       ${cards?'<div class="pb-row"><small>关联知识卡</small>'+cards+'</div>':''}
       <div class="pb-row pb-nav"><button data-pb="prev" ${index<=0?'disabled':''}>上一题</button>
         <small>${index+1} / ${rows.length}</small><button data-pb="next" ${index===rows.length-1?'disabled':''}>下一题</button></div>`

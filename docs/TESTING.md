@@ -4,6 +4,8 @@
 
 ## 考纲题库验收
 
+运行 `node --test tests/practice-review.test.js` 复查优先试练、考纲覆盖、按长度盲选、重复提示、重点题计算与分阶段记录。浏览器回归应覆盖试练筛选、重置、知识背诵往返及重启恢复。
+
 运行 `node --test tests/practice.test.js` 检查 598 道答案、提示计分、反馈、存储与旧接口停用。按原冒烟配置设置 CHROME_BIN 后运行 `node scripts/practice-smoke.mjs`。该脚本使用内存 SQLite、独立浏览器目录与临时离线页。
 
 ## 历史训练验收 M1–M6（已停用）

@@ -4,7 +4,7 @@ import { ProgressError, RETEST_DELAY } from '#app/core/attempts'
 export function questionView(q) {
   const { id, module, syllabusId, syllabusTitle, type, stem, options, topicIds, origin } = q
   const blanks = q.answer.mode === 'integers' ? q.answer.value.split(',').length : 0
-  return { id, module, syllabusId, syllabusTitle, type, stem, options, topicIds, origin, blanks }
+  return { id, module, syllabusId, syllabusTitle, type, stem, options, topicIds, origin, blanks, trial:q.trial === true }
 }
 
 export function gradePractice(q, raw, level = 0) {
@@ -59,6 +59,20 @@ export function advance(q, previous, body, now) {
     ? { input:'', skipped:true, right:false, score:0, message:'请对照解析复习。' }
     : gradePractice(q,body.input,old.level)
   next.result = result
+  // 只使用已保存的作答时间和提示等级划分阶段，旧记录不倒推缺失的历史。
+  const last = old.lastSubmittedAt ?? old.first?.submittedAt
+  const phase = result.skipped ? 'skip'
+    : last != null && now-last < RETEST_DELAY ? 'repair'
+    : old.level ? 'assisted' : last == null ? 'independent' : 'retest'
+  next.lastSubmittedAt = now
+  next.result.phase = phase
+  if (!result.skipped) {
+    const prior = old.phases?.[phase]
+    next.phases = { ...old.phases, [phase]:{
+      attempts:(prior?.attempts ?? 0)+1, correct:(prior?.correct ?? 0)+Number(result.right),
+      submittedAt:now, level:old.level
+    } }
+  }
   next.first ??= { score:result.score, level:old.level, right:result.right, submittedAt:now }
   next.due = result.right && !old.level ? null : now+RETEST_DELAY
   return next
