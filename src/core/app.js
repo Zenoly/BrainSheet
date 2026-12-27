@@ -204,7 +204,7 @@ export function mount(data, services = {}) {
     paintNav(active ? 'coach' : state.mode)
     if (active) {
       back.lastElementChild.textContent = {board:'返回看板',pairs:'返回易混辨析',saved:'返回我的收藏'}[state.mode]
-      practice.open(history.state?.questionId)
+      practice.open(history.state?.questionId,history.state?.code)
     } else paintPending()
     window.scrollTo(0,active ? 0 : boardScroll)
     const focus = active ? get('coach-title') : entry
@@ -248,6 +248,14 @@ export function mount(data, services = {}) {
       if (training.hidden) {
         history.pushState({fromBoard:true,questionId:d.value},'','#training')
         syncPage()
+      }
+    } else if (d.coach === 'topic') {
+      if (guideDialog.open) guideDialog.close()
+      if (training.hidden) {
+        history.pushState({fromBoard:true,code:d.code},'','#training')
+        syncPage()
+      } else {
+        practice.open(null,d.code)
       }
     } else if (d.mode === 'recite') {
       // 背诵是覆盖当前页面的弹窗，不能作为看板模式传入 select。

@@ -119,6 +119,7 @@ export function guideTopics(db, progress) {
   return [...groups].map(([id,list]) => ({
     id,
     title:db.courseById.get(id)?.title ?? id,
+    code:db.courseById.get(id)?.code ?? '',
     status:chapterStatus(tasks(list).map(task => taskStatus(task,records))
       .filter(status => status !== 'untested')),
     order:order.get(id) ?? Number.MAX_SAFE_INTEGER
@@ -129,13 +130,16 @@ function guideRow(topic) {
   const meta = statusMeta[topic.status]
   return '<div class="status-guide-row"><span title="' + esc(topic.title) + '">' +
     esc(topic.title) + '</span><span><i class="status-dot ' + topic.status + '"></i>' +
-    meta.label + '</span><span>' + meta.color + '</span></div>'
+    meta.label + '</span><span>' + meta.color + '</span>' +
+    '<button class="guide-go" data-coach="topic" data-code="' + esc(topic.code) + '">去学习</button></div>'
 }
+
+const guideHead = '<div class="status-guide-head"><span>类型</span><span>状态</span>' +
+  '<span>颜色</span><span></span></div>'
 
 export function chapterProgressGuide(db, progress, limit = 4) {
   const rows = guideTopics(db,progress).slice(0,limit).map(guideRow).join('')
-  return '<div class="status-guide"><div class="status-guide-head">' +
-    '<span>类型</span><span>状态</span><span>颜色</span></div>' +
+  return '<div class="status-guide">' + guideHead +
     (rows || '<p class="guide-empty">训练题库载入后显示考点</p>') + '</div>'
 }
 
@@ -145,8 +149,7 @@ export function guidePage(db, progress, page = 0, size = 10) {
   const pages = Math.max(1,Math.ceil(topics.length / size))
   const current = Math.min(Math.max(page,0),pages - 1)
   return {
-    html:'<div class="status-guide-head"><span>类型</span><span>状态</span><span>颜色</span></div>' +
-      topics.slice(current * size,current * size + size).map(guideRow).join(''),
+    html:guideHead + topics.slice(current * size,current * size + size).map(guideRow).join(''),
     page:current,
     pages,
     total:topics.length

@@ -248,18 +248,18 @@ aside {
 }
 .status-guide-head,.status-guide-row {
   display:grid;
-  grid-template-columns:minmax(0,1fr) 88px 30px;
-  gap:8px;
+  grid-template-columns:minmax(0,1fr) 58px 24px 36px;
+  gap:6px;
   align-items:center;
   padding:11px 2px;
   border-bottom:1px solid #22364a;
 }
 .status-guide-head {
   color:var(--muted);
-  font-size:.75rem;
+  font-size:.72rem;
 }
 .status-guide-row {
-  font-size:.78rem;
+  font-size:.74rem;
 }
 .status-guide-row>span:first-child {
   min-width:0;
@@ -270,10 +270,20 @@ aside {
 .status-guide-row>span:nth-child(2) {
   display:flex;
   align-items:center;
-  gap:7px;
+  gap:5px;
+  white-space:nowrap;
 }
-.status-guide-row>span:last-child {
+.status-guide-row>span:nth-child(3) {
   color:var(--muted);
+  white-space:nowrap;
+}
+.guide-go {
+  color:var(--mint);
+  font-size:.72rem;
+  white-space:nowrap;
+}
+.guide-go:hover {
+  text-decoration:underline;
 }
 .guide-empty {
   padding:11px 2px;
@@ -305,7 +315,7 @@ aside {
 }
 #guide-list .status-guide-head,
 #guide-list .status-guide-row {
-  grid-template-columns:minmax(0,1fr) 96px 46px;
+  grid-template-columns:minmax(0,1fr) 100px 50px 64px;
   font-size:.8rem;
   padding:10px 2px;
 }

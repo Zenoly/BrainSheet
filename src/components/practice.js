@@ -285,7 +285,7 @@ export function mountPractice(root, offline, db, onProfile) {
       for (const b of root.querySelectorAll('.pb-choice')) b.setAttribute('aria-pressed',String(input.includes(b.dataset.id)))
     } else save(pb)
   }
-  function showTarget(target) {
+  function showTarget(target, code) {
     const q = items.find(x => x.id === target)
     if (q) {
       for (const k of ['module','type','state','search','stage','difficulty','error']) get(k).value = ''
@@ -293,17 +293,24 @@ export function mountPractice(root, offline, db, onProfile) {
       get('code').value = q.syllabusId
       selected = q
       input = ''
+    } else if (code) {
+      // 从考点学习情况跳转时按考纲编号筛选，选中该考点第一道可做的题。
+      for (const k of ['module','type','state','search','stage','difficulty','error']) get(k).value = ''
+      setCodes()
+      get('code').value = code
+      selected = null
+      input = ''
     }
     stats()
     filter()
   }
-  async function open(target) {
+  async function open(target, code) {
     if (busy) return
     if (items) {
       if (items.some(q => q.locked && q.releaseAt != null && q.releaseAt <= Date.now())) {
         try { await refresh() } catch { get('notice').textContent = '刷新失败，请重试';return }
       }
-      showTarget(target)
+      showTarget(target,code)
       return
     }
     busy = true
@@ -314,7 +321,7 @@ export function mountPractice(root, offline, db, onProfile) {
       items = data.items.sort((a,b) => a.syllabusId.localeCompare(b.syllabusId)||a.id.localeCompare(b.id))
       groups = Object.groupBy(items,q => q.syllabusId)
       setup()
-      showTarget(target)
+      showTarget(target,code)
     } catch {
       items = null
       root.innerHTML = '<p role="alert">题库或进度读取失败，请检查后重试。 <button data-pb="reload">重新加载</button></p>'

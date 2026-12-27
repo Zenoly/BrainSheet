@@ -72,6 +72,7 @@ test('说明卡默认展示四个考点，状态来自训练记录', () => {
   assert.equal((html.match(/class="status-guide-row"/g) ?? []).length,4)
   assert.equal(guideTopics(db,progress({})).length,51)
   assert.match(html,/<span>类型<\/span><span>状态<\/span><span>颜色<\/span>/)
+  assert.match(html,/data-coach="topic" data-code="01-01">去学习<\/button>/)
   assert.doesNotMatch(html,/判定条件|独立复测正确|无有效作答记录/)
   const q = stage('path-QB00021','initial')
   const topic = db.courseById.get(q.knowledgeId)

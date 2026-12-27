@@ -37,6 +37,7 @@
     check(document.querySelectorAll('#profile .profile-topic').length === 3 &&
       one('#profile [data-coach="open"]'),'默认三章与训练入口')
     check(document.querySelectorAll('#progress-guide .status-guide-row').length === 4,'能力状态说明')
+    check(one('#progress-guide [data-coach="topic"]').dataset.code,'考点去学习入口')
     click('#profile-toggle')
     const expandedProgress = one('#profile-chart')
     const canScroll = expandedProgress.scrollHeight > expandedProgress.clientHeight
@@ -47,6 +48,7 @@
     click('#guide-all')
     check(one('#guide-dialog').open &&
       document.querySelectorAll('#guide-dialog .status-guide-row').length === 10,'全部考点弹窗')
+    check(!!one('#guide-dialog [data-coach="topic"]'),'弹窗内去学习入口')
     click('#guide-next')
     check(one('#guide-page').textContent.includes('第 2 / 6 页'),'考点翻页')
     click('#guide-prev')

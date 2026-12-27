@@ -69,7 +69,7 @@ Windows PowerShell 使用 `$env:BRAINSHEET_DB = Join-Path $env:TEMP ("coach-" + 
 | 知识点上下文与保留的 AI 详解 | `node --test tests/ai-topic-skill.test.js` | 单点/归纳上下文边界、范围与风格 Skill、Agent 上下文注入与通用模式隔离、入口与转义 |
 | 知识点 AI 轻解析 | `node --test tests/ai-light.test.js` | 轻解析单轮上下文、流式输出、无模型跳过、代理与脱敏、本地结果优先与关系校验不调用模型、页面无额外 AI 详解入口 |
 | 本机 AI 代理 | `node --test tests/ai-proxy.test.js` | 代理厂商预设与同源路径改写、固定上游转发、流式响应透传、同源/Host/方法/体积限制、错误透传与 Key 脱敏、离线构建不启用代理 |
-| 交互 | `npm start` 后用独立测试窗口打开 [冒烟页](http://127.0.0.1:8010/smoke) | 页首应出现 PASS，并报告 29 项，含默认三章、展开九章、章节进度收起与全部考点弹窗分页。会短暂操作此来源的收藏，测试结束尝试恢复，勿与真实试用并发 |
+| 交互 | `npm start` 后用独立测试窗口打开 [冒烟页](http://127.0.0.1:8010/smoke) | 页首应出现 PASS，并报告 31 项，含默认三章、展开九章、章节进度收起、全部考点弹窗分页与考点去学习入口。会短暂操作此来源的收藏，测试结束尝试恢复，勿与真实试用并发 |
 | 离线检查 | `npm run smoke` | 调用本机 Chrome，在临时配置中打开 file 地址，输出结果后清理临时目录。若找不到浏览器，请设置 CHROME_BIN |
 
 macOS 示例（在同一终端运行）：
