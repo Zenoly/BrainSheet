@@ -27,17 +27,43 @@ export function mountPractice(root, offline, db, onProfile) {
 
   function setup() {
     root.innerHTML = `
-      <div class="pb-row pb-stats"><strong id="pb-count"></strong><span id="pb-score"></span>
-        <span id="pb-p0"></span><span id="pb-due"></span>${offline ? '<small>当前浏览器 · 离线</small>' : ''}</div>
-      <details id="pb-syllabus"></details>
-      <details id="pb-reference"></details>
-      <p id="pb-scope" class="pb-caption">默认试练 241 题，部分变式须先完成初测。重置可浏览全部 598 题。当前为试练版，请勿据此评定全课程掌握程度。</p>
-      <details><summary>分阶段记录与复习计划</summary>
-        <p id="pb-policy">选择「初测」开始一组训练，提交后做变式，变式首交 24 小时后解锁另一道复测题。诊断与复测无提示。画像中每组计一次，独立复测替代诊断分。自由练习安排同题复习。</p>
-        <p>首次答对得 100 分，每级提示减 20 分。错答或跳过得 0 分，重做不改首分。首答均分只反映已练题目的表现。自由练习答错、跳过或借助提示后，24 小时后到期。独立答对后移出计划。</p>
-        <p>独立首答率只计新版首次实际提交且此前未获提示、未见解析的作答，同一任务只计一次。只看解析不计分，24 小时后可复习。展开提示会更新最近帮助时间。</p>
-        <p id="pb-stages"></p><p id="pb-errors"></p>
-        <div class="pb-row" id="pb-profile"></div></details>
+      <section class="pb-overview" aria-labelledby="pb-heading">
+        <div class="pb-row pb-heading">
+          <strong id="pb-heading">我的学习情况</strong>
+          <button data-pb="toggle" aria-controls="pb-detail" aria-expanded="false">统计详情</button>
+          <button data-pb="toggle" aria-controls="pb-rules" aria-expanded="false">评分规则</button>
+        </div>
+        <div class="pb-stats">
+          <div><span>已练习</span><strong id="pb-count"></strong></div>
+          <div><span>独立首答正确率</span><strong id="pb-p0"></strong></div>
+          <div><span>首答平均分</span><strong id="pb-score"></strong></div>
+          <button data-pb="filter" data-id="plan"><span>待复习</span><strong id="pb-plan"></strong></button>
+          <button data-pb="filter" data-id="wrong"><span>错题与跳过</span><strong id="pb-wrong"></strong></button>
+        </div>
+        <div class="pb-row pb-review"><b>复习计划</b><span id="pb-due"></span>
+          <button data-pb="filter" data-id="due" hidden>开始复习 →</button>
+        </div>
+        <div id="pb-detail" class="pb-extra" hidden>
+          <b>各类作答 · 答对次数 / 提交次数</b>
+          <div id="pb-stages"></div><p id="pb-errors"></p>
+          <p>独立首答正确率只统计首次提交前没看过提示、解析或同题的作答。同一任务只算一次，跳过和缺少记录的旧作答不计入。</p>
+        </div>
+        <div id="pb-rules" class="pb-extra" hidden>
+          <p><b>首答得分</b>　首次答对得 100 分，每用一级提示减 20 分。答错或跳过得 0 分，重做不改首分。只看解析不计分。</p>
+          <p id="pb-policy"><b>分组训练</b>　先做初测，再做变式。首次提交变式 24 小时后解锁新题复测。初测和复测没有提示。每组只计一次，复测成绩替代初测成绩。</p>
+          <p><b>同题复习</b>　自由练习中答错、跳过、借助提示作答或只看解析，24 小时后可复习。独立答对后移出计划。展开提示会更新最近帮助时间。</p>
+          <p><b>掌握度评分</b>　按关联的知识卡汇总，自由练习优先看最近的独立成绩。练习较少时，分数仅供参考。</p>
+        </div>
+        <div class="pb-topics"><b>知识点掌握情况</b><div id="pb-profile"></div></div>
+      </section>
+      <div class="pb-row pb-scope-row">
+        <p id="pb-scope" class="pb-caption">${offline ? '浏览器离线版 · ' : ''}默认试练 ${items.filter(q=>q.trial).length} 题，重置可查看全部 ${items.length} 题。部分变式需先完成初测。</p>
+        <button data-pb="toggle" aria-controls="pb-resources" aria-expanded="false">学习资料</button>
+      </div>
+      <div id="pb-resources" class="pb-resources" hidden>
+        <details id="pb-syllabus"></details>
+        <details id="pb-reference"></details>
+      </div>
       <div class="pb-row pb-filter">
         <input id="pb-search" type="search" aria-label="搜索题库" placeholder="搜题号、题干、知识点">
         <select id="pb-module" aria-label="章节"><option value="">全部章节</option></select>
@@ -61,7 +87,7 @@ export function mountPractice(root, offline, db, onProfile) {
       get('reference').hidden = true
       get('stage').hidden = true
       get('scope').textContent='独立试练版 · 全部 '+items.length+' 题均可直接作答。进度只保存在此浏览器，与网站分开。'
-      get('policy').textContent='本包使用自由练习模式，答错或借助提示后安排同题复习。'
+      get('policy').hidden = true
     } else mountReference(get('reference'),db.references)
     openCard = mountSyllabus(get('syllabus'),db,groups)
     for (const [k,label] of Object.entries(stages)) buttons(get('stage'),label,k)
@@ -76,6 +102,10 @@ export function mountPractice(root, offline, db, onProfile) {
     setCodes()
   }
 
+  function setPanel(panel,expanded) {
+    panel.hidden = !expanded
+    root.querySelector(`[aria-controls="${panel.id}"]`).setAttribute('aria-expanded',String(expanded))
+  }
   function setCodes() {
     const code = get('code')
     code.replaceChildren(new Option('全部考点',''))
@@ -88,27 +118,44 @@ export function mountPractice(root, offline, db, onProfile) {
     const total = mastery(items,records)
     const overview = practiceOverview(items,records,db.frequency,Date.now())
     onProfile(overview,{...total,size:items.length})
-    get('count').textContent = '已练 '+total.count+' / '+items.length
-    get('score').textContent = '首答均分 '+metric(total)
+    get('count').textContent = total.count+' / '+items.length
+    get('score').textContent = total.count ? metric(total) : '—'
     const p0 = independentStats(items,records)
-    get('p0').textContent='独立首答 '+(p0.count ? p0.correct+'/'+p0.count+' · '+p0.rate+'%' : '暂无样本')
+    get('p0').innerHTML = p0.count ? `${p0.rate}% <small>(${p0.correct}/${p0.count})</small>` : '—'
     const phases = {independent:'独立首答', assisted:'提示后作答', repair:'即时订正', retest:'延迟复测', exposed:'看过解析或同题后作答', repeat:'答对后重复练习'}
-    get('stages').textContent = '本版答对次数 / 提交次数　'+Object.entries(phases).map(([key,label]) => {
+    get('stages').innerHTML = Object.entries(phases).map(([key,label]) => {
       const rows = items.map(q => records[q.id]?.phases?.[key]).filter(Boolean)
-      const sum = field => rows.reduce((n,row) => n+row[field],0)
-      return label+' '+sum('correct')+'/'+sum('attempts')
-    }).join('　')
-    get('due').textContent = '到期复习 '+items.filter(q => matches(q,'due')).length+' 题'
+      const sum = field => rows.reduce((n,row) => n+Number(row[field]),0)
+      const attempts = sum('attempts')
+      return attempts ? `<span>${label} <b>${sum('correct')}/${attempts}</b></span>` : ''
+    }).join('') || '还没有提交记录。'
+    const plan = items.filter(q => matches(q,'plan'))
+    const due = plan.filter(q => matches(q,'due')).length
+    const wrong = items.filter(q => matches(q,'wrong')).length
+    get('plan').textContent = plan.length+' 题'
+    get('wrong').textContent = wrong+' 题'
+    get('plan').parentElement.disabled = !plan.length
+    get('wrong').parentElement.disabled = !wrong
+    get('due').nextElementSibling.hidden = !due
+    get('due').textContent = due ? due+' 题已到期' : plan.length
+      ? '下次复习时间 '+date(Math.min(...plan.map(q => records[q.id]?.due ?? q.releaseAt)))
+      : '暂无待复习题目'
     const all = Object.values(records)
     const counts = db.misconceptions.map(m => [m.name,all.reduce((sum,r)=>sum+(r.errorCounts?.[m.id]||0),0)])
-    get('errors').textContent = '提示后提交 '+all.reduce((sum,r)=>sum+(r.hintedAttempts||0),0)+' 次　可能错因　'+
-      (counts.filter(([,n])=>n).map(([label,n])=>label+' '+n+' 次').join('　') || '尚无匹配')
+    const causes = counts.filter(([,n])=>n).map(([label,n])=>label+' '+n+' 次')
+    get('errors').textContent = '提示后提交 '+all.reduce((sum,r)=>sum+(r.hintedAttempts||0),0)+' 次'+
+      (causes.length ? '　可能错因　'+causes.join('　') : '')
     const profile = Object.entries(groups).map(([id,g]) => ({ id, title:g[0].syllabusTitle,
       score:overview.rows.find(x=>x.topicId===g[0].knowledgeId)?.score, ...mastery(g,records) }))
       .filter(m => m.count).sort((a,b) => a.mean-b.mean)
-    get('profile').innerHTML = profile.map(m =>
-      `<button data-pb="topic" data-id="${esc(m.id)}">${esc(m.title)} · 首答 ${metric(m)}（${m.count} 题）· 画像 ${m.score ?? "待测"}</button>`
-    ).join('') || '<small>提交首题后显示已练考点。</small>'
+    const topic = m => `<button data-pb="topic" data-id="${esc(m.id)}">
+      <span>${esc(m.title)}</span><small>已练 ${m.count} 题 · 首答均分 ${metric(m)}</small>
+      <b class="${m.score != null && m.score < 60 ? 'pb-weak' : ''}">掌握度 ${m.score == null ? '待测' : m.score+' 分'}</b>
+      ${m.count === 1 ? '<small>再练几题，看看是否掌握</small>' : ''}</button>`
+    const expanded = get('profile').querySelector('details')?.open
+    get('profile').innerHTML = profile.length ? topic(profile[0]) + (profile.length > 1
+      ? `<details ${expanded ? 'open' : ''}><summary>查看其余 ${profile.length-1} 个考点</summary>${profile.slice(1).map(topic).join('')}</details>` : '')
+      : '完成第一题后查看考点成绩'
   }
   function matches(q,mode) {
     const r = records[q.id]
@@ -251,7 +298,10 @@ export function mountPractice(root, offline, db, onProfile) {
     const button = e.target.closest('[data-pb]')
     if (!button || busy) return
     const {pb,id} = button.dataset
-    if (pb === 'study') return openCard(selected.knowledgeId)
+    if (pb === 'study') {
+      setPanel(get('resources'),true)
+      return openCard(selected.knowledgeId)
+    }
     if (pb === 'jump') return showTarget(id)
     if (pb === 'refresh') {
       busy = root.inert = true
@@ -261,12 +311,21 @@ export function mountPractice(root, offline, db, onProfile) {
       return
     }
     if (pb === 'reload') return open()
-    if (pb === 'reset' || pb === 'topic') {
+    if (pb === 'toggle') {
+      const panel = root.querySelector('#'+button.getAttribute('aria-controls'))
+      setPanel(panel,panel.hidden)
+      return
+    }
+    if (pb === 'reset' || pb === 'topic' || pb === 'filter') {
+      setPanel(get('resources'),false)
       get('syllabus').open = false
+      get('reference').open = false
       for (const k of ['module','type','state','search','stage','difficulty','error']) get(k).value = ''
       setCodes()
-      get('code').value = id || ''
+      if (pb === 'filter') get('state').value = id
+      else get('code').value = id || ''
       filter()
+      if (pb !== 'reset') get('state').scrollIntoView({block:'nearest'})
     } else if (pb === 'select') select(rows.find(x => x.id === id))
     else if (!selected) return
     else if (pb === 'random') {
