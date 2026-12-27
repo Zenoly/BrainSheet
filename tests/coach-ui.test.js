@@ -65,12 +65,22 @@ test('章节列表默认三项，需要时可渲染全部九章', () => {
   assert.equal((chapterProgress(data,9).match(/class="profile-topic"/g) ?? []).length,9)
 })
 
-test('下方说明表与产品状态设计一致', () => {
+test('下方说明表按类型、状态和颜色三列展示，不再重复判定条件', () => {
   const html = chapterProgressGuide()
   assert.equal((html.match(/class="status-guide-row"/g) ?? []).length,4)
-  for (const text of ['独立通过','绿色','独立复测正确','待巩固','黄色','初测正确或提示后正确',
-    '重点突破','红色','当前存在尚未解决的错误','尚未测试','灰色','无有效作答记录']) {
+  assert.match(html,/<span>类型<\/span><span>状态<\/span><span>颜色<\/span>/)
+  for (const text of ['复测题','初测、变式题','答错的题','未作答的题',
+    '独立通过','绿色','待巩固','黄色','重点突破','红色','尚未测试','灰色']) {
     assert.match(html,new RegExp(text))
   }
-  assert.doesNotMatch(html,/已完成初测的知识点/)
+  assert.doesNotMatch(html,/判定条件|独立复测正确|无有效作答记录/)
+})
+
+test('判定条件移入标题旁的悬浮提示', () => {
+  const shell = read('src/components/shell.html')
+  assert.match(shell,/<button id="guide-hint"[^>]*aria-describedby="guide-tip">!<\/button>/)
+  const tip = shell.match(/<span id="guide-tip" role="tooltip">([\s\S]*?)<\/span><\/span>/)?.[1] ?? ''
+  for (const text of ['独立复测正确','初测正确或提示后正确','当前存在尚未解决的错误','无有效作答记录']) {
+    assert.match(tip,new RegExp(text))
+  }
 })

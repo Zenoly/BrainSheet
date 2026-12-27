@@ -106,13 +106,14 @@ export function chapterProgress(progress, limit = 9) {
 }
 
 export function chapterProgressGuide() {
+  const types = {
+    passed:'复测题', consolidate:'初测、变式题', weak:'答错的题', untested:'未作答的题'
+  }
   const rows = Object.entries(statusMeta).map(([status,meta]) =>
-    '<div class="status-guide-row"><span><i class="status-dot ' + status + '"></i>' +
-    meta.label + '</span><span>' + meta.color + '</span><strong>' +
-    ({ passed:'独立复测正确', consolidate:'初测正确或提示后正确',
-      weak:'当前存在尚未解决的错误', untested:'无有效作答记录' })[status] +
-    '</strong></div>'
+    '<div class="status-guide-row"><span>' + types[status] + '</span>' +
+    '<span><i class="status-dot ' + status + '"></i>' + meta.label + '</span>' +
+    '<span>' + meta.color + '</span></div>'
   ).join('')
   return '<div class="status-guide"><div class="status-guide-head">' +
-    '<span>状态</span><span>颜色</span><span>判定条件</span></div>' + rows + '</div>'
+    '<span>类型</span><span>状态</span><span>颜色</span></div>' + rows + '</div>'
 }
