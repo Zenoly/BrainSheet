@@ -30,7 +30,17 @@ export function createAgent({
   if (!keyStore) throw new Error('Agent 缺少 KeyStore')
   if (!skillEngine) throw new Error('Agent 缺少 Skill 引擎')
 
-  async function run({ providerId, model, messages = [], context = '', signal, onEvent = () => {} } = {}) {
+  async function run({
+    providerId,
+    model,
+    messages = [],
+    context = '',
+    task = null,
+    skillIds = null,
+    maxTokens = null,
+    signal,
+    onEvent = () => {}
+  } = {}) {
     const provider = getProvider(providerId)
     if (!provider) throw new Error('未知的模型厂商')
     const record = await keyStore.get(providerId)
@@ -40,8 +50,12 @@ export function createAgent({
     // 每次对话都强制刷新 SKILL 数据源（失败则沿用上次成功版本/内置基线），再注入系统提示词。
     await skillEngine.load({ force: true })
     const status = skillEngine.status()
-    const system = skillEngine.getSystemPrompt({ context: typeof context === 'string' ? context : '' })
-    const tools = skillEngine.listTools()
+    const system = skillEngine.getSystemPrompt({
+      context: typeof context === 'string' ? context : '',
+      task,
+      skillIds
+    })
+    const tools = skillEngine.listTools(skillIds)
     onEvent({ type: 'skills', status })
 
     const adapter = adapterFactory({
@@ -63,6 +77,7 @@ export function createAgent({
         messages: history,
         tools,
         signal,
+        ...(Number.isFinite(maxTokens) && maxTokens > 0 ? { maxTokens } : {}),
         onText: text => {
           if (text) onEvent({ type: 'delta', text })
         }

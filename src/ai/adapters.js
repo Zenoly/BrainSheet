@@ -292,7 +292,7 @@ export function createAdapter(config, { fetchImpl = defaultFetch, localProxy = f
     return normalizeModelList(body)
   }
 
-  async function streamOpenAI({ model, system, messages, tools, signal, onText }) {
+  async function streamOpenAI({ model, system, messages, tools, signal, onText, maxTokens }) {
     const body = {
       model,
       stream: true,
@@ -301,6 +301,7 @@ export function createAdapter(config, { fetchImpl = defaultFetch, localProxy = f
         ...toOpenAIMessages(messages)
       ]
     }
+    if (Number.isFinite(maxTokens) && maxTokens > 0) body.max_tokens = maxTokens
     if (tools.length) body.tools = toOpenAITools(tools)
     const response = await request(openaiBase(baseUrl) + '/chat/completions', {
       method: 'POST',
@@ -370,10 +371,10 @@ export function createAdapter(config, { fetchImpl = defaultFetch, localProxy = f
     return { role: 'assistant', content, toolCalls }
   }
 
-  async function streamAnthropic({ model, system, messages, tools, signal, onText }) {
+  async function streamAnthropic({ model, system, messages, tools, signal, onText, maxTokens }) {
     const body = {
       model,
-      max_tokens: DEFAULT_MAX_TOKENS,
+      max_tokens: Number.isFinite(maxTokens) && maxTokens > 0 ? maxTokens : DEFAULT_MAX_TOKENS,
       stream: true,
       messages: toAnthropicMessages(messages)
     }
@@ -463,11 +464,11 @@ export function createAdapter(config, { fetchImpl = defaultFetch, localProxy = f
     model: fallbackModel,
     label,
     listModels,
-    async streamChat({ model, system = '', messages = [], tools = [], signal, onText } = {}) {
+    async streamChat({ model, system = '', messages = [], tools = [], signal, onText, maxTokens } = {}) {
       assertConfig()
       const chosen = String(model || fallbackModel || '').trim()
       if (!chosen) throw new Error('请填写模型名称')
-      const input = { model: chosen, system, messages, tools, signal, onText }
+      const input = { model: chosen, system, messages, tools, signal, onText, maxTokens }
       return protocol === 'anthropic' ? streamAnthropic(input) : streamOpenAI(input)
     }
   }

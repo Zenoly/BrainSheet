@@ -61,7 +61,7 @@
 #practice .pb-path { margin:14px 0 }
 #practice .pb-path small { color:var(--muted) }
 #pb-reason { display:block;width:100%;resize:vertical;line-height:1.65;font-family:inherit;margin:12px 0 }
-#practice :is(input,select,button,textarea) {
+:is(#practice,#exam-practice) :is(input,select,button,textarea) {
   max-width:100%;
   min-width:0;
   padding:9px 13px;
@@ -71,19 +71,19 @@
   font-size:.92rem;
   color:#d2dfed;
 }
-#practice button { white-space:normal }
-#practice button:disabled { cursor:default }
-#practice .pb-nav button:disabled { opacity:.4 }
-#practice button[aria-pressed=true],#practice button:enabled:hover {
+:is(#practice,#exam-practice) button { white-space:normal }
+:is(#practice,#exam-practice) button:disabled { cursor:default }
+:is(#practice,#exam-practice) .pb-nav button:disabled { opacity:.4 }
+:is(#practice,#exam-practice) button[aria-pressed=true],:is(#practice,#exam-practice) button:enabled:hover {
   background:#113432;
   border-color:#408775;
   color:var(--mint);
 }
-#practice .pb-primary { background:var(--mint);color:#072a24;font-weight:650 }
-#practice details { color:var(--muted);margin-bottom:18px;font-size:.9rem }
-#practice summary { cursor:pointer }
-#practice details p { margin-block:10px }
-#practice article strong { color:var(--mint) }
+:is(#practice,#exam-practice) .pb-primary { background:var(--mint);color:#072a24;font-weight:650 }
+:is(#practice,#exam-practice) details { color:var(--muted);margin-bottom:18px;font-size:.9rem }
+:is(#practice,#exam-practice) summary { cursor:pointer }
+:is(#practice,#exam-practice) details p { margin-block:10px }
+:is(#practice,#exam-practice) article strong { color:var(--mint) }
 .pb-overview {
   padding:14px 20px;
   border-radius:16px;
@@ -135,15 +135,15 @@
 .pb-extra { line-height:1.7 }
 .pb-extra p { margin:8px 0 }
 #pb-stages { display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:8px }
-#practice .pb-row>small:last-child { margin-left:auto }
+:is(#practice,#exam-practice) .pb-row>small:last-child { margin-left:auto }
 .pb-filter input { flex:1 1 180px }
-#practice #pb-code { max-width:min(100%,265px) }
+:is(#practice,#exam-practice) #pb-code { max-width:min(100%,265px) }
 .pb-layout { display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start }
-#practice .coach-progress { padding:16px }
-#practice .pb-row:first-child { justify-content:space-between }
-#practice h2 { font-size:1.22rem;line-height:1.75;margin:18px 0 }
-#practice :is(h2,p,.pb-choice) { white-space:pre-wrap;overflow-wrap:anywhere }
-#practice .pb-choice,#pb-answer {
+:is(#practice,#exam-practice) .coach-progress { padding:16px }
+:is(#practice,#exam-practice) .pb-row:first-child { justify-content:space-between }
+:is(#practice,#exam-practice) h2 { font-size:1.22rem;line-height:1.75;margin:18px 0 }
+:is(#practice,#exam-practice) :is(h2,p,.pb-choice) { white-space:pre-wrap;overflow-wrap:anywhere }
+:is(#practice,#exam-practice) .pb-choice,#pb-answer,#exam-answer,.exam-textarea {
   width:100%;
   text-align:left;
   justify-content:start;
@@ -161,8 +161,8 @@
 .pb-result,.pb-tip { background:#123230;padding:14px 16px;border-radius:10px;margin-top:12px;line-height:1.7 }
 .pb-tip { background:#192b40 }
 .pb-result p { margin-top:7px }
-#practice .pb-wrong,#practice .pb-wrong strong { background:#372722;color:#ffcfaa }
-#pb-notice:not(:empty) { margin-top:12px }
+:is(#practice,#exam-practice) .pb-wrong,:is(#practice,#exam-practice) .pb-wrong strong { background:#372722;color:#ffcfaa }
+:is(#pb-notice,#exam-notice):not(:empty) { margin-top:12px }
 @media(max-width:835px) {
   #practice .pb-symbols { display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px }
   #practice .pb-symbols button { padding:5px 0 }
@@ -171,8 +171,8 @@
   #practice .pb-self button { flex:1;padding:9px 3px }
   .pb-layout { grid-template-columns:minmax(0,1fr) }
   #pb-list { max-height:240px }
-  #practice .pb-filter>* { flex:1 1 42% }
-  #practice .pb-filter input { flex-basis:100% }
+  :is(#practice,#exam-practice) .pb-filter>* { flex:1 1 42% }
+  :is(#practice,#exam-practice) .pb-filter input { flex-basis:100% }
   .pb-overview { padding:12px }
   .pb-stats { grid-template-columns:repeat(6,minmax(0,1fr)) }
   #practice .pb-stats>* { grid-column:span 2;padding:4px;font-size:.78rem }

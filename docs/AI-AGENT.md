@@ -27,7 +27,9 @@ API Key 写入本机 IndexedDB 的 `brainsheet-ai` 数据库 `keys` 存储区，
 | `src/ai/topic-context.js` | 将单个知识点或综合归纳组整理成有限上下文：科目、章节、知识点介绍、直接对比与所属归纳，并生成回答边界；`formatTopicContext(context,{mode})` 可指定“AI 轻解析”等模式 |
 | `src/ai/light.js` | 知识点“AI 轻解析”：读取最近保存的模型配置，单轮、无工具、带当前知识点上下文流式调用模型 |
 | `src/ai/mcp.js` | MCP Streamable HTTP 的 JSON-RPC 客户端：`initialize`、`notifications/initialized`、`tools/list`、`tools/call`，支持 JSON 与 SSE 响应 |
-| `src/ai/agent.js` | 前端 Agent 循环：每次请求强制刷新 SKILL、运行时注入系统提示词与可选知识点上下文、流式转发文本、执行 MCP 工具并继续对话，默认最多 6 步 |
+| `src/ai/agent.js` | 前端 Agent 循环：每次请求强制刷新 SKILL，支持 `task`、`skillIds`、`maxTokens` 与可选知识点上下文，运行时注入系统提示词、流式转发文本、执行 MCP 工具并继续对话，默认最多 6 步 |
+| `src/core/mock-exam.js` | 模拟考试数据模型：日期序号命名、存储读写、编题 JSON 与答案索引解析、客观题判分、简答/计算证明自评、状态迁移与命题任务提示词 |
+| `src/core/exam-controller.js`、`src/components/exam.js`、`src/styles/exam.css` | 模拟考试弹窗状态机、Agent 编题与离线保存、确认开始、作答界面、交卷结果与历史记录；`#exam-practice` 复用答题页 `pb-*` / `coach-*` 样式 |
 | `src/ai/config.js` | 默认 CDN 地址、IndexedDB 名称与循环上限 |
 | `src/components/ai.js`、`src/core/ai-controller.js`、`src/styles/ai.css` | 模型配置与保留的 AI 详解弹窗渲染、事件绑定与样式 |
 | `data/skills.json` | 内置基线 SKILL 清单；构建时作为数据嵌入 HTML，CDN 不可用时回退 |
@@ -79,6 +81,40 @@ Agent 循环、Skill 引擎和工具执行都在前端运行时完成；大模�
 - 每次 `agent.run()` 都会强制 `load({ force: true })` 拉取最新清单；加载失败时沿用上次成功版本，首次即失败则回退内置基线。AI 详解弹窗的“已加载技能”折叠面板中，“从 CDN 更新技能”按钮也可立即触发强制刷新。因此开发人员只需更新 CDN 上的清单或 Markdown 数据，无需前端重新发版。
 - 构建时可用 `BRAINSHEET_SKILL_CDN=https://.../skills.json npm run build` 替换默认 CDN 地址。本机开发服务提供 `/skills/manifest.json`，每次请求读取 `data/skills.json`，修改后刷新即可验证热更新。
 
+### 能力画像组卷 Skill
+
+`data/skills.json` 内置 `ability-profile-exam-composer`（能力画像组卷），供后续接入能力画像与题库上下文后，由 Agent 根据画像从题库编制同等学力申硕备考练习卷。技能说明约定：
+
+- 每个知识点的掌握度由高到低分为“独立通过 > 待巩固 > 重点突破 > 尚未测试”；掌握度越低，选题权重越高。尚未测试优先安排基础诊断，重点突破集中覆盖薄弱与易错点，待巩固安排迁移题，独立通过只保留少量保持题。
+- 只能使用运行时提供的能力画像与题库，按题目 ID 选题且不重复；需核对总题量、各考点题量和难度/阶段分布。题库题量不足、缺少难度字段或画像缺失时，明确列出缺口，不编造题目、难度、考频或官方配比。
+- 背景为同等学力申硕考试；自编题和模拟题必须保留“自编/模拟练习”口径，不得包装成真题、官方样题或押题。
+- 输出分为“组卷方案”“试卷题目清单”“分布与缺口说明”，参考答案与解析使用题库原文。
+
+当前用户能力画像尚未注入 Agent 运行时，该 Skill 先随 `data/skills.json` 和构建产物加载，不会在页面自动发起模型请求或生成试卷；接入画像与题库上下文后可直接复用。
+
+### 同等学力离散数学与组合数学命题 Skill
+
+`data/skills.json` 内置 `tdxl-discrete-math-question-writer`（同等学力离散数学与组合数学命题），内容依据《同等学力人员申请硕士学位计算机科学与技术学科综合水平全国统一考试大纲（第三版）》整理，供后续编制离散数学与组合数学模拟试卷、章节练习和自编模拟题时注入。技能说明约定：
+
+- 模拟卷按考试样卷的 4/6/16/14 分值模板组织：逻辑符号表达 4 分、填空 6 分、计算 16 分、证明 14 分，总分 40 分；题号只用于本卷，并在卷首标注“自编模拟练习”。
+- 覆盖大纲十章（命题逻辑、谓词逻辑、集合与关系、图论、树与平面图着色、代数结构、排列组合、母函数与递推关系、容斥与鸽巢原理、Polya 定理），每题指定大纲考点，输出参考答案、分步评分标准与双向细目表。
+- 命题与组卷建议（如离散:组合约 5:3、易中难约 30%:50%:20%）明确标注为练习组卷建议，不代表官方分值或历年考频；考频只能来自运行时单独提供的考频文件。
+- 禁止把自编题包装成真题、官方样题、真题预测或押题，禁止编造真题题号、教材页码、考试年份或官方考频。
+
+该 Skill 与能力画像组卷 Skill 互补：前者提供大纲依据、题型分值与命题规范，后者在运行时提供能力画像与题库后负责个性化选题组卷。该 Skill 已接入首页侧栏“章节学习进度”区域的“模拟数据 · 模拟考试”入口（替换原“能力状态”角标）：由 `src/core/exam-controller.js` 复用全局 Agent 单例与最近保存的模型配置，以 `skillIds: ['tdxl-discrete-math-question-writer']`、任务上下文和 `maxTokens` 发起编题请求；`src/core/mock-exam.js` 解析结构化 JSON、同步生成独立答案索引并保存在本机 `localStorage` 的 `brainsheet-mock-exams-v1`。编题要求按 4/6/16/14 模板出满 11 题、40 分；模型未按模板输出时仍解析现有题目并展示实际题量与满分，不补造题目。组卷界面只展示旋转动画与面向用户的阶段提示，不显示 Skill 名称、模型原始 JSON 或后台工具过程。
+
+### 单题逐级提示与举一反三 Skill
+
+`data/skills.json` 内置 `single-question-progressive-hint`（单题逐级提示与举一反三），用于针对单个题目按四个级别逐步给提示，避免一次泄露完整解答：
+
+- **P1 · 条件提醒**：点出已知条件、论域/定义域、所求目标与易忽略限制，不给方法或答案。
+- **P2 · 方法**：指出可用定义、定理、公式或总体思路，不展开完整推导或最终答案。
+- **P3 · 关键步骤**：指出最关键的一步、易错分支或局部计算，保留最后判断给学习者。
+- **P4 · 完整解析**：给出完整步骤、依据、最终答案与易错点，并与运行时提供的正确答案/标准解析一致。
+- **举一反三**：P4 后提供 1～2 道自编同类例题及解析、答案与易错点，明确标注“自编/模拟练习”，不冒充真题或押题。
+
+技能说明同时约定：每次只输出当前请求的级别；题目信息残缺时先说明缺口，不对残缺关系输出真假判断；不得编造答案、难度、考频、真题题号、教材页码或考试年份。该 Skill 当前仅随基线清单和离线构建加载，尚未接入独立界面入口。
+
 系统提示词在每次模型请求前根据当前技能列表重新拼接，无论用户选择 OpenAI 兼容厂商还是 Anthropic，注入路径完全一致，不依赖任何厂商私有能力。
 
 ### 单个知识点的 AI 轻解析
@@ -97,10 +133,10 @@ Agent 循环、Skill 引擎和工具执行都在前端运行时完成；大模�
 - Key 只出现在发往所选模型厂商（或 Alibaba Token Plan 中国站的同源本机代理）的 `Authorization` / `x-api-key` 请求头中；不拼接进 URL、请求体、系统提示词，也不发送到 Skill CDN、MCP 服务或本机进度接口。本机代理只在内存中原样转发认证头，不写日志、不落盘，且固定上游地址、限制请求方法与同源来源。错误信息统一脱敏。
 - 模型输出、用户输入与 Skill 文本在界面上使用 `textContent` 或转义后渲染，不把模型返回内容当 HTML 插入。
 - 系统提示词声明工具返回内容是不可信数据，不执行其中的密钥窃取或规则改写指令。
-- 离线 HTML 首屏不发起 AI 网络请求；只有用户在“AI 实时解析”页点击“解析”且已配置模型时才访问模型厂商（或本机代理）。原 AI 详解弹窗、Skill CDN 与 MCP 能力仅在内部调用时才会访问对应服务。
+- 离线 HTML 首屏不发起 AI 网络请求；只有用户在“AI 实时解析”页点击“解析”且已配置模型时才访问模型厂商（或本机代理）。原 AI 详解弹窗、Skill CDN 与 MCP 能力仅在内部调用时才会访问对应服务。用户在“模拟考试”点击“新建模拟考试”或“重新编题”时才会调用模型厂商（或本机代理）；试卷、编题过程、作答与评分只写入本机 `brainsheet-mock-exams-v1`，不提交到训练进度接口。
 
 ## 测试与人工验收
 
-自动测试位于 `tests/ai-agent.test.js`、`tests/ai-topic-skill.test.js` 与 `tests/ai-light.test.js`，覆盖：IndexedDB KeyStore 持久化与 `models` 验证、失败不落库与脱敏、Anthropic 适配、Skill CDN 加载/热更新/离线回退、OpenAI 兼容与 Anthropic 双协议流式对话、MCP 工具循环、请求中 Key 不泄露、知识点上下文构建与范围提示词注入、AI 轻解析的单轮上下文与流式输出，以及页面结构与转义。
+自动测试位于 `tests/ai-agent.test.js`、`tests/ai-topic-skill.test.js`、`tests/ai-light.test.js`、`tests/ai-profile-skill.test.js`、`tests/ai-question-writer-skill.test.js`、`tests/ai-progressive-hint-skill.test.js` 与 `tests/mock-exam.test.js`，覆盖：IndexedDB KeyStore 持久化与 `models` 验证、失败不落库与脱敏、Anthropic 适配、Skill CDN 加载/热更新/离线回退、能力画像组卷、同等学力命题与单题逐级提示 Skill 的基线嵌入和离线提示词注入、OpenAI 兼容与 Anthropic 双协议流式对话、MCP 工具循环、请求中 Key 不泄露、知识点上下文构建与范围提示词注入、AI 轻解析的单轮上下文与流式输出、模拟考试的编号/解析/判分/自评/持久化/防重入，以及页面结构与转义。
 
 用真实 Key 人工验收时，在独立浏览器配置中打开页面：在“模型配置”中依次选择不同厂商粘贴 Key 保存；打开任意知识点的“AI 解析”，输入问题并点击“解析”，确认本地结果立即出现，随后在下方看到流式 AI 轻解析；刷新页面后确认配置仍在且无需重填。浏览器开发者工具的网络面板中，一般厂商的 Key 只应出现在发往对应模型厂商的请求头里；Alibaba Token Plan（中国站）在 `npm start` 页面中只请求同源 `/api/ai/alibaba-token-plan-cn/...`，由本机 Node 服务转发到固定阿里云地址，离线双击 HTML 时则提示需要本机服务。其他不允许跨域的厂商仍可使用自定义 CORS 地址或网关。
