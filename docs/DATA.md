@@ -6,7 +6,7 @@
 
 | 接口 | 使用方式 | 口径 |
 |---|---|---|
-| A、B、D 共用知识库 | `data/syllabus.json` 以 `syllabus-章节-细目` 索引正反向题号，`data/knowledge/syllabus.json` 存放正文和先修 ID，`data/knowledge-map.json` 保存题目映射和补充辨析 | 保留原有 32 张基础卡、补充卡和收藏 ID。598 道训练题和 68 道参考题都有主卡。缺题的 19 项附自编自查，不并入自动训练和计分 |
+| A、B、D 共用知识库 | `data/syllabus.json` 以 `syllabus-章节-细目` 索引正反向题号，`data/knowledge/syllabus.json` 存放正文和先修 ID，`data/knowledge-map.json` 保存题目映射和补充辨析 | 保留原有 32 张基础卡、补充卡和收藏 ID。训练共 666 道，598 道客观题与 68 道主观题都有主卡。主观题含 59 道简答、6 道证明和 3 道作图。缺题的 19 项附自编自查，不并入自动训练和计分 |
 | D 训练 | `data/training-paths.json` 用 initial、variant、retest 表示三个完整题号，transfer 供教研复查 | 33 组、99 个互异题号，初测覆盖 22 个考纲细目。跨细目组保留各题原归类。已接触过的旧题组退回自由练习，避免把旧题作为首次复测 |
 | A、D 错因 | `data/misconceptions.json` 存放 ERR01 至 ERR10 及策略，题目 errorTypes 与 feedback 的 wrong、missing 按键对齐 | 887 条错答、24 条漏选，其中 QB00130 对 800 只给核对步骤，暂不归因。判断题改写 368 条，含先前结尾重复 P3 的 347 条。部分标签依据反馈文本规则归类，仅供诊断参考。未匹配的整数不推断成计算错误 |
 | E 组卷 | `buildPaper(bank,families,blueprint,random)` 读取题库、题族和 `data/exams/blueprint.json`，按题号关联答案 | 教学模拟 90 分钟，前九章共 34 道，基础 12 道各 2 分，标准 12 道各 3 分，进阶 10 道各 4 分。难度按内容和步骤初分，未做实测标定。第十章只有自查题。独立复测等阶段题和同任务候选不参与 |

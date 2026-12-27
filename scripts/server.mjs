@@ -16,7 +16,7 @@ function defaultFetch(...args) {
   return globalThis.fetch(...args)
 }
 
-async function readBody(req) {
+async function readBody(req, limit=4096) {
   if (req.headers['content-type']?.split(';')[0].trim().toLowerCase() !== 'application/json') {
     throw new ProgressError(415,'请使用 application/json')
   }
@@ -24,7 +24,7 @@ async function readBody(req) {
   const chunks = []
   for await (const chunk of req) {
     size += chunk.length
-    if (size > 4096) throw new ProgressError(413,'请求过大')
+    if (size > limit) throw new ProgressError(413,'请求过大')
     chunks.push(chunk)
   }
   try {
@@ -150,7 +150,8 @@ export function createAppServer({
   proxyTimeoutMs = 60000
 } = {}) {
   const practice = JSON.parse(read('data/practice.json'))
-  const bank = new Map(practice.map(q => [q.id,q]))
+  const allQuestions = practice.concat(JSON.parse(read('data/practice-reference.json')))
+  const bank = new Map(allQuestions.map(q => [q.id,q]))
   const paths = new Map(JSON.parse(read('data/training-paths.json')).map(p => [p.id,p]))
   const store = openProgress(filename)
   const server = createServer(async (req,res) => {
@@ -177,12 +178,14 @@ export function createAppServer({
           if (!isSameOrigin(req)) throw new ProgressError(403,'仅允许同源请求')
           if (path === '/api/practice') {
             if (req.method !== 'GET') throw new ProgressError(405,'请求方法无效')
-            return json(res,200,practiceState(practice,paths,store.practiceAll(),now()))
+            const includeWritten = new URL(req.url,'http://localhost').searchParams.get('written') === '1'
+            return json(res,200,practiceState(includeWritten ? allQuestions : practice,paths,store.practiceAll(),now()))
           }
           const q = bank.get(path.slice('/api/practice/'.length))
           if (!q) throw new ProgressError(404,'题目不存在')
           if (req.method !== 'PUT') throw new ProgressError(405,'请求方法无效')
-          return json(res,200,store.practiceSave(q,await readBody(req),now,paths.get(q.pathId)))
+          const body = await readBody(req,q.answer.mode==='reference' ? 16384 : 4096)
+          return json(res,200,store.practiceSave(q,body,now,paths.get(q.pathId)))
         }
         const id = path.match(/^\/api\/progress\/([a-z][a-z0-9-]*)$/)?.[1]
         if (!id && path !== '/api/progress') throw new ProgressError(404,'接口不存在')

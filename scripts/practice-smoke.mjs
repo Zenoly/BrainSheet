@@ -12,7 +12,11 @@ import assert from 'node:assert/strict'
 
 async function checkPractice() {
   const one = s => document.querySelector(s)
-  const click = s => one(s).click()
+  const click = s => {
+    const button=one(s)
+    if (!button) throw Error('找不到按钮 '+s)
+    button.click()
+  }
   const check = (v,label) => { if (!v) throw Error(label) }
   function recite() {
     click('nav [data-mode="recite"]')
@@ -65,7 +69,7 @@ async function checkPractice() {
     }
     await ready()
     check(!one('#coach').hidden && !one('#coach-body'),'题库入口')
-    check(one('#pb-found').textContent==='243 道题','默认试练')
+    check(one('#pb-found').textContent===(location.pathname.endsWith('/trial.html')?'243':'666')+' 道题','默认题库')
     const codes=[...one('#pb-code').options].slice(1)
     const cards=[...one('#pb-syllabus select').options]
     check(codes.length===72 && cards.length===72 && codes.every((o,i)=>
@@ -94,8 +98,22 @@ async function checkPractice() {
       && one('#pb-card').textContent.includes('自查'),'无题卡可自查')
     choose('#pb-syllabus select','syllabus-07-02')
     check(one('#pb-code').value==='07-02' && one('#pb-state').value==='' && one('#pb-list button'),'从自查联动训练')
+    click('#pb-syllabus [data-step="1"]')
+    check(one('#pb-code').value==='07-03','下一张联动考点')
+    click('#pb-syllabus [data-step="-1"]')
+    check(one('#pb-syllabus select').value==='syllabus-07-02','上一张联动下拉框')
+    click('#pb-syllabus [data-pb="topic"]')
+    check(one('#pb-resources').hidden && one('#pb-code').value==='07-02','本考点训练收起考纲卡并保留筛选')
     click('[data-pb="reset"]')
-    check(one('#pb-found').textContent==='598 道题','题数')
+    check(one('#pb-found').textContent==='666 道题','题数')
+    find('QB00132')
+    const tag=one('#pb-card a[data-open="syllabus-01-01"]')
+    check(tag?.textContent==='#真值表与重言式' && !one('#pb-card button[data-open]'),'知识点使用文字标签')
+    tag.click()
+    check(one('#detail').open && one('#detail').textContent.includes('真值表与重言式'),'标签打开知识卡')
+    one('#detail').close()
+    check(location.hash==='#training' && one('#pb-search').value==='QB00132','关闭知识卡保留当前题')
+    click('[data-pb="reset"]')
     const state = one('#pb-state')
     state.value='trial'
     state.dispatchEvent(new Event('input'))
@@ -114,7 +132,7 @@ async function checkPractice() {
       await act('retry')
       check(one('#pb-card').textContent.includes('已看过解析'),'恢复接触历史')
     } else {
-      check(one('#pb-count').textContent.includes('0 / 598'),'起始进度')
+      check(one('#pb-count').textContent.includes('0 / 666'),'起始进度')
       await judge('没有自环')
       await act('hint')
       check(document.querySelectorAll('.pb-tip').length===1,'逐级提示')
@@ -145,10 +163,11 @@ async function checkPractice() {
         click('#coach-return')
         for (let i=0;i<100 && one('#dashboard').hidden;i++) await new Promise(r=>setTimeout(r,20))
         check(!one('#dashboard').hidden && one('#recommend-toggle').textContent==='查看全部 72 项','回看板 72 项')
+        check(one('#profile .profile-summary').textContent.includes('共 511 项'),'章节初测不包含主观题自评')
         click('#recommend-toggle')
         const buttons=[...document.querySelectorAll('#recommend .recommend-item')]
         const count=b=>Number(b.querySelector('small').textContent.match(/^待训练题 (\d+)，优先级 /)?.[1])
-        check(buttons.length===72 && buttons.reduce((sum,b)=>sum+count(b),0)===597,'只减少独立答对的题')
+        check(buttons.length===72 && buttons.reduce((sum,b)=>sum+count(b),0)===665,'只减少独立答对的题')
         check(!one('#recommend').textContent.includes('五年模拟'),'不显示模拟考频')
         const first=buttons.find(b=>b.dataset.value.startsWith('QB'))
         first.click()
@@ -180,17 +199,34 @@ async function checkPractice() {
       }
     }
     if (location.search==='?restore' || location.protocol==='file:') {
-      click('#pb-reference summary')
-      for (const key of ['QB00328','QB00383']) {
-        const menu=one('#pb-reference select')
-        menu.value=key
-        menu.dispatchEvent(new Event('input'))
-        click('#pb-reference details summary')
-        const img=one('#pb-reference img')
+      click('[data-pb="reset"]')
+      choose('#pb-type','written')
+      check(!one('#pb-reference') && one('#pb-found').textContent==='68 道题','主观题统一筛选')
+      find('QB00332')
+      const oldScore=one('#pb-score').textContent
+      click('[data-pb="symbol"][data-id="∀"]')
+      check(one('#pb-written').value==='∀','插入量词')
+      choose('#pb-written','∀x∀y(x≠y → ¬L(x,y))')
+      click('[data-pb="solution"]')
+      check(!one('#pb-solution').hidden && one('#pb-solution').textContent.includes('∃'),'主观题参考解')
+      click('[data-pb="rate"][data-id="不熟悉"]')
+      await ready()
+      find('QB00328')
+      find('QB00332')
+      check(one('#pb-written').value.startsWith('∀') && one('#pb-card').textContent.includes('安排复习')
+        && one('#pb-ratings').textContent.includes('不熟悉 1 题') && one('#pb-score').textContent===oldScore,'主观题自评保存与隔离')
+      click('[data-pb="redo-written"]')
+      check(!one('#pb-written').value && one('#pb-solution').hidden,'主观题重新作答')
+      click('[data-pb="rate"][data-id="已掌握"]')
+      await ready()
+      check(!one('#pb-card').textContent.includes('安排复习'),'已掌握移出复习')
+      for (const key of ['QB00328','QB00383','QB00928']) {
+        find(key)
+        click('[data-pb="solution"]')
+        const img=one('#pb-solution img')
         await img.decode()
         check(img.naturalWidth>0 && img.naturalHeight>0,'参考图 '+key)
       }
-      click('#pb-reference summary')
       click('[data-pb="study"]')
       const card=one('#pb-syllabus select')
       check(card.options.length===72 && one('#pb-syllabus').open,'考纲卡入口')

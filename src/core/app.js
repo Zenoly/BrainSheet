@@ -104,7 +104,7 @@ export function mount(data, services = {}) {
     count.hidden = !total.count
     count.textContent = total.count+'/'+total.size
     if (!get('dashboard').hidden) paintPending()
-  })
+  }, request => lightExplainer.reviewWritten(request))
   for (const el of document.querySelectorAll('[data-icon]')) {
     el.innerHTML = icon(el.dataset.icon,20)
   }
@@ -241,8 +241,9 @@ export function mount(data, services = {}) {
     if (reciteDialog.open && !e.target.closest('.recite-help-wrap')) {
       closeReportMenu(true)
     }
-    const button = e.target.closest('button')
+    const button = e.target.closest('button, #practice a[data-open]')
     if (!button) return
+    if (button.matches('a[data-open]')) e.preventDefault()
     const d = button.dataset
     if (d.coach === 'open' || d.openCoach) {
       if (training.hidden) {
