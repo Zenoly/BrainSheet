@@ -3,9 +3,17 @@ import { stageInfo, checkStage, profileScore } from '#app/content/training'
 
 import { startReason, gradeReason, reasonView } from '#app/core/reasoning'
 
+export const ratings = ['已掌握','不熟悉','完全不会']
+const drawings = new Set(['QB00328','QB00383','QB00928'])
+const proofs = new Set(['QB00375','QB00422','QB00931','QB00932','QB00948','QB00949'])
+
 // 服务端和离线页使用相同规则。题面与已解锁的提示、解析分开返回。
 export function questionView(q, info = {}) {
   const { id, module, syllabusId, syllabusTitle, type, stem, options, topicIds, origin } = q
+  if (q.answer.mode === 'reference') return {
+    id, module, syllabusId, syllabusTitle, stem, topicIds, origin, knowledgeId:q.knowledgeId,
+    written:true, stage:'practice', type:drawings.has(id) ? '作图题' : proofs.has(id) ? '证明题' : '简答题'
+  }
   const blanks = q.answer.mode === 'integers' ? q.answer.value.split(',').length : 0
   return { id, module, syllabusId, syllabusTitle, type, topicIds, origin, blanks, trial:q.trial === true,
     pendingReview:q.pendingReview,trialHold:q.trialHold,knowledgeId:q.knowledgeId, points:q.points, difficulty:q.difficulty, ...info,
@@ -65,6 +73,15 @@ function recoverDue(q,record) {
 
 export function advance(q, previous, body, now, info = {}) {
   checkStage(info,body)
+  if (q.answer.mode === 'reference') {
+    if (body?.action !== 'rate' || !ratings.includes(body.rating) ||
+        typeof body.input !== 'string' || body.input.length > 2000 ||
+        Object.keys(body).some(k=>!['action','revision','input','rating'].includes(k)))
+      throw new ProgressError(400,'请选择自评等级，答案限 2000 字')
+    if (body.revision !== (previous?.revision ?? 0)) throw new ProgressError(409,'进度已更新，请刷新页面')
+    return { revision:body.revision+1, rating:body.rating, input:body.input.trim(), ratedAt:now,
+      due:body.rating==='已掌握' ? null : now+RETEST_DELAY }
+  }
   const old = recoverDue(q,previous) || { revision:0, level:0 }
   if (!body || !['hint','submit','skip','retry','view','reason'].includes(body.action) ||
       Object.keys(body).some(k => !['revision','action','input'].includes(k))) {
@@ -153,6 +170,7 @@ export function advance(q, previous, body, now, info = {}) {
 }
 
 export function progressView(q, record) {
+  if (q.answer.mode === 'reference') return record
   const { order, ...visible }=recoverDue(q,record)
   const {choices,solution}=q.type==='判断推理' ? reasonView(q,record) : {solution:q.solution}
   return { ...visible, ...(choices ? {choices} : {}),
@@ -224,6 +242,7 @@ export function practiceOverview(items, records, frequency, now) {
 
 // 每题只属于一个主考纲卡。待训练包含未提交及已预约的题，均不因多卡关联重复计数。
 export function pendingQuestion(q,record) {
+  if (q.written) return record?.rating !== '已掌握'
   return !record?.first || record.due!=null
 }
 
@@ -233,7 +252,7 @@ export function syllabusPlan(cards,items,records,now) {
     const group=groups[card.id] || []
     const pending=group.filter(q=>pendingQuestion(q,records[q.id]))
     const live=pending.filter(q=>!q.locked)
-    const review=live.find(q=>records[q.id]?.due<=now || (q.stage==='retest' && !records[q.id]?.first))
+    const review=live.find(q=>(records[q.id]?.due!=null && records[q.id].due<=now) || (q.stage==='retest' && !records[q.id]?.first))
     const fresh=live.filter(q=>!records[q.id]?.first && records[q.id]?.due==null)
     const variant=fresh.find(q=>q.stage==='variant')
     const next=review || variant || fresh.find(q=>q.trial) || fresh.find(q=>q.stage==='initial') ||
@@ -247,7 +266,8 @@ export function syllabusPlan(cards,items,records,now) {
   }).sort((a,b)=>a.rank-b.rank || b.pending-a.pending || a.card.code.localeCompare(b.card.code))
 }
 
-export function practiceClient(offline, paths = [], trialOnly = false) {
+export function practiceClient(offline, paths = [], trialOnly = false, references = []) {
+  const bank = offline && [...offline,...references]
   const byPath = new Map(paths.map(p => [p.id,p]))
   const key = trialOnly ? 'brainsheet-trial-v3' : 'brainsheet-practice-v1'
   const read = () => JSON.parse(localStorage.getItem(key) || '{}')
@@ -259,16 +279,16 @@ export function practiceClient(offline, paths = [], trialOnly = false) {
   }
   return {
     async load() {
-      if (!offline) return api('')
+      if (!offline) return api(references.length ? '?written=1' : '')
       const records = read()
-      return practiceState(offline,byPath,records,Date.now())
+      return practiceState(bank,byPath,records,Date.now())
     },
     async save(id,body) {
       if (!offline) return api('/'+encodeURIComponent(id),{
         method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)
       })
       const records = read()
-      const q = offline.find(x => x.id === id)
+      const q = bank.find(x => x.id === id)
       const now = Date.now()
       records[id] = advance(q,records[id],body,now,stageInfo(q,byPath.get(q.pathId),records,now))
       localStorage.setItem(key,JSON.stringify(records))

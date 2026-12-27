@@ -86,7 +86,7 @@ const result = answer(db, 'antisymmetry', 'R={(1,2),(2,1)}')
 
 看板跳转时，有目标题则打开该考点的待训练列表，无目标题则进入对应考纲卡。卡片与考点菜单按 code 联动，切换章节按考纲编号前两位筛选。
 
-新版 `loadData(null)` 另含 syllabusCards、comparisons、paths、misconceptions、references。参考自查题的图在构建时以 SVG 数据地址嵌入，只在展开解答后显示。原有 byId 和 entries 继续管理速览和收藏，新增 courseById 管理考纲卡。完整数据口径见 [DATA.md](DATA.md)。
+新版 `loadData(null)` 另含 syllabusCards、comparisons、paths、misconceptions、references。主观题配图在构建时以 SVG 数据地址嵌入，展开解析后显示。完整版 GET /api/practice?written=1 返回 666 道题面，无参数时保留 598 道客观题。主观题通过 PUT /api/practice/{id} 保存 action=rate、revision、input（限 2000 字符）、rating（已掌握、不熟悉、完全不会），写入最新自评和到期时间。自评不产生 first、firstAttempt 或画像分。原有 byId 和 entries 继续管理速览和收藏，新增 courseById 管理考纲卡。完整数据口径见 [DATA.md](DATA.md)。
 
 练习视图包含 knowledgeId、topicIds、difficulty、points、stage。分组题含 pathId、nextId、locked、releaseAt、retestId。时间单位为毫秒。locked 为真时只发占位题干和空选项。服务端在写事务内校验阶段，未解锁、分组跳过或独立阶段索取提示均返回 409。离线版使用相同交互规则，完整数据在本地可见，不适合安全考试。
 
