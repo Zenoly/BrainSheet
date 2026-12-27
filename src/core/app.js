@@ -17,6 +17,7 @@ import { createLightExplainer } from '#app/ai/light'
 import { buildTopicContext } from '#app/ai/topic-context'
 import { createAiController } from '#app/core/ai-controller'
 import { createAccountController } from '#app/core/account-controller'
+import { createExamController } from '#app/core/exam-controller'
 import { createSubjectController } from '#app/core/subject-controller'
 import { createSubjectModel } from '#app/core/subjects'
 import { DEFAULT_SKILL_CDN, DEFAULT_SKILL_TTL_MS } from '#app/ai/config'
@@ -130,13 +131,19 @@ export function mount(data, services = {}) {
   const account = createAccountController({ notify })
   const subjectModel = createSubjectModel(embeddedJson('subjects'))
   createSubjectController({ model:subjectModel, notify })
-  createAiController({
+  const aiController = createAiController({
     keyStore,
     skillEngine,
     agent,
     buildTopicContext: id => buildTopicContext(db, id),
     notify,
     onAccountAction: action => account.handle(action)
+  })
+  createExamController({
+    agent,
+    keyStore,
+    openKeys: () => aiController.openKeys(),
+    notify
   })
 
   let chapterScroll = 0

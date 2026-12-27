@@ -92,7 +92,7 @@
 <span>重点突破 · 当前存在尚未解决的错误</span>
 <span>尚未测试 · 无有效作答记录</span>
 </span></span>
-<span class="badge">能力状态</span></div>
+<button type="button" class="badge exam-entry" data-exam="open" title="点击进入模拟考试" aria-label="模拟数据 · 进入模拟考试"><b>模拟考试</b></button></div>
 <div id="progress-guide"></div>
 <button id="guide-all">查看所有考点</button>
 </section>
@@ -157,6 +157,15 @@
 <span id="guide-page"></span>
 <button id="guide-prev">上一页</button>
 <button id="guide-next">下一页</button></div>
+</div>
+</dialog>
+<dialog id="exam-dialog" aria-labelledby="exam-title">
+<div class="ai-modal exam-modal">
+<div class="modalhead">
+<h2 id="exam-title">模拟考试</h2>
+<form method="dialog"><button type="button" class="icon" aria-label="关闭模拟考试" title="关闭" data-icon="close" data-exam-action="close"></button></form>
+</div>
+<div id="exam-body"></div>
 </div>
 </dialog>
 <div id="toast" role="status" hidden></div>
