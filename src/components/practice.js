@@ -143,7 +143,9 @@ export function mountPractice(root, offline, db, onProfile, reviewWritten) {
     const overview = practiceOverview(items,records,db.frequency,Date.now())
     const rated = items.filter(q=>q.written && records[q.id]?.rating)
     const count = total.count + rated.length
-    onProfile(syllabusPlan(cards,items,records,Date.now()),{...total,count,size:items.length})
+    // 待训练和练习总量包含自评，章节初测只统计可自动判分的任务。
+    onProfile(syllabusPlan(cards,items,records,Date.now()),{...total,count,size:items.length},
+      {questions:items.filter(q=>!q.written),records})
     get('count').textContent = count+' / '+items.length
     get('ratings').hidden = !rated.length
     get('ratings').textContent = '主观题自评　'+ratings.map(label=>
@@ -425,9 +427,10 @@ export function mountPractice(root, offline, db, onProfile, reviewWritten) {
       for (const b of root.querySelectorAll('.pb-choice')) b.setAttribute('aria-pressed',String(input.includes(b.dataset.id)))
     } else save(pb)
   }
-  function showTarget(target,fromBoard=false) {
+  function showTarget(target,fromBoard=false,code) {
     const q = items.find(x => x.id === target)
-    const card = db.courseById.get(q?.knowledgeId ?? target)
+    const card = code ? [...db.courseById.values()].find(item => item.code === code)
+      : db.courseById.get(q?.knowledgeId ?? target)
     if (card) {
       resetFilters()
       get('code').value=card.code
@@ -441,13 +444,13 @@ export function mountPractice(root, offline, db, onProfile, reviewWritten) {
     stats()
     filter()
   }
-  async function open(target) {
+  async function open(target, code) {
     if (busy) return
     if (items) {
       if (items.some(q => q.locked && q.releaseAt != null && q.releaseAt <= Date.now())) {
         try { await refresh() } catch { get('notice').textContent = '刷新失败，请重试';return }
       }
-      showTarget(target,true)
+      showTarget(target,true,code)
       return
     }
     busy = true
@@ -458,7 +461,7 @@ export function mountPractice(root, offline, db, onProfile, reviewWritten) {
       items = data.items.sort((a,b) => a.syllabusId.localeCompare(b.syllabusId)||a.id.localeCompare(b.id))
       groups = Object.groupBy(items,q => q.syllabusId)
       setup()
-      showTarget(target,true)
+      showTarget(target,true,code)
     } catch {
       items = null
       root.innerHTML = '<p role="alert">题库或进度读取失败，请检查后重试。 <button data-pb="reload">重新加载</button></p>'

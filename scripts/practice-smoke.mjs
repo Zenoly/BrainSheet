@@ -163,6 +163,7 @@ async function checkPractice() {
         click('#coach-return')
         for (let i=0;i<100 && one('#dashboard').hidden;i++) await new Promise(r=>setTimeout(r,20))
         check(!one('#dashboard').hidden && one('#recommend-toggle').textContent==='查看全部 72 项','回看板 72 项')
+        check(one('#profile .profile-summary').textContent.includes('共 511 项'),'章节初测不包含主观题自评')
         click('#recommend-toggle')
         const buttons=[...document.querySelectorAll('#recommend .recommend-item')]
         const count=b=>Number(b.querySelector('small').textContent.match(/^待训练题 (\d+)，优先级 /)?.[1])

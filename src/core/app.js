@@ -3,6 +3,7 @@ import { loadSaved, persist, loadRecite, persistRecite } from '#app/core/storage
 import { createBoard } from '#app/core/board'
 import { mountPractice } from '#app/components/practice'
 import { pendingPanel } from '#app/components/recommendations'
+import { chapterProgress, chapterProgressGuide, guidePage as guideView } from '#app/components/profile'
 import { createRecite } from '#app/core/recite'
 import { answer } from '#app/ai/answer'
 import { icon } from '#app/components/icons'
@@ -41,10 +42,35 @@ export function mount(data, services = {}) {
   const reciteInside = get('recite-inside')
   const ask = (id,q) => answer(db,id,q)
 
+  const practiceData = embeddedJson('practice-data')
+  const guideDialog = get('guide-dialog')
+  let guidePageIndex = 0
   let plan
+  let progressData = { questions:practiceData ?? [], records:{} }
   let expanded = false
+  let progressExpanded = false
+  function paintGuide(page = guidePageIndex) {
+    const view = guideView(db,progressData,page)
+    guidePageIndex = view.page
+    get('guide-list').innerHTML = view.html || '<p class="guide-empty">暂无考点</p>'
+    get('guide-page').textContent = '第 ' + (view.page + 1) + ' / ' + view.pages + ' 页 · 共 ' + view.total + ' 个考点'
+    get('guide-prev').disabled = view.page === 0
+    get('guide-next').disabled = view.page >= view.pages - 1
+  }
   function paintPending() {
     const panel = get('recommend')
+    const profilePanel = get('profile')
+    const progressHeight = profilePanel.querySelector('.profile-chart')?.getBoundingClientRect().height
+    profilePanel.innerHTML = chapterProgress(progressData,progressExpanded ? 9 : 3)
+    profilePanel.classList.toggle('expanded',progressExpanded)
+    if (progressExpanded && progressHeight !== undefined) {
+      profilePanel.querySelector('.profile-chart').style.height = progressHeight + 'px'
+    }
+    const progressToggle = get('profile-toggle')
+    progressToggle.textContent = progressExpanded ? '收起' : '查看全部 9 章'
+    progressToggle.setAttribute('aria-expanded',progressExpanded)
+    get('progress-guide').innerHTML = chapterProgressGuide(db,progressData)
+    if (guideDialog.open) paintGuide()
     const listHeight = panel.querySelector('.recommend-list')?.getBoundingClientRect().height
     const topics = db.syllabusCards
     panel.innerHTML = pendingPanel(topics,plan,expanded ? topics.length : 3)
@@ -60,8 +86,20 @@ export function mount(data, services = {}) {
     expanded = !expanded
     paintPending()
   }
-  const practice = mountPractice(get('practice'),embeddedJson('practice-data'),db,(next,total) => {
+  get('profile-toggle').onclick = () => {
+    progressExpanded = !progressExpanded
+    paintPending()
+  }
+  get('guide-all').onclick = () => {
+    guidePageIndex = 0
+    paintGuide()
+    guideDialog.showModal()
+  }
+  get('guide-prev').onclick = () => paintGuide(guidePageIndex - 1)
+  get('guide-next').onclick = () => paintGuide(guidePageIndex + 1)
+  const practice = mountPractice(get('practice'),practiceData,db,(next,total,detail) => {
     plan = next
+    if (detail) progressData = detail
     const count = get('coach-count')
     count.hidden = !total.count
     count.textContent = total.count+'/'+total.size
@@ -166,7 +204,7 @@ export function mount(data, services = {}) {
     paintNav(active ? 'coach' : state.mode)
     if (active) {
       back.lastElementChild.textContent = {board:'返回看板',pairs:'返回易混辨析',saved:'返回我的收藏'}[state.mode]
-      practice.open(history.state?.questionId)
+      practice.open(history.state?.questionId,history.state?.code)
     } else paintPending()
     window.scrollTo(0,active ? 0 : boardScroll)
     const focus = active ? get('coach-title') : entry
@@ -195,6 +233,11 @@ export function mount(data, services = {}) {
       if (e.clientX < left || e.clientX > right || e.clientY < top || e.clientY < bottom) reciteDialog.close()
       return
     }
+    if (e.target === guideDialog) {
+      const { left,right,top,bottom } = guideDialog.getBoundingClientRect()
+      if (e.clientX < left || e.clientX > right || e.clientY < top || e.clientY > bottom) guideDialog.close()
+      return
+    }
     if (reciteDialog.open && !e.target.closest('.recite-help-wrap')) {
       closeReportMenu(true)
     }
@@ -207,6 +250,14 @@ export function mount(data, services = {}) {
         if (dialog.open) dialog.close()
         history.pushState({fromBoard:true,questionId:d.value},'','#training')
         syncPage()
+      }
+    } else if (d.coach === 'topic') {
+      if (guideDialog.open) guideDialog.close()
+      if (training.hidden) {
+        history.pushState({fromBoard:true,code:d.code},'','#training')
+        syncPage()
+      } else {
+        practice.open(null,d.code)
       }
     } else if (d.mode === 'recite') {
       // 背诵是覆盖当前页面的弹窗，不能作为看板模式传入 select。

@@ -4,7 +4,6 @@ import { createCatalog } from '#app/content/catalog'
 import { loadData } from '../scripts/data.mjs'
 import { buildPage } from '../scripts/build.mjs'
 import { card, compare } from '#app/components/cards'
-import { heatmap } from '#app/components/heat'
 import { draw } from '#app/components/diagrams'
 import { mount } from '#app/core/app'
 
@@ -18,11 +17,10 @@ test('基线为四章、32 张卡片、8 组辨析', () => {
     assert.equal(db.pairsFor(ch.id).length,2)
   }
 })
-test('五年模拟排名、热力格和零值可见', () => {
+test('五年模拟考频按全库题数排序', () => {
   assert.equal(db.heatRows(null)[0].id,'transitivity')
   assert.equal(db.heatRows(null).length,8)
-  assert.match(heatmap(db,null),/反对称性 · 2023 年模拟 3 题/)
-  assert.match(heatmap(db,'logic'),/模拟 0 题/)
+  assert.equal(db.frequency.counts.antisymmetry[2],3)
 })
 test('数据乱序后图示、首屏及配对不依赖行号', () => {
   const data = loadData()
@@ -35,7 +33,6 @@ test('数据乱序后图示、首屏及配对不依赖行号', () => {
   }
   for (const p of db.pairs) assert.equal(compare(db,p),compare(other,other.links.get(p.id)))
   assert.deepEqual(other.ids.slice(0,6),db.opening)
-  assert.equal(heatmap(db,null),heatmap(other,null))
 })
 test('拒绝重复 ID、断链、缺失年份、错误题数和未核验的正式标签', () => {
   for (const mutate of [

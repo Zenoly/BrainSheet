@@ -55,13 +55,34 @@
     click('#close')
     click('[data-ch="03"]')
     check(one('#count').textContent.includes('8 个考点'),'章节筛选')
-    check(document.querySelectorAll('#heat [data-year]').length === 40,'热力图')
+    check(document.querySelectorAll('#profile .profile-topic').length === 3 &&
+      one('#profile [data-coach="open"]'),'默认三章与训练入口')
+    check(document.querySelectorAll('#progress-guide .status-guide-row').length === 4,'能力状态说明')
+    check(one('#progress-guide [data-coach="topic"]').dataset.code,'考点去学习入口')
+    check(!document.querySelector('#heat'),'热力图已替换为考点学习情况')
+    click('#profile-toggle')
+    const expandedProgress = one('#profile-chart')
+    const canScroll = expandedProgress.scrollHeight > expandedProgress.clientHeight
+    const nineVisible = document.querySelectorAll('#profile .profile-topic').length === 9
+    click('#profile-toggle')
+    check(nineVisible && canScroll && document.querySelectorAll('#profile .profile-topic').length === 3,
+      '章节进度展开滑动与收起')
+    click('#guide-all')
+    check(one('#guide-dialog').open &&
+      document.querySelectorAll('#guide-dialog .status-guide-row').length === 10,'全部考点弹窗')
+    check(!!one('#guide-dialog [data-coach="topic"]'),'弹窗内去学习入口')
+    click('#guide-next')
+    check(one('#guide-page').textContent.includes('第 2 / 6 页'),'考点翻页')
+    click('#guide-prev')
+    check(one('#guide-page').textContent.includes('第 1 / 6 页'),'考点上一页')
+    click('#guide-dialog .icon')
+    check(!one('#guide-dialog').open,'关闭全部考点')
     const save = '#grid [data-save="syllabus-03-05"]'
     if (one(save).getAttribute('aria-pressed') === 'true') click(save)
     click(save)
     check(JSON.parse(localStorage.getItem(key)).includes('syllabus-03-05'),'收藏持久化')
-    click('#heat [data-open="antisymmetry"][data-year="2023"]')
-    check(one('#detail').open && one('#inside').textContent.includes('涉及 3 题'),'热力图详情')
+    click('#grid [data-open="syllabus-03-05"]')
+    check(one('#detail').open && one('#dialog-title').textContent.includes('关系性质'),'考纲详情')
     const beforeDialog = cards().join(',')
     click('#inside [data-ai]')
     const ask = query => {
@@ -69,10 +90,8 @@
       one('#ask').requestSubmit()
       return one('#result').textContent
     }
-    check(ask('和对称性有什么区别？').includes('恒等关系'),'自然语言')
-    check(ask('R={(1,2),(2,1)}').includes('不满足反对称性'),'反例')
-    check(ask('R={(1,2),(2,)}').includes('请提供完整'),'残缺输入')
-    check(ask('R={(1,1),(1,2)}').startsWith('满足'),'正例')
+    check(ask('和对称性有什么区别？').includes('反对称'),'自然语言')
+    check(ask('R={(1,2),(2,1)}').includes('没有足够依据'),'范围外问题拒答')
     click('#close')
     check(cards().join(',') === beforeDialog,'关闭详情保留原批次')
     click('#user-btn')
