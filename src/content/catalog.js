@@ -105,11 +105,26 @@ export function createCatalog(data) {
     ensure(ch.name && pairs.some(p => p.chapter === ch.id), ch.id + ' 缺少名称或辨析')
   }
   const ids = [...new Set([...opening, ...topicIds])]
+  const courseById = unique(data.syllabusCards ?? [],'考纲卡')
+  const visited = new Set(), active = new Set()
+  function visit(id) {
+    if (visited.has(id)) return
+    const card = courseById.get(id)
+    ensure(card && !active.has(id),id+' 缺失或存在循环依赖')
+    active.add(id)
+    for (const field of ['title','definition','formula','example','pitfall','explanation']) {
+      ensure(card[field]?.trim(),id+' 缺少 '+field)
+    }
+    card.prerequisites.forEach(visit)
+    active.delete(id)
+    visited.add(id)
+  }
+  for (const id of courseById.keys()) visit(id)
   const total = t => counts[t.id].reduce((a,b) => a + b, 0)
   const rank = [...topics].sort((a,b) => total(b)-total(a) ||
     (a.legacyId ?? Infinity)-(b.legacyId ?? Infinity) || a.id.localeCompare(b.id))
   return {
-    ...data, properties, examples, summaries, entries, ids, byId, groups, links, legacy,
+    ...data, properties, examples, summaries, entries, ids, byId, groups, links, legacy, courseById,
     heatRows: chapter => chapter ? topics.filter(t => t.chapter === chapter) : rank.slice(0,8),
     pairsFor: chapter => pairs.filter(p => !chapter || p.chapter === chapter)
   }

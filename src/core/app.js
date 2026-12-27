@@ -45,13 +45,15 @@ export function mount(data, services = {}) {
   function paintPending() {
     const panel = get('recommend')
     const listHeight = panel.querySelector('.recommend-list')?.getBoundingClientRect().height
-    panel.innerHTML = pendingPanel(db,overview,overview,expanded ? db.topics.length : 3)
+    const extra = db.syllabusCards.filter(t => overview.items.some(i => i.topicId === t.id && (i.stage !== 'practice' || i.weak)))
+    const topics = [...db.topics,...extra]
+    panel.innerHTML = pendingPanel({...db,topics},overview,overview,expanded ? topics.length : 3)
     panel.classList.toggle('expanded',expanded)
     if (expanded && listHeight !== undefined) {
       panel.querySelector('.recommend-list').style.height = listHeight + 'px'
     }
     const toggle = get('recommend-toggle')
-    toggle.textContent = expanded ? '收起' : '查看全部 ' + db.topics.length + ' 项'
+    toggle.textContent = expanded ? '收起' : '查看全部 ' + topics.length + ' 项'
     toggle.setAttribute('aria-expanded',expanded)
   }
   get('recommend-toggle').onclick = () => {

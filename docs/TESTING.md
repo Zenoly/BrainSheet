@@ -4,6 +4,10 @@
 
 ## 考纲题库验收
 
+运行 `node --test tests/content-review-v3.test.js` 核验 75 题清单、试练分流、同题接触、旧数据兼容、25 小时后作答和跨章文风线索。运行 `node scripts/audit-style.mjs` 单独复算选项指标。训练浏览器回归包括参考图解码和 241 题独立离线版。
+
+运行 `node --test tests/content-training.test.js tests/content-math.test.js` 检查知识索引、先修依赖、错因、重复题、组卷、时间边界和独立数学复算。训练浏览器脚本还覆盖考纲卡解析、历史错因筛选、阶段跳转、复测锁定和离线到期复测。
+
 运行 `node --test tests/practice-review.test.js` 复查优先试练、考纲覆盖、按长度盲选、重复提示、重点题计算与分阶段记录。浏览器回归应覆盖试练筛选、重置、知识背诵往返及重启恢复。
 
 运行 `node --test tests/practice.test.js` 检查 598 道答案、提示计分、反馈、存储与旧接口停用。按原冒烟配置设置 CHROME_BIN 后运行 `node scripts/practice-smoke.mjs`。该脚本使用内存 SQLite、独立浏览器目录与临时离线页。

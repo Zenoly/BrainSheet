@@ -5,7 +5,8 @@ const reply = (kind, message) => ({ kind, message })
 const outside = '卡片没有足够依据回答这个问题。可以问定义、判断方法、例子或易错点。'
 
 export function answer(db, topicId, input) {
-  const t = db.entries.get(topicId)
+  const course = db.courseById?.get(topicId)
+  const t = course ?? db.entries.get(topicId)
   const group = db.summaries.get(topicId)
   const q = String(input ?? '').trim()
   if (!t) return reply('invalid','找不到该考点，请重新选择。')
@@ -22,7 +23,7 @@ export function answer(db, topicId, input) {
   const mentioned = []
   for (const item of [...db.byId.values()].sort((a,b) => b.title.length-a.title.length)) {
     if (!clean.includes(item.title)) continue
-    if (item !== t && !group?.members.includes(item.id) && item.id !== pair?.left && item.id !== pair?.right) {
+    if (!course && item !== t && !group?.members.includes(item.id) && item.id !== pair?.left && item.id !== pair?.right) {
       return reply('unknown','问题涉及其他考点，请切换到对应卡片后再问。')
     }
     mentioned.push(item.id)
@@ -47,6 +48,7 @@ export function answer(db, topicId, input) {
   }
   if (intent === 'unknown' && mentioned[0] === t.id) intent = 'definition'
   if (intent === 'compare') {
+    if (db.comparisons?.[topicId]) return reply(intent,db.comparisons[topicId])
     if (!pair || ![pair.left,pair.right].includes(t.id)) {
       return reply('unknown','本卡没有直接配对的辨析资料。' + t.pitfall)
     }

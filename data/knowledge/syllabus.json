@@ -1,0 +1,1054 @@
+[
+  {
+    "id": "syllabus-01-01",
+    "code": "01-01",
+    "title": "真值表与重言式",
+    "prerequisites": [],
+    "definition": "命题在给定解释下有确定真值。所有赋值均为真的公式是重言式。",
+    "formula": "n 个独立变元有 2ⁿ 行，真值函数有 2^(2ⁿ) 个。",
+    "example": "p∨¬p 两行都为真。",
+    "pitfall": "可满足只要求至少一行真。",
+    "explanation": "逐行先算括号，再算主联结词。"
+  },
+  {
+    "id": "syllabus-01-02",
+    "code": "01-02",
+    "title": "自然语言与条件",
+    "prerequisites": [
+      "syllabus-01-01"
+    ],
+    "definition": "充分条件放在蕴含前件，必要条件放在后件。",
+    "formula": "只有 B 才 A 等价于 A→B。",
+    "example": "“只有报名才能参赛”给出参赛→报名。",
+    "pitfall": "可兼或允许同时成立，恰一须另排除同真。",
+    "explanation": "找出违反原句的情形，再与公式的假行核对。"
+  },
+  {
+    "id": "syllabus-01-03",
+    "code": "01-03",
+    "title": "逻辑等值演算",
+    "prerequisites": [
+      "syllabus-01-01"
+    ],
+    "definition": "相同赋值下真值总一致的公式可以互相替换。",
+    "formula": "p→q ≡ ¬p∨q，¬(p∨q) ≡ ¬p∧¬q。",
+    "example": "p∧(p→q) 化简为 p∧q。",
+    "pitfall": "否定越过合取或析取时要交换联结词。",
+    "explanation": "消去蕴含，否定内移，最后用分配律合并。"
+  },
+  {
+    "id": "syllabus-01-04",
+    "code": "01-04",
+    "title": "联结词完备性",
+    "prerequisites": [
+      "syllabus-01-03"
+    ],
+    "definition": "能表示任意真值函数的联结词集称为完备集。",
+    "formula": "p↑q=¬(p∧q)，p↑p=¬p。",
+    "example": "对 p↑q 再自与非便得到 p∧q。",
+    "pitfall": "只会合取与析取无法表示非单调的取反。",
+    "explanation": "尝试构造否定和合取；证明不完备可找共同保持的性质。"
+  },
+  {
+    "id": "syllabus-01-05",
+    "code": "01-05",
+    "title": "小项、大项与主范式",
+    "prerequisites": [
+      "syllabus-01-01"
+    ],
+    "definition": "小项只在指定行真，大项只在指定行假。主范式每项含全体变量各一次。",
+    "formula": "主析取取真行之和，主合取取假行之积。",
+    "example": "按 p,q 顺序，行 10 的小项是 p∧¬q，大项是 ¬p∨q。",
+    "pitfall": "普通范式未必是主范式。",
+    "explanation": "按约定变量次序列出满足或不满足条件的赋值。"
+  },
+  {
+    "id": "syllabus-01-06",
+    "code": "01-06",
+    "title": "有效推理与归结",
+    "prerequisites": [
+      "syllabus-01-03"
+    ],
+    "definition": "不存在前提全真而结论假的赋值时推理有效。",
+    "formula": "由 p∨A 与 ¬p∨B 可得 A∨B。",
+    "example": "由 p→q 与 ¬q 得 ¬p。",
+    "pitfall": "肯定后件不能反推前件，归结余项用析取。",
+    "explanation": "把结论的否定加入前提，检查能否归结出空子句。"
+  },
+  {
+    "id": "syllabus-01-07",
+    "code": "01-07",
+    "title": "命题公理系统",
+    "prerequisites": [
+      "syllabus-01-06"
+    ],
+    "definition": "形式系统指定符号、合法公式、公理或模式与推理规则。",
+    "formula": "分离规则为 A, A→B ⊢ B。",
+    "example": "从公理实例 p→(q→p) 和假设 p 得 q→p。",
+    "pitfall": "可推导是句法概念，恒真是语义概念。",
+    "explanation": "逐行注明公理实例、假设或引用的推理规则。",
+    "selfCheck": {
+      "stem": "由 p 和 p→(q→p) 一次分离可得什么？",
+      "value": "q→p",
+      "proof": "将后件整体视为 B，用 p 与 p→B 分离。",
+      "origin": "自编自查，不计分"
+    }
+  },
+  {
+    "id": "syllabus-02-01",
+    "code": "02-01",
+    "title": "谓词与量词",
+    "prerequisites": [
+      "syllabus-01-01"
+    ],
+    "definition": "量词在辖域内约束同名变量。无自由变元的公式为闭公式。",
+    "formula": "有限域 {a,b} 上，∀xP(x) ≡ P(a)∧P(b)。",
+    "example": "∀xR(x,y) 中 y 自由。",
+    "pitfall": "变量名相同也可能有不同的约束范围。",
+    "explanation": "给量词加括号，标记每次出现的变量。"
+  },
+  {
+    "id": "syllabus-02-02",
+    "code": "02-02",
+    "title": "量化语句与唯一性",
+    "prerequisites": [
+      "syllabus-02-01"
+    ],
+    "definition": "全称限制常用蕴含，存在限制常用合取。",
+    "formula": "∃!xP(x) ≡ ∃x(P(x)∧∀y(P(y)→y=x))。",
+    "example": "人人有朋友可写为 ∀x∃yF(x,y)。",
+    "pitfall": "交换量词可能把每人各自的见证变成共同见证。",
+    "explanation": "先定论域，再写限制、性质及是否要求不同或唯一。"
+  },
+  {
+    "id": "syllabus-02-03",
+    "code": "02-03",
+    "title": "量词否定与分配",
+    "prerequisites": [
+      "syllabus-02-01"
+    ],
+    "definition": "否定全称要找反例，否定存在要排除全部见证。",
+    "formula": "¬∀xP ≡ ∃x¬P，¬∃xP ≡ ∀x¬P。",
+    "example": "并非人人合格等于至少一人不合格。",
+    "pitfall": "全称可分配到合取，通常不能分配到析取。",
+    "explanation": "从外向内逐层取反，注意蕴含的否定。"
+  },
+  {
+    "id": "syllabus-02-04",
+    "code": "02-04",
+    "title": "前束与 Skolem 标准形",
+    "prerequisites": [
+      "syllabus-02-03"
+    ],
+    "definition": "前束式把全部量词置于无量词母式之前。Skolem 化用函数表示存在见证。",
+    "formula": "∀x∃yR(x,y) 可化为 ∀xR(x,f(x))。",
+    "example": "无前置全称变量的存在见证可用新常量。",
+    "pitfall": "Skolem 化一般只保可满足性，不保证原语言等值。",
+    "explanation": "先更名防止变量捕获，再按依赖关系选新函数。"
+  },
+  {
+    "id": "syllabus-02-05",
+    "code": "02-05",
+    "title": "谓词推理的证明",
+    "prerequisites": [
+      "syllabus-02-01",
+      "syllabus-01-06"
+    ],
+    "definition": "全称实例化可把普遍结论应用于指定对象。",
+    "formula": "∀x(P(x)→Q(x)), P(a) ⊢ Q(a)。",
+    "example": "所有会员有证，小李是会员，故小李有证。",
+    "pitfall": "个别事实不能直接推广至任意对象。",
+    "explanation": "检查代入是否合法，再应用命题推理。"
+  },
+  {
+    "id": "syllabus-02-06",
+    "code": "02-06",
+    "title": "见证、合一与归结",
+    "prerequisites": [
+      "syllabus-02-05",
+      "syllabus-02-04"
+    ],
+    "definition": "谓词归结先使互补文字的参数一致，再消去互补对。",
+    "formula": "¬P(x)∨Q(x) 与 P(a) 归结得到 Q(a)。",
+    "example": "把 x 代为 a 后，前一子句只剩 Q(a)。",
+    "pitfall": "两个存在前提的见证未必相同。",
+    "explanation": "先分清任意对象与特定见证，再检查替换是否一致。"
+  },
+  {
+    "id": "syllabus-03-01",
+    "code": "03-01",
+    "title": "集合运算与幂集",
+    "prerequisites": [],
+    "definition": "集合由元素确定，幂集以其所有子集为元素。",
+    "formula": "A△B=(A∪B)−(A∩B)，n 元集有 2ⁿ 个子集。",
+    "example": "{1,2}△{2,3}={1,3}。",
+    "pitfall": "属于与包含不同，空集与只含空集的集合不同。",
+    "explanation": "逐层拆开括号，用任意元素检验运算。"
+  },
+  {
+    "id": "syllabus-03-02",
+    "code": "03-02",
+    "title": "有限集合计数",
+    "prerequisites": [
+      "syllabus-03-01"
+    ],
+    "definition": "计数并集时应修正重复计入的交集。",
+    "formula": "两集合并集数=两者大小之和−交集大小。",
+    "example": "10人中6人学甲、5人学乙、3人兼学，2人都不学。",
+    "pitfall": "两两交集通常包含三者都满足的部分。",
+    "explanation": "画出互斥区域，按所求区域检查每项权重。"
+  },
+  {
+    "id": "syllabus-03-03",
+    "code": "03-03",
+    "title": "自然数的集合表示",
+    "prerequisites": [
+      "syllabus-03-01"
+    ],
+    "definition": "无穷公理保证存在含空集且对后继封闭的集合。自然数集可取最小归纳集。",
+    "formula": "0=∅，S(n)=n∪{n}。",
+    "example": "2={0,1}，故 1∈2。",
+    "pitfall": "后继包含原集合的元素以及原集合本身。",
+    "explanation": "逐步构造后继，按成员关系求交并。"
+  },
+  {
+    "id": "syllabus-03-04",
+    "code": "03-04",
+    "title": "关系矩阵与关系图",
+    "prerequisites": [
+      "syllabus-03-01"
+    ],
+    "definition": "A 上二元关系是 A×A 的子集，序偶对应有向边。",
+    "formula": "Mᵢⱼ=1 当且仅当 aᵢRaⱼ。n 元集有 2^(n²) 个关系。",
+    "example": "两点上四个位置独立取值，共16个关系。",
+    "pitfall": "反向边占另一格，自环在主对角线上。",
+    "explanation": "固定行列顺序，按起点逐行列出终点。"
+  },
+  {
+    "id": "syllabus-03-05",
+    "code": "03-05",
+    "title": "关系性质、合成与闭包",
+    "prerequisites": [
+      "syllabus-03-04"
+    ],
+    "definition": "闭包是在原关系上增加最少序偶以满足指定性质的关系。",
+    "formula": "传递要求 R²⊆R。对称闭包为 R∪R⁻¹。",
+    "example": "1→2→3 要求传递关系有 1→3。",
+    "pitfall": "恰好两步与任意正步可达不同。反对称允许自环。",
+    "explanation": "先约定复合顺序，再检查逆边、对角元和可拼接路径。"
+  },
+  {
+    "id": "syllabus-03-06",
+    "code": "03-06",
+    "title": "等价类与偏序",
+    "prerequisites": [
+      "syllabus-03-05"
+    ],
+    "definition": "等价关系满足自反、对称、传递。偏序要求自反、反对称、传递。",
+    "formula": "划分块大小为 nᵢ 时，等价关系序偶数为 Σnᵢ²。",
+    "example": "整除序中 2 与 3 不可比，二者都整除 6。",
+    "pitfall": "极大元可有多个，最大元必须支配全体。",
+    "explanation": "等价关系按块计数。偏序去自环与可传递边画哈斯图。"
+  },
+  {
+    "id": "syllabus-03-07",
+    "code": "03-07",
+    "title": "映射与原像",
+    "prerequisites": [
+      "syllabus-03-01"
+    ],
+    "definition": "每个输入恰有一个输出。单射要求异输入异输出，满射要求覆盖陪域。",
+    "formula": "m 元集到 n 元集的单射数为 n!/(n−m)!，m≤n。",
+    "example": "平方映射使 −2 和 2 有同一个像 4。",
+    "pitfall": "像集只计不同输出。双射必须同时单射和满射。",
+    "explanation": "分两列列出输入输出，再检查重复和遗漏。"
+  },
+  {
+    "id": "syllabus-03-08",
+    "code": "03-08",
+    "title": "无限集与等势",
+    "prerequisites": [
+      "syllabus-03-07"
+    ],
+    "definition": "两集合间存在双射时称等势，可与自然数集等势的集合为可数无限集。",
+    "formula": "自然数集势为 ℵ₀，实数集势为 2^ℵ₀。",
+    "example": "n↦2n 把非负整数与非负偶数一一对应。",
+    "pitfall": "无限集可与其真子集等势。",
+    "explanation": "构造双射或双向单射，幂集的势严格增大。"
+  },
+  {
+    "id": "syllabus-04-01",
+    "code": "04-01",
+    "title": "顶点度与握手定理",
+    "prerequisites": [],
+    "definition": "无向图的度记录顶点关联的边端数，自环贡献两次。",
+    "formula": "Σd(v)=2m，奇度点数为偶数。",
+    "example": "三角形的三个点度均为2，度数和6。",
+    "pitfall": "只统计某一种颜色时也要在该色子图中计两端。",
+    "explanation": "按顶点分类求总度，再与边数和奇偶性核对。"
+  },
+  {
+    "id": "syllabus-04-02",
+    "code": "04-02",
+    "title": "图的矩阵表示",
+    "prerequisites": [
+      "syllabus-04-01"
+    ],
+    "definition": "邻接矩阵按顶点对记录边，关联矩阵按顶点与边记录关联。",
+    "formula": "普通乘法下 (Aᵏ)ᵢⱼ 统计从 i 到 j 的 k 步走法。",
+    "example": "无向简单图中 (A²)ᵢⱼ 给出公共邻点数，i≠j。",
+    "pitfall": "布尔乘法只表示能否到达。",
+    "explanation": "确认矩阵维数，按中间点展开乘积。"
+  },
+  {
+    "id": "syllabus-04-03",
+    "code": "04-03",
+    "title": "途径、迹与路径",
+    "prerequisites": [
+      "syllabus-04-01"
+    ],
+    "definition": "途径允许重复，迹不重复边，简单路径不重复顶点。",
+    "formula": "简单路径的边数=顶点数−1。",
+    "example": "a→b→c 有3个顶点、2条边。",
+    "pitfall": "最长简单路的端点不能有路外邻点，否则可延长。",
+    "explanation": "先看限制是边还是点，再统一长度口径。"
+  },
+  {
+    "id": "syllabus-04-04",
+    "code": "04-04",
+    "title": "欧拉迹的判别",
+    "prerequisites": [
+      "syllabus-04-03"
+    ],
+    "definition": "欧拉迹恰好一次经过每条边。起终点相同时为欧拉闭迹。",
+    "formula": "有边无向图去孤立点后连通且奇度点数为0或2，才有欧拉迹，且此条件充分。",
+    "example": "三点链有两个奇度端点，只能走开迹。",
+    "pitfall": "有向图还要检查出入度，不能直接套用无向判据。",
+    "explanation": "先查非孤立部分连通性，再逐点核对进出配对。"
+  },
+  {
+    "id": "syllabus-04-05",
+    "code": "04-05",
+    "title": "哈密尔顿圈与巡回",
+    "prerequisites": [
+      "syllabus-04-03"
+    ],
+    "definition": "哈密尔顿圈经过每个顶点恰一次并回到起点。",
+    "formula": "Dirac 充分条件为简单无向图 n≥3 且 δ≥n/2。",
+    "example": "完全图 K₄ 的四边形经过全部顶点但未用完全部边。",
+    "pitfall": "充分条件不满足不能据此否定有圈。",
+    "explanation": "检查两部是否等大、是否有割点，再构造巡回。"
+  },
+  {
+    "id": "syllabus-04-06",
+    "code": "04-06",
+    "title": "最短路径",
+    "prerequisites": [
+      "syllabus-04-03"
+    ],
+    "definition": "加权路径长度为各边权值之和，最短路使其最小。",
+    "formula": "松弛时 d(v)←min(d(v),d(u)+w(u,v))。",
+    "example": "直达代价7，经中间点花2+3，后者更短。",
+    "pitfall": "有负边时标准 Dijkstra 不保证正确。",
+    "explanation": "先查权值条件，再按候选距离更新并记录前驱。"
+  },
+  {
+    "id": "syllabus-04-07",
+    "code": "04-07",
+    "title": "连通与割点",
+    "prerequisites": [
+      "syllabus-04-03"
+    ],
+    "definition": "无向图的连通分量是极大连通子图。删点后分量数增加则为割点。",
+    "formula": "连接 k 个分量最少加 k−1 条边。",
+    "example": "三点链的中点是割点。",
+    "pitfall": "删边和删点的含义不同，孤立点自身算一个分量。",
+    "explanation": "标记从同一起点能到达的顶点，再从未标记点继续。"
+  },
+  {
+    "id": "syllabus-04-08",
+    "code": "04-08",
+    "title": "有向图与回路",
+    "prerequisites": [
+      "syllabus-04-03"
+    ],
+    "definition": "有向边区分起点和终点，强连通要求任意两点互相可达。",
+    "formula": "Σ入度=Σ出度=弧数。",
+    "example": "a→b→c→a 是一个有向三环。",
+    "pitfall": "环的起点轮换不产生新环，反向未必存在。",
+    "explanation": "沿弧方向追踪，以固定起点或旋转归一消除重复。"
+  },
+  {
+    "id": "syllabus-05-01",
+    "code": "05-01",
+    "title": "树与度数",
+    "prerequisites": [
+      "syllabus-04-07"
+    ],
+    "definition": "树是连通无圈的无向图。两点之间有唯一简单路径。",
+    "formula": "n 点树有 n−1 条边。n≥2 时叶数为 2+Σ_{d≥3}(d−2)n_d。",
+    "example": "一个3度点连接三个叶子，度数和6。",
+    "pitfall": "仅边数等于 n−1 不保证是树，还需连通或无圈。",
+    "explanation": "联立点数和度数和，根树另分清孩子数与无向度。 哈夫曼树每次合并两个最小权值，所有合并代价之和为带权路径长度。"
+  },
+  {
+    "id": "syllabus-05-02",
+    "code": "05-02",
+    "title": "生成树计数",
+    "prerequisites": [
+      "syllabus-05-01"
+    ],
+    "definition": "生成树保留原图全部顶点并形成树。",
+    "formula": "标号完全图 Kₙ 有 n^(n−2) 棵生成树，n≥2。",
+    "example": "单圈连通图只需删一条圈边，四边形有4棵生成树。",
+    "pitfall": "桥不能删除，选边顺序不产生新树。",
+    "explanation": "先找必选桥，再分析破圈选法或使用矩阵树定理。"
+  },
+  {
+    "id": "syllabus-05-03",
+    "code": "05-03",
+    "title": "森林",
+    "prerequisites": [
+      "syllabus-05-01"
+    ],
+    "definition": "森林是不含圈的无向图，各个连通分量都是树。",
+    "formula": "n 个顶点、k 个分量时 m=n−k。",
+    "example": "两棵各有3个顶点的树合在一起共4条边。",
+    "pitfall": "孤立点也是一棵树。",
+    "explanation": "逐分量应用树的边数公式，再相加。",
+    "selfCheck": {
+      "stem": "一个有14个顶点、9条边的森林有几个连通分量？",
+      "value": "5",
+      "proof": "每棵树边数比顶点数少一，总共少5。",
+      "origin": "自编自查，不计分"
+    }
+  },
+  {
+    "id": "syllabus-05-04",
+    "code": "05-04",
+    "title": "最小生成树",
+    "prerequisites": [
+      "syllabus-05-02"
+    ],
+    "definition": "连通带权无向图中总权值最小的生成树。",
+    "formula": "最小化 Σ_{e∈T}w(e)，T 有 n−1 条边。",
+    "example": "三角形边权1、3、5，取1和3。",
+    "pitfall": "总权最小不保证从根到每个点的距离最短。",
+    "explanation": "按权从小到大选边，跳过形成圈的边。"
+  },
+  {
+    "id": "syllabus-05-05",
+    "code": "05-05",
+    "title": "平面图与面度",
+    "prerequisites": [
+      "syllabus-04-07"
+    ],
+    "definition": "图可无交叉嵌入平面时称为可平面图，外部区域也算一个面。",
+    "formula": "连通平面图 n−m+f=2，面度和为2m。",
+    "example": "三角形有内外两面，3−3+2=2。",
+    "pitfall": "简单平面图上界 m≤3n−6 需要 n≥3，满足它未必可平面。",
+    "explanation": "用面度下界限制面数，再代入欧拉公式。"
+  },
+  {
+    "id": "syllabus-05-06",
+    "code": "05-06",
+    "title": "平面对偶图",
+    "prerequisites": [
+      "syllabus-05-05"
+    ],
+    "definition": "给定平面嵌入，每个面对应一个对偶顶点，每条边对应一条穿越它的对偶边。",
+    "formula": "n*=f，m*=m，连通时 f*=n。",
+    "example": "三角形的对偶有两个顶点、三条平行边。",
+    "pitfall": "桥在对偶图中对应自环。",
+    "explanation": "包括外面在内逐面放点，再跨原边连线。"
+  },
+  {
+    "id": "syllabus-05-07",
+    "code": "05-07",
+    "title": "图着色",
+    "prerequisites": [
+      "syllabus-04-07"
+    ],
+    "definition": "顶点正常着色要求相邻顶点异色，色数为最少颜色数。",
+    "formula": "贪心顶点着色至多 Δ+1 色。P(Kₙ,k)=k(k−1)…(k−n+1)。",
+    "example": "五边形需要3种顶点颜色。",
+    "pitfall": "边着色限制共享端点的边，不能混用两种色数。",
+    "explanation": "先找下界，再构造达到该界的着色。"
+  },
+  {
+    "id": "syllabus-06-01",
+    "code": "06-01",
+    "title": "二元运算与代数系统",
+    "prerequisites": [
+      "syllabus-03-07"
+    ],
+    "definition": "集合上的二元运算为 A×A 到 A 的映射。",
+    "formula": "n 元非空集上二元运算数为 n^(n²)。双侧单位元满足 e★a=a★e=a。",
+    "example": "减法在整数上封闭，在正整数上不封闭。",
+    "pitfall": "交换律交换位置，结合律改变括号。",
+    "explanation": "检查封闭性，再用任意输入证明或具体输入反驳运算律。"
+  },
+  {
+    "id": "syllabus-06-02",
+    "code": "06-02",
+    "title": "保运算映射",
+    "prerequisites": [
+      "syllabus-06-01"
+    ],
+    "definition": "同态保持运算，同构还要求映射是双射。",
+    "formula": "f(a★b)=f(a)◆f(b)。",
+    "example": "整数加法到模5加法的取余映射是同态。",
+    "pitfall": "元素数量相同只能保证有限集合间有双射，不能保证运算相容。",
+    "explanation": "分别走先运算再映射与先映射再运算两条路线。"
+  },
+  {
+    "id": "syllabus-06-03",
+    "code": "06-03",
+    "title": "群与子群",
+    "prerequisites": [
+      "syllabus-06-01"
+    ],
+    "definition": "群的运算封闭且结合，有双侧单位元，每个元素有逆。",
+    "formula": "非空子集 H 是子群当且仅当 a,b∈H 时 ab⁻¹∈H。",
+    "example": "偶数在整数加法下是子群。",
+    "pitfall": "群不一定交换。加法群中的逆元是相反数。",
+    "explanation": "先找单位元，再检查取逆和运算封闭性。"
+  },
+  {
+    "id": "syllabus-06-04",
+    "code": "06-04",
+    "title": "循环群与元素阶",
+    "prerequisites": [
+      "syllabus-06-03"
+    ],
+    "definition": "一个元素的幂能生成整个群时，该群为循环群。",
+    "formula": "模 n 加法群中 a 的阶为 n/gcd(n,a)。",
+    "example": "模8时 2 生成 {0,2,4,6}。",
+    "pitfall": "加法群使用重复相加，不用整数乘方。",
+    "explanation": "找首次回到单位元的正次数，再与群阶比较。"
+  },
+  {
+    "id": "syllabus-06-05",
+    "code": "06-05",
+    "title": "置换群与 Cayley 定理",
+    "prerequisites": [
+      "syllabus-06-03"
+    ],
+    "definition": "置换是集合到自身的双射。每个群都同构于某个置换群。",
+    "formula": "左平移 Lₐ(x)=ax，Lₐ∘Lᵦ=Lₐᵦ。",
+    "example": "模3加一是轮换 (0 1 2)。",
+    "pitfall": "同构于对称群的子群，不一定等于整个对称群。",
+    "explanation": "逐个追踪元素的像，按不相交轮换分解。",
+    "selfCheck": {
+      "stem": "置换 (1 2 3)(4 5) 的阶是多少？",
+      "value": "6",
+      "proof": "两个不相交轮换同时复原所需的最小正次数为 lcm(3,2)。",
+      "origin": "自编自查，不计分"
+    }
+  },
+  {
+    "id": "syllabus-06-06",
+    "code": "06-06",
+    "title": "陪集与拉格朗日定理",
+    "prerequisites": [
+      "syllabus-06-03"
+    ],
+    "definition": "左陪集 aH 由 a 与 H 各元素相乘得到，不同陪集划分群。",
+    "formula": "有限群阶=子群阶×指数。",
+    "example": "12阶群的3阶子群有4个左陪集。",
+    "pitfall": "子群阶整除群阶，反向的存在性一般不成立。",
+    "explanation": "区分块大小与块数，检查块的并集能否覆盖全群。"
+  },
+  {
+    "id": "syllabus-06-07",
+    "code": "06-07",
+    "title": "正规子群与商群",
+    "prerequisites": [
+      "syllabus-06-06"
+    ],
+    "definition": "若 gN=Ng 对每个 g 都成立，N 为正规子群，其陪集能组成商群。",
+    "formula": "(aN)(bN)=abN。",
+    "example": "整数加法群对 3Z 取商得到三个剩余类。",
+    "pitfall": "一般子群的陪集乘法未必与代表元选择无关。",
+    "explanation": "先验正规性，再用代表元运算并归回陪集。",
+    "selfCheck": {
+      "stem": "模12加法群对 {0,4,8} 取商，商群有几个元素？",
+      "value": "4",
+      "proof": "加法群交换，子群正规。每个陪集大小3，故12÷3=4。",
+      "origin": "自编自查，不计分"
+    }
+  },
+  {
+    "id": "syllabus-06-08",
+    "code": "06-08",
+    "title": "群同态基本定理",
+    "prerequisites": [
+      "syllabus-06-02",
+      "syllabus-06-07"
+    ],
+    "definition": "核是映到目标单位元的元素集合，像是实际取到的值。",
+    "formula": "G/ker f ≅ im f。",
+    "example": "模6取余的核为6Z，像是六个剩余类。",
+    "pitfall": "像不一定等于整个陪域。",
+    "explanation": "先求核和像，再将每个陪集对应到其共同的像。",
+    "selfCheck": {
+      "stem": "群同态的定义域有24个元素，核有4个元素。像有多大？",
+      "value": "6",
+      "proof": "一个像的全部原像构成核的一个陪集，故为24÷4。",
+      "origin": "自编自查，不计分"
+    }
+  },
+  {
+    "id": "syllabus-06-09",
+    "code": "06-09",
+    "title": "环与域",
+    "prerequisites": [
+      "syllabus-06-03"
+    ],
+    "definition": "环的加法构成交换群，乘法结合并满足分配律。域中非零元在乘法下构成交换群。",
+    "formula": "在 Zₙ 中 a 可逆当且仅当 gcd(a,n)=1，n≥2。",
+    "example": "Z₅ 是域，Z₆ 中 2·3=0 存在零因子。",
+    "pitfall": "零没有乘法逆元。",
+    "explanation": "检查非零元能否求逆，找零因子可排除域。",
+    "selfCheck": {
+      "stem": "模8的剩余类环中有几个乘法可逆元？",
+      "value": "4",
+      "proof": "与8互素的剩余类是1、3、5、7。",
+      "origin": "自编自查，不计分"
+    }
+  },
+  {
+    "id": "syllabus-07-01",
+    "code": "07-01",
+    "title": "加法与乘法法则",
+    "prerequisites": [],
+    "definition": "互斥分类相加，分步选择按各步可选数相乘。",
+    "formula": "每一步都有 nᵢ 种后续时总数为 ∏nᵢ。",
+    "example": "三件上衣与两条裤子可搭配6套。",
+    "pitfall": "分支数不同要分别计数，不能统一乘一个数。",
+    "explanation": "把结果写成选择序列，确认每个方案只出现一次。"
+  },
+  {
+    "id": "syllabus-07-02",
+    "code": "07-02",
+    "title": "排列与组合",
+    "prerequisites": [
+      "syllabus-07-01"
+    ],
+    "definition": "有序选取用排列，无序选取用组合。",
+    "formula": "A(n,k)=n!/(n−k)!，C(n,k)=A(n,k)/k!。",
+    "example": "五人选两人有10组，指定正副职则20种。",
+    "pitfall": "圆排列仅合并整体旋转时，镜像仍有区别。",
+    "explanation": "先辨对象和位置，再处理插空、捆绑或重复元素。"
+  },
+  {
+    "id": "syllabus-07-03",
+    "code": "07-03",
+    "title": "Stirling 近似",
+    "prerequisites": [
+      "syllabus-07-02"
+    ],
+    "definition": "用渐近等价式估算大阶乘，近似值与真值之比趋于1。",
+    "formula": "n! ∼ √(2πn)(n/e)ⁿ。",
+    "example": "代入10约得3598696，真值3628800。",
+    "pitfall": "渐近等价不表示对每个 n 精确相等。",
+    "explanation": "大数可先取对数，保留半对数修正项。",
+    "selfCheck": {
+      "stem": "用 Stirling 近似估计 ln(n!) 时，除 n ln n−n 外的对数修正项是什么？",
+      "value": "ln(2πn)/2",
+      "proof": "对平方根因子取自然对数。",
+      "origin": "自编自查，不计分"
+    }
+  },
+  {
+    "id": "syllabus-07-04",
+    "code": "07-04",
+    "title": "排列的字典序生成",
+    "prerequisites": [
+      "syllabus-07-02"
+    ],
+    "definition": "按首个不同位置的值比较两个排列。",
+    "formula": "找最右 i 使 aᵢ<aᵢ₊₁，交换后反转后缀。",
+    "example": "132 的下一排列为 213。",
+    "pitfall": "交换对象要选后缀中严格大于枢轴的最小值。",
+    "explanation": "找升序断点，交换，令剩余位置尽量小。",
+    "selfCheck": {
+      "stem": "按字典序，排列 2413 的下一项是什么？",
+      "value": "2431",
+      "proof": "最右升序对为1和3，交换后后缀只剩1。",
+      "origin": "自编自查，不计分"
+    }
+  },
+  {
+    "id": "syllabus-07-05",
+    "code": "07-05",
+    "title": "组合的字典序生成",
+    "prerequisites": [
+      "syllabus-07-02"
+    ],
+    "definition": "用严格递增的 k 元序列表示一个组合。",
+    "formula": "从 1 到 n 选 k 个时 aᵢ≤n−k+i，i 从1开始。",
+    "example": "从1至5选3个，125 的下一组为 134。",
+    "pitfall": "末项到顶时应向左进位，后缀重新递增。",
+    "explanation": "从右找仍能加一的位置，再把后面依次填满。",
+    "selfCheck": {
+      "stem": "从1到6选3个数，按字典序 146 后面是哪组？",
+      "value": "156",
+      "proof": "6已到上界，4增加到5，末位取6。",
+      "origin": "自编自查，不计分"
+    }
+  },
+  {
+    "id": "syllabus-07-06",
+    "code": "07-06",
+    "title": "可重组合与隔板",
+    "prerequisites": [
+      "syllabus-07-02"
+    ],
+    "definition": "从 k 类物品中可重复地选 n 件，相当于非负整数和为 n。",
+    "formula": "解数 C(n+k−1,k−1)，k≥1。",
+    "example": "三类选两件共有6种数量方案。",
+    "pitfall": "要求每类至少一件时要先扣除下限。",
+    "explanation": "先平移变量，再把剩余物品和隔板排成一列。"
+  },
+  {
+    "id": "syllabus-07-07",
+    "code": "07-07",
+    "title": "组合恒等式",
+    "prerequisites": [
+      "syllabus-07-02"
+    ],
+    "definition": "对同一集合用两种方式计数可以证明等式。",
+    "formula": "C(n,k)=C(n−1,k)+C(n−1,k−1)。",
+    "example": "从5人选2人，按是否选甲分为6+4种。",
+    "pitfall": "求和是否包含空选会影响常数项。",
+    "explanation": "选一个特殊对象分类，或用二项式展开取系数。"
+  },
+  {
+    "id": "syllabus-08-01",
+    "code": "08-01",
+    "title": "普通母函数",
+    "prerequisites": [
+      "syllabus-07-07"
+    ],
+    "definition": "数列以普通幂级数的系数编码，相乘对应卷积。",
+    "formula": "[xⁿ](1−ax)⁻²=(n+1)aⁿ。",
+    "example": "两个非负整数和为3有4组，对应 (1−x)⁻² 的三次项。",
+    "pitfall": "提出最低次幂后必须下调目标次数。",
+    "explanation": "每个变量列允许次数，再相乘取系数。"
+  },
+  {
+    "id": "syllabus-08-02",
+    "code": "08-02",
+    "title": "递推与初值",
+    "prerequisites": [
+      "syllabus-07-01"
+    ],
+    "definition": "递推式用较早项确定后续项，初值确定起点。",
+    "formula": "若 aₙ=aₙ₋₁+d，则 aₙ=a₀+nd。",
+    "example": "a₀=2，每步加3，a₂=8。",
+    "pitfall": "从下标1开始时步数应为 n−1。",
+    "explanation": "列下标表，用最小适用下标检查首个递推值。"
+  },
+  {
+    "id": "syllabus-08-03",
+    "code": "08-03",
+    "title": "Fibonacci 数列",
+    "prerequisites": [
+      "syllabus-08-02"
+    ],
+    "definition": "每项等于前两项之和，约定 F₀=0、F₁=1。",
+    "formula": "Fₙ=Fₙ₋₁+Fₙ₋₂，n≥2。",
+    "example": "长度3用1和2拼接有111、12、21三种。",
+    "pitfall": "拼接的空方案通常计1，因此对应 Fₙ₊₁。",
+    "explanation": "按最后一步长度分类，再核对两个起始值。",
+    "selfCheck": {
+      "stem": "每步走1或2级，走完5级有多少种方法？",
+      "value": "8",
+      "proof": "空走法和走1级各1种，递推为2、3、5、8。",
+      "origin": "自编自查，不计分"
+    }
+  },
+  {
+    "id": "syllabus-08-04",
+    "code": "08-04",
+    "title": "线性常系数递推",
+    "prerequisites": [
+      "syllabus-08-02"
+    ],
+    "definition": "齐次递推可用指数试探求特征根，非齐次时另求特解。",
+    "formula": "aₙ=paₙ₋₁+qaₙ₋₂ 的特征式为 r²−pr−q=0。",
+    "example": "aₙ=2aₙ₋₁−7 时，减7后得到等比数列。",
+    "pitfall": "二重特征根 r≠0 对应 (A+Bn)rⁿ。",
+    "explanation": "先检验常数特解，求齐次通解，再代回全部初值。"
+  },
+  {
+    "id": "syllabus-08-05",
+    "code": "08-05",
+    "title": "整数拆分与 Ferrers 图",
+    "prerequisites": [
+      "syllabus-08-01"
+    ],
+    "definition": "正整数拆分忽略加数次序。Ferrers 图按非增行长表示各部分。",
+    "formula": "拆分母函数为 ∏_{k≥1}(1−xᵏ)⁻¹。",
+    "example": "4 的拆分为4、3+1、2+2、2+1+1、1+1+1+1。",
+    "pitfall": "交换加数不生成新拆分。",
+    "explanation": "按最大部分分类，转置图形可交换部分数与最大部分。",
+    "selfCheck": {
+      "stem": "拆分 4+2+1 的共轭拆分是什么？",
+      "value": "3+2+1+1",
+      "proof": "从左到右的列高依次为3、2、1、1。",
+      "origin": "自编自查，不计分"
+    }
+  },
+  {
+    "id": "syllabus-08-06",
+    "code": "08-06",
+    "title": "指数型母函数",
+    "prerequisites": [
+      "syllabus-08-01"
+    ],
+    "definition": "以 xⁿ/n! 编码带标号对象，乘积自动计入位置分配。",
+    "formula": "偶次为 cosh x，奇次为 sinh x，至少一次为 eˣ−1。",
+    "example": "两种自由字符对应 e²ˣ，长度3有8个串。",
+    "pitfall": "取普通幂系数后需乘 n!。",
+    "explanation": "按频数限制选因子，再把双曲函数改写为指数和。"
+  },
+  {
+    "id": "syllabus-08-07",
+    "code": "08-07",
+    "title": "由递推求母函数",
+    "prerequisites": [
+      "syllabus-08-01",
+      "syllabus-08-02"
+    ],
+    "definition": "把递推逐项乘 xⁿ 求和，将下标平移转为乘幂。",
+    "formula": "aₙ=caₙ₋₁ 时 A(x)−a₀=cxA(x)。",
+    "example": "a₀=1 且每步翻倍，A(x)=1/(1−2x)。",
+    "pitfall": "移位时要补回缺失的初值。",
+    "explanation": "从递推有效的下标开始求和，再比较低次项。",
+    "selfCheck": {
+      "stem": "a₀=2，aₙ=3aₙ₋₁，求普通母函数。",
+      "value": "2/(1−3x)",
+      "proof": "移位求和得 A−2=3xA。",
+      "origin": "自编自查，不计分"
+    }
+  },
+  {
+    "id": "syllabus-08-08",
+    "code": "08-08",
+    "title": "错排与固定点",
+    "prerequisites": [
+      "syllabus-07-02"
+    ],
+    "definition": "错排要求排列中每个对象都离开原位。",
+    "formula": "D₀=1，D₁=0，Dₙ=(n−1)(Dₙ₋₁+Dₙ₋₂)。",
+    "example": "三人都拿错物品只有两种循环交换。",
+    "pitfall": "至少一人拿对是全错的补事件。",
+    "explanation": "按首人和被选者是否互换分两类。"
+  },
+  {
+    "id": "syllabus-08-09",
+    "code": "08-09",
+    "title": "第二类 Stirling 数",
+    "prerequisites": [
+      "syllabus-07-02"
+    ],
+    "definition": "S(n,k) 统计 n 个不同元素划成 k 个非空无标号块的方式。",
+    "formula": "S(n,k)=kS(n−1,k)+S(n−1,k−1)。",
+    "example": "3人分两组不编号有3种，编号后有6种。",
+    "pitfall": "第一类 Stirling 数涉及排列的轮换数。",
+    "explanation": "观察最后一个元素是独立成组还是加入旧组。"
+  },
+  {
+    "id": "syllabus-08-10",
+    "code": "08-10",
+    "title": "Catalan 数",
+    "prerequisites": [
+      "syllabus-07-07"
+    ],
+    "definition": "计数合法括号串或不穿越对角线的单调格路。",
+    "formula": "Cₙ=C(2n,n)/(n+1)，C₀=1。",
+    "example": "两对括号仅有 ()() 和 (())。",
+    "pitfall": "总数量相等还需每个前缀左括号不少于右括号。",
+    "explanation": "按与第一个左括号配对的位置划分内外子串。",
+    "selfCheck": {
+      "stem": "3对括号有多少个合法序列？",
+      "value": "5",
+      "proof": "C(6,3)/(3+1)=20/4。",
+      "origin": "自编自查，不计分"
+    }
+  },
+  {
+    "id": "syllabus-09-01",
+    "code": "09-01",
+    "title": "多集合容斥",
+    "prerequisites": [
+      "syllabus-03-02"
+    ],
+    "definition": "统计满足至少一项限制的对象时，交集按阶数交替加减。",
+    "formula": "并集数=S₁−S₂+S₃−⋯，Sₖ 为各 k 重交集大小之和。",
+    "example": "1至6中2或3的倍数有3+2−1=4个。",
+    "pitfall": "恰好一个条件的权重与至少一个不同。",
+    "explanation": "跟踪同时落入多个集合的单个对象，核对净贡献。"
+  },
+  {
+    "id": "syllabus-09-02",
+    "code": "09-02",
+    "title": "禁位与棋盘多项式",
+    "prerequisites": [
+      "syllabus-09-01",
+      "syllabus-07-02"
+    ],
+    "definition": "把对象和位置看作行列，禁位格上互不攻击的车表示可同时发生的违规。",
+    "formula": "合法数=Σ(−1)ᵏrₖ(n−k)!，r₀=1。",
+    "example": "三人仅一人禁居首位有 3!−2!=4 种。",
+    "pitfall": "同一行或同一列的违规不能同时发生。",
+    "explanation": "先数兼容的禁位集合，再排列剩余对象。禁串可先捆成块。"
+  },
+  {
+    "id": "syllabus-09-03",
+    "code": "09-03",
+    "title": "恰好满足若干条件",
+    "prerequisites": [
+      "syllabus-09-01"
+    ],
+    "definition": "从交集总数提取恰好满足 r 项的对象数。",
+    "formula": "Nᵣ=Σ_{k≥r}(−1)^(k−r)C(k,r)Sₖ，S₀为全集大小。",
+    "example": "两个集合中恰属一个的数量为 S₁−2S₂。",
+    "pitfall": "交集总数会多次计入同时满足更多条件的对象。",
+    "explanation": "按一个对象实际满足的条件数检查二项式权重。",
+    "selfCheck": {
+      "stem": "三个集合的单集大小和30，两两交集大小和12，三重交集大小2。恰在一个集合中的有多少个？",
+      "value": "12",
+      "proof": "按30−2×12+3×2计算。",
+      "origin": "自编自查，不计分"
+    }
+  },
+  {
+    "id": "syllabus-09-04",
+    "code": "09-04",
+    "title": "二项式与 Möbius 反演",
+    "prerequisites": [
+      "syllabus-07-07",
+      "syllabus-09-01"
+    ],
+    "definition": "从按子集或因子汇总的总量恢复原始贡献。",
+    "formula": "若 bₙ=ΣC(n,k)aₖ，则 aₙ=Σ(−1)^(n−k)C(n,k)bₖ，k 从0至n。",
+    "example": "若 F(n)=Σ_{d整除n}f(d)，则 f(6)=F(6)−F(3)−F(2)+F(1)。",
+    "pitfall": "子集按大小分层与按正因子求和使用的权重不同。",
+    "explanation": "先识别求和的偏序，再选二项式权或 μ(n/d)。",
+    "selfCheck": {
+      "stem": "bₙ 为 aₙ 的二项式变换，b₀=2、b₁=5、b₂=12，求 a₂。",
+      "value": "4",
+      "proof": "代入 b₂−2b₁+b₀。",
+      "origin": "自编自查，不计分"
+    }
+  },
+  {
+    "id": "syllabus-09-05",
+    "code": "09-05",
+    "title": "鸽巢原理",
+    "prerequisites": [
+      "syllabus-07-01"
+    ],
+    "definition": "把多于盒子数的对象分配给盒子，必有盒子收到多个对象。",
+    "formula": "N 个对象入 k 个盒子，至少一个盒子有不少于 ⌈N/k⌉ 个。",
+    "example": "五人按出生季度分类，必有两人同季度。",
+    "pitfall": "恰好等于盒子数未必碰撞。",
+    "explanation": "明确什么是对象，列出可能的标签总数。"
+  },
+  {
+    "id": "syllabus-09-06",
+    "code": "09-06",
+    "title": "Ramsey 数",
+    "prerequisites": [
+      "syllabus-04-01",
+      "syllabus-09-05"
+    ],
+    "definition": "R(s,t) 是使任意红蓝染边的完全图必有红 Kₛ 或蓝 Kₜ 的最小阶数。",
+    "formula": "R(3,3)=6。",
+    "example": "六点中任取一点，至少三条同色邻边；再看三个邻点间的边。",
+    "pitfall": "五点红五边形，其余染蓝，无单色三角形，说明下界也要证明。",
+    "explanation": "用鸽巢原理找同色邻点，再在诱导子图中讨论。"
+  },
+  {
+    "id": "syllabus-10-01",
+    "code": "10-01",
+    "title": "Burnside 引理",
+    "prerequisites": [
+      "syllabus-06-05",
+      "syllabus-07-01"
+    ],
+    "definition": "有限群作用的轨道数等于各群元素固定的对象数的平均值。",
+    "formula": "轨道数=Σ Fix(g)/群阶。",
+    "example": "两格涂两色，允许互换，轨道数为 (4+2)/2=3。",
+    "pitfall": "不能直接用原始方案数除群阶，稳定子大小可能不同。",
+    "explanation": "按对称操作分类，逐类找固定方案。",
+    "selfCheck": {
+      "stem": "两只珠子各涂三色之一，交换视为相同，有几种？",
+      "value": "6",
+      "proof": "恒等操作固定9种，交换固定3种，取平均。",
+      "origin": "自编自查，不计分"
+    }
+  },
+  {
+    "id": "syllabus-10-02",
+    "code": "10-02",
+    "title": "Pólya 着色计数",
+    "prerequisites": [
+      "syllabus-10-01"
+    ],
+    "definition": "用各置换的轮换长度构造循环指标，再代入颜色数统计轨道。",
+    "formula": "k 色自由着色被 g 固定的数量为 k^c(g)，c 包括不动点轮换。",
+    "example": "三角形顶点涂两色只计旋转，有 (8+2+2)/3=4 种。",
+    "pitfall": "反射是否等价取决于指定的群。",
+    "explanation": "先列轮换型，再按每类元素数加权平均。",
+    "selfCheck": {
+      "stem": "正方形四顶点用两色涂，旋转视为相同，反射不合并，有几种？",
+      "value": "6",
+      "proof": "四次旋转分别固定16、2、4、2种，合计除4。",
+      "origin": "自编自查，不计分"
+    }
+  },
+  {
+    "id": "syllabus-10-03",
+    "code": "10-03",
+    "title": "带权 Pólya 计数",
+    "prerequisites": [
+      "syllabus-10-02",
+      "syllabus-08-01"
+    ],
+    "definition": "用颜色变量记录颜色用量，轨道母函数的系数给出指定配额的方案数。",
+    "formula": "长度 j 的轮换在二色时贡献 xʲ+yʲ。",
+    "example": "两格可交换时母函数为 x²+xy+y²。",
+    "pitfall": "一个轮换内必须同色，不能逐点独立选色。",
+    "explanation": "代入每种轮换长度对应的颜色幂和，再取目标系数。",
+    "selfCheck": {
+      "stem": "正方形四顶点恰两红两蓝，仅旋转等价，有几种？",
+      "value": "2",
+      "proof": "恒等固定6种，半转固定2种，两个四分之一转均固定0种。",
+      "origin": "自编自查，不计分"
+    }
+  },
+  {
+    "id": "syllabus-10-04",
+    "code": "10-04",
+    "title": "无标号图计数",
+    "prerequisites": [
+      "syllabus-10-02",
+      "syllabus-04-01"
+    ],
+    "definition": "无标号简单图是顶点重标号作用下边集的轨道。",
+    "formula": "n 点标号简单图数为 2^C(n,2)，无标号时对边置换的 2^轮换数 求平均。",
+    "example": "三点无标号简单图按0至3条边分成四类。",
+    "pitfall": "要计算对无序点对诱导的置换，不能直接使用顶点轮换数。",
+    "explanation": "列出可选边，逐个追踪顶点置换如何移动边。",
+    "selfCheck": {
+      "stem": "四个无标号顶点、恰有两条边的简单无向图有几种？",
+      "value": "2",
+      "proof": "两条边共端点或不共端点，这两种度序列不同。",
+      "origin": "自编自查，不计分"
+    }
+  }
+]

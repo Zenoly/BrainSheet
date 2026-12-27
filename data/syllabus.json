@@ -1,0 +1,1539 @@
+[
+  {
+    "id": "syllabus-01-01",
+    "code": "01-01",
+    "name": "命题逻辑的基本概念、命题逻辑联结词与真值表,重言式",
+    "section": "命题逻辑的等值演算与推理演算",
+    "prerequisites": [],
+    "questionIds": [
+      "QB00131-syllabus-v1-coach-v1-r2",
+      "QB00132-syllabus-v1-r2",
+      "QB00134-syllabus-v1",
+      "QB00179-syllabus-v1",
+      "QB00187-syllabus-v1-coach-v1-r2",
+      "QB00195-syllabus-v1-coach-v1-r2",
+      "QB00198-syllabus-v1-coach-v1-r2",
+      "QB00938"
+    ],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-01-02",
+    "code": "01-02",
+    "name": "简单命题的形式化(简单自然语句的形式化)",
+    "section": "命题逻辑的等值演算与推理演算",
+    "prerequisites": [
+      "syllabus-01-01"
+    ],
+    "questionIds": [
+      "QB00133-syllabus-v1-coach-v1-r2",
+      "QB00135-syllabus-v1",
+      "QB00136-syllabus-v1-coach-v1-r2",
+      "QB00184-syllabus-v1-coach-v1-r2",
+      "QB00185-syllabus-v1",
+      "QB00186-syllabus-v1-coach-v1-r2",
+      "QB00188-syllabus-v1-coach-v1-r2",
+      "QB00189-syllabus-v1-coach-v1-r2",
+      "QB00190-syllabus-v1-coach-v1-r2",
+      "QB00191-syllabus-v1",
+      "QB00192-syllabus-v1",
+      "QB00193-syllabus-v1-coach-v1-r2",
+      "QB00194-syllabus-v1-coach-v1-r2",
+      "QB00197-syllabus-v1-coach-v1-r2",
+      "QB00199-syllabus-v1-coach-v1-r2",
+      "QB00200-syllabus-v1-coach-v1-r2"
+    ],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-01-03",
+    "code": "01-03",
+    "name": "等值定理、基本等值公式以及等值演算",
+    "section": "命题逻辑的等值演算与推理演算",
+    "prerequisites": [
+      "syllabus-01-01"
+    ],
+    "questionIds": [
+      "QB00006-syllabus-v1-coach-v1-r2",
+      "QB00007-syllabus-v1-coach-v1-r2",
+      "QB00140-syllabus-v1-coach-v1-r2",
+      "QB00155-syllabus-v1",
+      "QB00156-syllabus-v1-coach-v1-r2",
+      "QB00157-syllabus-v1-coach-v1-r2",
+      "QB00158-syllabus-v1-coach-v1-r2",
+      "QB00159-syllabus-v1-coach-v1-r2",
+      "QB00161-syllabus-v1",
+      "QB00162-syllabus-v1-coach-v1-r2"
+    ],
+    "referenceIds": [
+      "QB00929"
+    ]
+  },
+  {
+    "id": "syllabus-01-04",
+    "code": "01-04",
+    "name": "命题公式与真值表的关系、联结词的完备集",
+    "section": "命题逻辑的等值演算与推理演算",
+    "prerequisites": [
+      "syllabus-01-03"
+    ],
+    "questionIds": [
+      "QB00403",
+      "QB00597-syllabus-v1-coach-v1-r2",
+      "QB00600-syllabus-v1-coach-v1-r2",
+      "QB00608-syllabus-v1-coach-v1-r2",
+      "QB00657-syllabus-v1",
+      "QB00733-syllabus-v1"
+    ],
+    "referenceIds": [
+      "QB00314",
+      "QB00358"
+    ]
+  },
+  {
+    "id": "syllabus-01-05",
+    "code": "01-05",
+    "name": "析取范式、合取范式、主析取范式和主合取范式",
+    "section": "命题逻辑的等值演算与推理演算",
+    "prerequisites": [
+      "syllabus-01-01"
+    ],
+    "questionIds": [
+      "QB00008-syllabus-v1-coach-v1-r2",
+      "QB00009-syllabus-v1",
+      "QB00010-syllabus-v1",
+      "QB00011-syllabus-v1",
+      "QB00012-syllabus-v1",
+      "QB00013-syllabus-v1-coach-v1-r2",
+      "QB00014-syllabus-v1",
+      "QB00015-coach-v1",
+      "QB00016-r2",
+      "QB00116-syllabus-v1",
+      "QB00204-syllabus-v1",
+      "QB00205-syllabus-v1-r2",
+      "QB00210-syllabus-v1",
+      "QB00214-syllabus-v1",
+      "QB00216-syllabus-v1",
+      "QB00217-syllabus-v1-r2",
+      "QB00218-syllabus-v1",
+      "QB00219-syllabus-v1",
+      "QB00220-syllabus-v1",
+      "QB00485-syllabus-v1",
+      "QB00589-syllabus-v1",
+      "QB00593-syllabus-v1",
+      "QB00692-syllabus-v1",
+      "QB00712-syllabus-v1"
+    ],
+    "referenceIds": [
+      "QB00352",
+      "QB00947"
+    ]
+  },
+  {
+    "id": "syllabus-01-06",
+    "code": "01-06",
+    "name": "命题逻辑的推理规则与推理演算,归结推理证明方法",
+    "section": "命题逻辑的等值演算与推理演算",
+    "prerequisites": [
+      "syllabus-01-03"
+    ],
+    "questionIds": [
+      "QB00094-syllabus-v1-coach-v1-r2",
+      "QB00095-syllabus-v1-coach-v1-r2",
+      "QB00096-syllabus-v1-coach-v1-r2",
+      "QB00097-syllabus-v1-coach-v1-r2",
+      "QB00098-syllabus-v1-coach-v1-r2",
+      "QB00117-syllabus-v1-r2",
+      "QB00118-syllabus-v1-coach-v1-r2",
+      "QB00137-syllabus-v1-coach-v1-r2",
+      "QB00163-syllabus-v1-coach-v1-r2",
+      "QB00196-syllabus-v1-coach-v1-r2",
+      "QB00201-syllabus-v1-coach-v1-r2",
+      "QB00202-syllabus-v1-coach-v1-r2",
+      "QB00203-syllabus-v1-coach-v1-r2",
+      "QB00207-syllabus-v1-coach-v1-r2",
+      "QB00208-syllabus-v1-coach-v1-r2",
+      "QB00209-syllabus-v1-coach-v1-r2",
+      "QB00211-syllabus-v1-coach-v1-r2",
+      "QB00212-syllabus-v1-coach-v1-r2",
+      "QB00213-syllabus-v1-coach-v1-r2",
+      "QB00215-syllabus-v1-coach-v1-r2",
+      "QB00221-syllabus-v1",
+      "QB00222-syllabus-v1",
+      "QB00223-syllabus-v1-coach-v1-r2",
+      "QB00224-syllabus-v1-coach-v1-r2",
+      "QB00225-syllabus-v1",
+      "QB00226-syllabus-v1-coach-v1-r2",
+      "QB00227-syllabus-v1-coach-v1-r2",
+      "QB00228-syllabus-v1-coach-v1-r2",
+      "QB00229-syllabus-v1-coach-v1-r2",
+      "QB00230-syllabus-v1",
+      "QB00231-syllabus-v1",
+      "QB00232-syllabus-v1-coach-v1-r2",
+      "QB00233-syllabus-v1-coach-v1-r2",
+      "QB00234-syllabus-v1-coach-v1-r2",
+      "QB00235-syllabus-v1-coach-v1-r2",
+      "QB00236-syllabus-v1-coach-v1-r2",
+      "QB00237-syllabus-v1-coach-v1-r2",
+      "QB00238-syllabus-v1-coach-v1-r2",
+      "QB00239-syllabus-v1-coach-v1-r2",
+      "QB00240-syllabus-v1-coach-v1-r2",
+      "QB00241-syllabus-v1-coach-v1-r2",
+      "QB00242-syllabus-v1-coach-v1-r2",
+      "QB00243-syllabus-v1",
+      "QB00244-syllabus-v1-coach-v1-r2",
+      "QB00245-syllabus-v1",
+      "QB00246-syllabus-v1",
+      "QB00247-syllabus-v1-coach-v1-r2",
+      "QB00248-syllabus-v1-coach-v1-r2",
+      "QB00249-syllabus-v1-coach-v1-r2",
+      "QB00250-syllabus-v1-coach-v1-r2",
+      "QB00251-syllabus-v1-coach-v1-r2",
+      "QB00252-syllabus-v1-coach-v1-r2",
+      "QB00254-syllabus-v1-coach-v1-r2",
+      "QB00256-syllabus-v1-coach-v1-r2",
+      "QB00257-syllabus-v1-coach-v1-r2",
+      "QB00258-syllabus-v1-coach-v1-r2",
+      "QB00259-syllabus-v1-coach-v1-r2",
+      "QB00260-syllabus-v1-coach-v1-r2",
+      "QB00261-syllabus-v1-r2",
+      "QB00262-syllabus-v1",
+      "QB00263-syllabus-v1-coach-v1-r2",
+      "QB00264-syllabus-v1-coach-v1-r2",
+      "QB00265-syllabus-v1",
+      "QB00266-syllabus-v1",
+      "QB00267-syllabus-v1-coach-v1-r2",
+      "QB00268-syllabus-v1",
+      "QB00542-syllabus-v1",
+      "QB00718-syllabus-v1-coach-v1-r2"
+    ],
+    "referenceIds": [
+      "QB00377"
+    ]
+  },
+  {
+    "id": "syllabus-01-07",
+    "code": "01-07",
+    "name": "命题逻辑公理系统的概念,公理系统的基本结构",
+    "section": "命题逻辑的等值演算与推理演算",
+    "prerequisites": [
+      "syllabus-01-06"
+    ],
+    "questionIds": [],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-02-01",
+    "code": "02-01",
+    "name": "谓词、量词的基本概念及表示法",
+    "section": "谓词逻辑的等值演算和推理演算",
+    "prerequisites": [
+      "syllabus-01-01"
+    ],
+    "questionIds": [
+      "QB00100-syllabus-v1-coach-v1-r2",
+      "QB00101-syllabus-v1",
+      "QB00102-syllabus-v1",
+      "QB00103-syllabus-v1",
+      "QB00104-syllabus-v1",
+      "QB00105-syllabus-v1-coach-v1-r2",
+      "QB00588-syllabus-v1",
+      "QB00592-syllabus-v1",
+      "QB00691-syllabus-v1",
+      "QB00711-syllabus-v1"
+    ],
+    "referenceIds": [
+      "QB00351",
+      "QB00921"
+    ]
+  },
+  {
+    "id": "syllabus-02-02",
+    "code": "02-02",
+    "name": "复杂自然语句的形式化",
+    "section": "谓词逻辑的等值演算和推理演算",
+    "prerequisites": [
+      "syllabus-02-01"
+    ],
+    "questionIds": [
+      "QB00138-syllabus-v1-coach-v1-r2",
+      "QB00139-syllabus-v1-coach-v1-r2",
+      "QB00486-syllabus-v1-coach-v1-r2",
+      "QB00487-syllabus-v1-coach-v1-r2",
+      "QB00488-syllabus-v1-coach-v1-r2",
+      "QB00507-syllabus-v1-coach-v1-r2",
+      "QB00510-syllabus-v1-coach-v1-r2",
+      "QB00511-syllabus-v1-coach-v1-r2",
+      "QB00512-syllabus-v1-coach-v1-r2",
+      "QB00514-syllabus-v1-coach-v1-r2",
+      "QB00516-syllabus-v1-coach-v1-r2",
+      "QB00519-syllabus-v1-coach-v1-r2",
+      "QB00520-syllabus-v1-coach-v1-r2",
+      "QB00522-syllabus-v1-coach-v1-r2",
+      "QB00523-syllabus-v1-coach-v1-r2",
+      "QB00524-syllabus-v1-coach-v1-r2",
+      "QB00674-syllabus-v1-coach-v1-r2",
+      "QB00684-syllabus-v1-coach-v1-r2",
+      "QB00697-syllabus-v1-coach-v1-r2",
+      "QB00706-syllabus-v1-coach-v1-r2",
+      "QB00717-syllabus-v1-coach-v1-r2",
+      "QB00729-syllabus-v1-coach-v1-r2",
+      "QB00753-syllabus-v1-coach-v1-r2"
+    ],
+    "referenceIds": [
+      "QB00294",
+      "QB00331",
+      "QB00332",
+      "QB00342",
+      "QB00343",
+      "QB00376",
+      "QB00388",
+      "QB00398",
+      "QB00412",
+      "QB00922",
+      "QB00933"
+    ]
+  },
+  {
+    "id": "syllabus-02-03",
+    "code": "02-03",
+    "name": "否定型等值式、量词分配等值式",
+    "section": "谓词逻辑的等值演算和推理演算",
+    "prerequisites": [
+      "syllabus-02-01"
+    ],
+    "questionIds": [
+      "QB00099-syllabus-v1-coach-v1-r2",
+      "QB00513-syllabus-v1-coach-v1-r2",
+      "QB00521-syllabus-v1-coach-v1-r2",
+      "QB00637-syllabus-v1-coach-v1-r2",
+      "QB00650-syllabus-v1-coach-v1-r2",
+      "QB00663-syllabus-v1-coach-v1-r2",
+      "QB00685-syllabus-v1-coach-v1-r2",
+      "QB00696-syllabus-v1-coach-v1-r2",
+      "QB00738-syllabus-v1-coach-v1-r2"
+    ],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-02-04",
+    "code": "02-04",
+    "name": "范式、前束范式,Skolem标准形",
+    "section": "谓词逻辑的等值演算和推理演算",
+    "prerequisites": [
+      "syllabus-02-03"
+    ],
+    "questionIds": [
+      "QB00141-syllabus-v1-coach-v1-r2"
+    ],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-02-05",
+    "code": "02-05",
+    "name": "基本推理公式及其证明方法",
+    "section": "谓词逻辑的等值演算和推理演算",
+    "prerequisites": [
+      "syllabus-02-01",
+      "syllabus-01-06"
+    ],
+    "questionIds": [
+      "QB00292-syllabus-v1-coach-v1-r2"
+    ],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-02-06",
+    "code": "02-06",
+    "name": "谓词逻辑的推理规则与推理演算,归结推理法",
+    "section": "谓词逻辑的等值演算和推理演算",
+    "prerequisites": [
+      "syllabus-02-05",
+      "syllabus-02-04"
+    ],
+    "questionIds": [
+      "QB00106-syllabus-v1-coach-v1-r2",
+      "QB00107-syllabus-v1-coach-v1-r2",
+      "QB00119-syllabus-v1-coach-v1-r2",
+      "QB00284-syllabus-v1-coach-v1-r2",
+      "QB00285-syllabus-v1-coach-v1-r2",
+      "QB00286-syllabus-v1-coach-v1-r2",
+      "QB00287-syllabus-v1-coach-v1-r2",
+      "QB00288-syllabus-v1-coach-v1-r2",
+      "QB00289-syllabus-v1-coach-v1-r2",
+      "QB00290-syllabus-v1-coach-v1-r2",
+      "QB00291-syllabus-v1-coach-v1-r2",
+      "QB00385-syllabus-v1-coach-v1-r2",
+      "QB00624-syllabus-v1-coach-v1-r2",
+      "QB00726-syllabus-v1-coach-v1-r2"
+    ],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-03-01",
+    "code": "03-01",
+    "name": "集合的概念、性质和基本运算,集合间的关系和特殊集合",
+    "section": "集合与关系",
+    "prerequisites": [],
+    "questionIds": [
+      "QB00018-coach-v1-r2",
+      "QB00032-syllabus-v1",
+      "QB00033-syllabus-v1",
+      "QB00034-syllabus-v1-r3",
+      "QB00036-syllabus-v1-coach-v1-r2",
+      "QB00399",
+      "QB00410-syllabus-v1",
+      "QB00490-syllabus-v1-coach-v1-r2",
+      "QB00493-syllabus-v1",
+      "QB00495-syllabus-v1",
+      "QB00496-syllabus-v1-coach-v1-r2",
+      "QB00517-syllabus-v1-coach-v1-r2",
+      "QB00569-syllabus-v1",
+      "QB00618-syllabus-v1-coach-v1-r2",
+      "QB00651-syllabus-v1",
+      "QB00751-syllabus-v1",
+      "QB00934"
+    ],
+    "referenceIds": [
+      "QB00308",
+      "QB00333",
+      "QB00422",
+      "QB00948"
+    ]
+  },
+  {
+    "id": "syllabus-03-02",
+    "code": "03-02",
+    "name": "有限集合的基数,包含排斥原理",
+    "section": "集合与关系",
+    "prerequisites": [
+      "syllabus-03-01"
+    ],
+    "questionIds": [
+      "QB00035-syllabus-v1",
+      "QB00120-syllabus-v1",
+      "QB00129-syllabus-v1",
+      "QB00130-syllabus-v1",
+      "QB00167-syllabus-v1-r2",
+      "QB00168-syllabus-v1",
+      "QB00169-syllabus-v1",
+      "QB00170-syllabus-v1",
+      "QB00171-syllabus-v1",
+      "QB00172-syllabus-v1",
+      "QB00174-syllabus-v1",
+      "QB00175-syllabus-v1",
+      "QB00176-syllabus-v1",
+      "QB00177-syllabus-v1",
+      "QB00178-syllabus-v1"
+    ],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-03-03",
+    "code": "03-03",
+    "name": "集合论公理系统,无穷公理和自然数集合",
+    "section": "集合与关系",
+    "prerequisites": [
+      "syllabus-03-01"
+    ],
+    "questionIds": [],
+    "referenceIds": [
+      "QB00334"
+    ]
+  },
+  {
+    "id": "syllabus-03-04",
+    "code": "03-04",
+    "name": "二元关系的概念、关系矩阵和关系图",
+    "section": "集合与关系",
+    "prerequisites": [
+      "syllabus-03-01"
+    ],
+    "questionIds": [
+      "QB00017-syllabus-v1",
+      "QB00019-syllabus-v1",
+      "QB00145-syllabus-v1",
+      "QB00277-syllabus-v1",
+      "QB00278-syllabus-v1"
+    ],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-03-05",
+    "code": "03-05",
+    "name": "关系的逆、合成,关系的基本性质,关系的闭包",
+    "section": "集合与关系",
+    "prerequisites": [
+      "syllabus-03-04"
+    ],
+    "questionIds": [
+      "QB00020-coach-v1",
+      "QB00021-syllabus-v1-coach-v1-r2",
+      "QB00022-r2",
+      "QB00023-r2",
+      "QB00024-syllabus-v1",
+      "QB00025-syllabus-v1",
+      "QB00026-syllabus-v1",
+      "QB00027-coach-v1-r2",
+      "QB00146-syllabus-v1-r3",
+      "QB00147-syllabus-v1-coach-v1-r2",
+      "QB00149-syllabus-v1",
+      "QB00150-syllabus-v1",
+      "QB00151-syllabus-v1",
+      "QB00152-syllabus-v1",
+      "QB00153-syllabus-v1",
+      "QB00154-syllabus-v1-coach-v1-r2",
+      "QB00273-syllabus-v1",
+      "QB00275-syllabus-v1",
+      "QB00276-syllabus-v1-coach-v1-r2",
+      "QB00317-syllabus-v1-coach-v1-r2",
+      "QB00404",
+      "QB00555-syllabus-v1",
+      "QB00630-syllabus-v1-coach-v1-r2",
+      "QB00632-syllabus-v1-coach-v1-r2",
+      "QB00660-syllabus-v1-coach-v1-r2",
+      "QB00682-syllabus-v1-coach-v1-r2",
+      "QB00687-syllabus-v1",
+      "QB00923",
+      "QB00927",
+      "QB00944"
+    ],
+    "referenceIds": [
+      "QB00345",
+      "QB00928",
+      "QB00946"
+    ]
+  },
+  {
+    "id": "syllabus-03-06",
+    "code": "03-06",
+    "name": "等价关系和划分,偏序关系与哈斯图",
+    "section": "集合与关系",
+    "prerequisites": [
+      "syllabus-03-05"
+    ],
+    "questionIds": [
+      "QB00028-syllabus-v1-coach-v1-r2",
+      "QB00029-syllabus-v1",
+      "QB00030-syllabus-v1",
+      "QB00031-syllabus-v1-coach-v1-r2",
+      "QB00043-syllabus-v1",
+      "QB00044-syllabus-v1",
+      "QB00045-syllabus-v1-coach-v1-r2",
+      "QB00046-syllabus-v1",
+      "QB00047-syllabus-v1",
+      "QB00048-syllabus-v1",
+      "QB00049-syllabus-v1-coach-v1-r2",
+      "QB00050-syllabus-v1",
+      "QB00269-syllabus-v1",
+      "QB00270-syllabus-v1",
+      "QB00271-syllabus-v1",
+      "QB00272-syllabus-v1",
+      "QB00274-syllabus-v1",
+      "QB00279-syllabus-v1",
+      "QB00344-r2",
+      "QB00365",
+      "QB00396-syllabus-v1-coach-v1-r2",
+      "QB00501-syllabus-v1",
+      "QB00554-syllabus-v1",
+      "QB00595-syllabus-v1",
+      "QB00596-syllabus-v1",
+      "QB00603-syllabus-v1",
+      "QB00610-syllabus-v1",
+      "QB00617-syllabus-v1",
+      "QB00622-syllabus-v1-coach-v1-r2",
+      "QB00626-syllabus-v1",
+      "QB00670-syllabus-v1",
+      "QB00686-syllabus-v1",
+      "QB00693-syllabus-v1",
+      "QB00716-syllabus-v1",
+      "QB00724-syllabus-v1",
+      "QB00736-syllabus-v1-coach-v1-r2",
+      "QB00936"
+    ],
+    "referenceIds": [
+      "QB00304",
+      "QB00327",
+      "QB00328",
+      "QB00349",
+      "QB00375",
+      "QB00383",
+      "QB00406",
+      "QB00931"
+    ]
+  },
+  {
+    "id": "syllabus-03-07",
+    "code": "03-07",
+    "name": "任意集合上的函数定义与性质、特殊函数,满射、单射与双射",
+    "section": "集合与关系",
+    "prerequisites": [
+      "syllabus-03-01"
+    ],
+    "questionIds": [
+      "QB00543-syllabus-v1",
+      "QB00594-syllabus-v1",
+      "QB00668-syllabus-v1",
+      "QB00719-syllabus-v1",
+      "QB00941"
+    ],
+    "referenceIds": [
+      "QB00326",
+      "QB00378",
+      "QB00389"
+    ]
+  },
+  {
+    "id": "syllabus-03-08",
+    "code": "03-08",
+    "name": "集合的势、无限集合的基数",
+    "section": "集合与关系",
+    "prerequisites": [
+      "syllabus-03-07"
+    ],
+    "questionIds": [
+      "QB00935"
+    ],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-04-01",
+    "code": "04-01",
+    "name": "图的基本概念与性质",
+    "section": "图论的基本概念、路与回路",
+    "prerequisites": [],
+    "questionIds": [
+      "QB00092-syllabus-v1-coach-v1-r2-r3",
+      "QB00093-syllabus-v1",
+      "QB00164-syllabus-v1-coach-v1-r2",
+      "QB00337-r2",
+      "QB00341-syllabus-v1-coach-v1-r2",
+      "QB00475-syllabus-v1",
+      "QB00570-syllabus-v1-r2",
+      "QB00572-syllabus-v1",
+      "QB00631-syllabus-v1",
+      "QB00652-syllabus-v1-coach-v1-r2",
+      "QB00654-syllabus-v1",
+      "QB00683-syllabus-v1",
+      "QB00925",
+      "QB00939",
+      "QB00942"
+    ],
+    "referenceIds": [
+      "QB00311"
+    ]
+  },
+  {
+    "id": "syllabus-04-02",
+    "code": "04-02",
+    "name": "图的代数表示",
+    "section": "图论的基本概念、路与回路",
+    "prerequisites": [
+      "syllabus-04-01"
+    ],
+    "questionIds": [
+      "QB00082-syllabus-v1",
+      "QB00090-syllabus-v1",
+      "QB00091-syllabus-v1",
+      "QB00402",
+      "QB00584-syllabus-v1"
+    ],
+    "referenceIds": [
+      "QB00421"
+    ]
+  },
+  {
+    "id": "syllabus-04-03",
+    "code": "04-03",
+    "name": "途径、路、回路、迹的定义",
+    "section": "图论的基本概念、路与回路",
+    "prerequisites": [
+      "syllabus-04-01"
+    ],
+    "questionIds": [
+      "QB00363-syllabus-v1-r2",
+      "QB00628-syllabus-v1-r2",
+      "QB00705-syllabus-v1-r2"
+    ],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-04-04",
+    "code": "04-04",
+    "name": "欧拉环游(欧拉闭迹)与欧拉迹",
+    "section": "图论的基本概念、路与回路",
+    "prerequisites": [
+      "syllabus-04-03"
+    ],
+    "questionIds": [
+      "QB00083-syllabus-v1-coach-v1-r2",
+      "QB00084-syllabus-v1-coach-v1-r2",
+      "QB00165-syllabus-v1"
+    ],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-04-05",
+    "code": "04-05",
+    "name": "汉密尔顿路与回路",
+    "section": "图论的基本概念、路与回路",
+    "prerequisites": [
+      "syllabus-04-03"
+    ],
+    "questionIds": [
+      "QB00001-syllabus-v1-coach-v1-r2",
+      "QB00002-syllabus-v1",
+      "QB00003-syllabus-v1-coach-v1-r2",
+      "QB00085-syllabus-v1-coach-v1-r2",
+      "QB00086-syllabus-v1",
+      "QB00087-syllabus-v1-coach-v1-r2"
+    ],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-04-06",
+    "code": "04-06",
+    "name": "最短路径",
+    "section": "图论的基本概念、路与回路",
+    "prerequisites": [
+      "syllabus-04-03"
+    ],
+    "questionIds": [
+      "QB00112-syllabus-v1",
+      "QB00113-syllabus-v1-coach-v1-r2",
+      "QB00114-syllabus-v1",
+      "QB00115-syllabus-v1"
+    ],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-04-07",
+    "code": "04-07",
+    "name": "连通性",
+    "section": "图论的基本概念、路与回路",
+    "prerequisites": [
+      "syllabus-04-03"
+    ],
+    "questionIds": [
+      "QB00079-syllabus-v1",
+      "QB00081-syllabus-v1",
+      "QB00088-syllabus-v1"
+    ],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-04-08",
+    "code": "04-08",
+    "name": "有向图",
+    "section": "图论的基本概念、路与回路",
+    "prerequisites": [
+      "syllabus-04-03"
+    ],
+    "questionIds": [
+      "QB00089-syllabus-v1",
+      "QB00148-syllabus-v1"
+    ],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-05-01",
+    "code": "05-01",
+    "name": "树的定义及等价条件",
+    "section": "树、平面图与图的着色",
+    "prerequisites": [
+      "syllabus-04-07"
+    ],
+    "questionIds": [
+      "QB00080-syllabus-v1",
+      "QB00121-syllabus-v1",
+      "QB00122-syllabus-v1",
+      "QB00124-syllabus-v1",
+      "QB00394-r2",
+      "QB00405-coach-v1",
+      "QB00413-coach-v1",
+      "QB00558-syllabus-v1",
+      "QB00601-syllabus-v1",
+      "QB00690-syllabus-v1",
+      "QB00734-syllabus-v1",
+      "QB00924",
+      "QB00937"
+    ],
+    "referenceIds": [
+      "QB00348"
+    ]
+  },
+  {
+    "id": "syllabus-05-02",
+    "code": "05-02",
+    "name": "支撑树的计数",
+    "section": "树、平面图与图的着色",
+    "prerequisites": [
+      "syllabus-05-01"
+    ],
+    "questionIds": [
+      "QB00077-syllabus-v1",
+      "QB00301",
+      "QB00392",
+      "QB00580-syllabus-v1",
+      "QB00644-syllabus-v1"
+    ],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-05-03",
+    "code": "05-03",
+    "name": "森林",
+    "section": "树、平面图与图的着色",
+    "prerequisites": [
+      "syllabus-05-01"
+    ],
+    "questionIds": [],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-05-04",
+    "code": "05-04",
+    "name": "最短树",
+    "section": "树、平面图与图的着色",
+    "prerequisites": [
+      "syllabus-05-02"
+    ],
+    "questionIds": [
+      "QB00078-syllabus-v1"
+    ],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-05-05",
+    "code": "05-05",
+    "name": "平面图与极大平面图",
+    "section": "树、平面图与图的着色",
+    "prerequisites": [
+      "syllabus-04-07"
+    ],
+    "questionIds": [
+      "QB00051-syllabus-v1-coach-v1-r2",
+      "QB00053-syllabus-v1",
+      "QB00166-syllabus-v1-coach-v1-r2",
+      "QB00411-syllabus-v1",
+      "QB00420",
+      "QB00503-syllabus-v1",
+      "QB00504-syllabus-v1",
+      "QB00506-syllabus-v1",
+      "QB00546-syllabus-v1",
+      "QB00566-syllabus-v1",
+      "QB00577-syllabus-v1",
+      "QB00583-syllabus-v1",
+      "QB00641-syllabus-v1",
+      "QB00665-syllabus-v1",
+      "QB00722-syllabus-v1",
+      "QB00752-syllabus-v1",
+      "QB00762-syllabus-v1"
+    ],
+    "referenceIds": [
+      "QB00298",
+      "QB00323",
+      "QB00381",
+      "QB00949"
+    ]
+  },
+  {
+    "id": "syllabus-05-06",
+    "code": "05-06",
+    "name": "对偶图",
+    "section": "树、平面图与图的着色",
+    "prerequisites": [
+      "syllabus-05-05"
+    ],
+    "questionIds": [
+      "QB00052-syllabus-v1"
+    ],
+    "referenceIds": [
+      "QB00336"
+    ]
+  },
+  {
+    "id": "syllabus-05-07",
+    "code": "05-07",
+    "name": "色数与色多项式",
+    "section": "树、平面图与图的着色",
+    "prerequisites": [
+      "syllabus-04-07"
+    ],
+    "questionIds": [
+      "QB00055-syllabus-v1-r2",
+      "QB00324",
+      "QB00557-syllabus-v1",
+      "QB00567-syllabus-v1",
+      "QB00666-syllabus-v1",
+      "QB00689-syllabus-v1-coach-v1-r2"
+    ],
+    "referenceIds": [
+      "QB00347",
+      "QB00368"
+    ]
+  },
+  {
+    "id": "syllabus-06-01",
+    "code": "06-01",
+    "name": "代数系统的概念",
+    "section": "代数结构",
+    "prerequisites": [
+      "syllabus-03-07"
+    ],
+    "questionIds": [
+      "QB00059-syllabus-v1",
+      "QB00064-syllabus-v1-coach-v1-r2",
+      "QB00066-syllabus-v1",
+      "QB00067-syllabus-v1-coach-v1-r2",
+      "QB00068-syllabus-v1-coach-v1-r2",
+      "QB00069-syllabus-v1",
+      "QB00070-syllabus-v1",
+      "QB00071-syllabus-v1-coach-v1-r2",
+      "QB00072-syllabus-v1-coach-v1-r2",
+      "QB00073-syllabus-v1-coach-v1-r2",
+      "QB00074-syllabus-v1-coach-v1-r2",
+      "QB00075-syllabus-v1",
+      "QB00312-coach-v1",
+      "QB00573-syllabus-v1",
+      "QB00655-syllabus-v1"
+    ],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-06-02",
+    "code": "06-02",
+    "name": "同构与同态",
+    "section": "代数结构",
+    "prerequisites": [
+      "syllabus-06-01"
+    ],
+    "questionIds": [
+      "QB00004-syllabus-v1-coach-v1-r2",
+      "QB00005-syllabus-v1-coach-v1-r2",
+      "QB00126-syllabus-v1"
+    ],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-06-03",
+    "code": "06-03",
+    "name": "群的基本知识",
+    "section": "代数结构",
+    "prerequisites": [
+      "syllabus-06-01"
+    ],
+    "questionIds": [
+      "QB00056-syllabus-v1-coach-v1-r2",
+      "QB00057-syllabus-v1-coach-v1-r2",
+      "QB00058-syllabus-v1-coach-v1-r2",
+      "QB00060-syllabus-v1",
+      "QB00061-syllabus-v1-coach-v1-r2",
+      "QB00062-syllabus-v1",
+      "QB00063-syllabus-v1",
+      "QB00065-syllabus-v1",
+      "QB00076-syllabus-v1",
+      "QB00110-syllabus-v1-coach-v1-r2",
+      "QB00111-syllabus-v1-coach-v1-r2",
+      "QB00125-syllabus-v1-coach-v1-r2",
+      "QB00142-syllabus-v1",
+      "QB00144-syllabus-v1",
+      "QB00280-syllabus-v1-coach-v1-r2"
+    ],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-06-04",
+    "code": "06-04",
+    "name": "循环群、群的同构",
+    "section": "代数结构",
+    "prerequisites": [
+      "syllabus-06-03"
+    ],
+    "questionIds": [
+      "QB00108-syllabus-v1",
+      "QB00109-syllabus-v1-coach-v1-r2",
+      "QB00128-syllabus-v1",
+      "QB00143-syllabus-v1",
+      "QB00282-syllabus-v1"
+    ],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-06-05",
+    "code": "06-05",
+    "name": "变换群和置换群、Caylay定理",
+    "section": "代数结构",
+    "prerequisites": [
+      "syllabus-06-03"
+    ],
+    "questionIds": [],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-06-06",
+    "code": "06-06",
+    "name": "陪集和群的陪集分解、Lagrange定理",
+    "section": "代数结构",
+    "prerequisites": [
+      "syllabus-06-03"
+    ],
+    "questionIds": [
+      "QB00037-syllabus-v1",
+      "QB00038-syllabus-v1",
+      "QB00039-syllabus-v1",
+      "QB00040-syllabus-v1-coach-v1-r2",
+      "QB00041-syllabus-v1-coach-v1-r2",
+      "QB00042-syllabus-v1",
+      "QB00127-syllabus-v1",
+      "QB00281-syllabus-v1",
+      "QB00283-syllabus-v1"
+    ],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-06-07",
+    "code": "06-07",
+    "name": "正规子群与商群",
+    "section": "代数结构",
+    "prerequisites": [
+      "syllabus-06-06"
+    ],
+    "questionIds": [],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-06-08",
+    "code": "06-08",
+    "name": "同态、同态基本定理",
+    "section": "代数结构",
+    "prerequisites": [
+      "syllabus-06-02",
+      "syllabus-06-07"
+    ],
+    "questionIds": [],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-06-09",
+    "code": "06-09",
+    "name": "环和域的概念",
+    "section": "代数结构",
+    "prerequisites": [
+      "syllabus-06-03"
+    ],
+    "questionIds": [],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-07-01",
+    "code": "07-01",
+    "name": "加法法则与乘法法则",
+    "section": "排列与组合",
+    "prerequisites": [],
+    "questionIds": [
+      "QB00384-r2",
+      "QB00391",
+      "QB00432-syllabus-v1",
+      "QB00444-syllabus-v1",
+      "QB00540-syllabus-v1",
+      "QB00604-syllabus-v1",
+      "QB00725-syllabus-v1",
+      "QB00731-syllabus-v1",
+      "QB00940"
+    ],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-07-02",
+    "code": "07-02",
+    "name": "排列与组合",
+    "section": "排列与组合",
+    "prerequisites": [
+      "syllabus-07-01"
+    ],
+    "questionIds": [
+      "QB00299",
+      "QB00300",
+      "QB00310-r2",
+      "QB00338-r2",
+      "QB00356",
+      "QB00367",
+      "QB00379",
+      "QB00390-r2",
+      "QB00401",
+      "QB00414-coach-v1",
+      "QB00419-coach-v1",
+      "QB00424-syllabus-v1",
+      "QB00425-syllabus-v1",
+      "QB00426-syllabus-v1",
+      "QB00427-r2",
+      "QB00428-syllabus-v1",
+      "QB00429-r2",
+      "QB00430-syllabus-v1",
+      "QB00431-syllabus-v1",
+      "QB00433-syllabus-v1",
+      "QB00436-syllabus-v1",
+      "QB00437-syllabus-v1",
+      "QB00539-syllabus-v1",
+      "QB00544-syllabus-v1",
+      "QB00552-syllabus-v1",
+      "QB00564-syllabus-v1",
+      "QB00571-syllabus-v1",
+      "QB00578-syllabus-v1",
+      "QB00579-syllabus-v1",
+      "QB00581-syllabus-v1",
+      "QB00642-syllabus-v1",
+      "QB00643-syllabus-v1",
+      "QB00653-syllabus-v1",
+      "QB00680-syllabus-v1",
+      "QB00698-syllabus-v1",
+      "QB00720-syllabus-v1",
+      "QB00730-syllabus-v1",
+      "QB00759-syllabus-v1",
+      "QB00760-syllabus-v1",
+      "QB00761-syllabus-v1",
+      "QB00930",
+      "QB00945"
+    ],
+    "referenceIds": [
+      "QB00418"
+    ]
+  },
+  {
+    "id": "syllabus-07-03",
+    "code": "07-03",
+    "name": "Stirling近似公式",
+    "section": "排列与组合",
+    "prerequisites": [
+      "syllabus-07-02"
+    ],
+    "questionIds": [],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-07-04",
+    "code": "07-04",
+    "name": "排列的生成算法",
+    "section": "排列与组合",
+    "prerequisites": [
+      "syllabus-07-02"
+    ],
+    "questionIds": [],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-07-05",
+    "code": "07-05",
+    "name": "组合的生成算法",
+    "section": "排列与组合",
+    "prerequisites": [
+      "syllabus-07-02"
+    ],
+    "questionIds": [],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-07-06",
+    "code": "07-06",
+    "name": "可重组合",
+    "section": "排列与组合",
+    "prerequisites": [
+      "syllabus-07-02"
+    ],
+    "questionIds": [
+      "QB00313",
+      "QB00329",
+      "QB00346-r2",
+      "QB00407",
+      "QB00439-syllabus-v1",
+      "QB00440-syllabus-v1",
+      "QB00441-syllabus-v1",
+      "QB00443-syllabus-v1",
+      "QB00556-syllabus-v1",
+      "QB00574-syllabus-v1",
+      "QB00613-syllabus-v1",
+      "QB00656-syllabus-v1",
+      "QB00671-syllabus-v1",
+      "QB00688-syllabus-v1"
+    ],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-07-07",
+    "code": "07-07",
+    "name": "若干等式及其组合意义",
+    "section": "排列与组合",
+    "prerequisites": [
+      "syllabus-07-02"
+    ],
+    "questionIds": [
+      "QB00353-syllabus-v1",
+      "QB00386-syllabus-v1",
+      "QB00400",
+      "QB00445-syllabus-v1",
+      "QB00446-syllabus-v1",
+      "QB00447-syllabus-v1",
+      "QB00449-syllabus-v1",
+      "QB00575-syllabus-v1",
+      "QB00609-syllabus-v1",
+      "QB00625-syllabus-v1",
+      "QB00629-syllabus-v1",
+      "QB00639-syllabus-v1",
+      "QB00695-syllabus-v1",
+      "QB00701-syllabus-v1",
+      "QB00727-syllabus-v1"
+    ],
+    "referenceIds": [
+      "QB00359",
+      "QB00417"
+    ]
+  },
+  {
+    "id": "syllabus-08-01",
+    "code": "08-01",
+    "name": "母函数",
+    "section": "母函数与递推关系",
+    "prerequisites": [
+      "syllabus-07-07"
+    ],
+    "questionIds": [
+      "QB00382-syllabus-v1",
+      "QB00448-syllabus-v1",
+      "QB00452-syllabus-v1",
+      "QB00453-syllabus-v1",
+      "QB00454-syllabus-v1",
+      "QB00551-syllabus-v1",
+      "QB00553-syllabus-v1",
+      "QB00561-syllabus-v1",
+      "QB00587-syllabus-v1",
+      "QB00619-syllabus-v1",
+      "QB00677-syllabus-v1",
+      "QB00699-syllabus-v1",
+      "QB00723-syllabus-v1"
+    ],
+    "referenceIds": [
+      "QB00321",
+      "QB00335",
+      "QB00357",
+      "QB00369",
+      "QB00416"
+    ]
+  },
+  {
+    "id": "syllabus-08-02",
+    "code": "08-02",
+    "name": "递推关系",
+    "section": "母函数与递推关系",
+    "prerequisites": [
+      "syllabus-07-01"
+    ],
+    "questionIds": [
+      "QB00461-syllabus-v1",
+      "QB00466-syllabus-v1",
+      "QB00576-syllabus-v1",
+      "QB00640-syllabus-v1",
+      "QB00750-syllabus-v1"
+    ],
+    "referenceIds": [
+      "QB00297"
+    ]
+  },
+  {
+    "id": "syllabus-08-03",
+    "code": "08-03",
+    "name": "Fibonacci数列",
+    "section": "母函数与递推关系",
+    "prerequisites": [
+      "syllabus-08-02"
+    ],
+    "questionIds": [],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-08-04",
+    "code": "08-04",
+    "name": "线性常系数递推关系",
+    "section": "母函数与递推关系",
+    "prerequisites": [
+      "syllabus-08-02"
+    ],
+    "questionIds": [
+      "QB00293-syllabus-v1",
+      "QB00462-syllabus-v1",
+      "QB00463-syllabus-v1",
+      "QB00464-syllabus-v1",
+      "QB00465-syllabus-v1",
+      "QB00568-syllabus-v1",
+      "QB00611-syllabus-v1",
+      "QB00612-syllabus-v1",
+      "QB00667-syllabus-v1",
+      "QB00681-syllabus-v1",
+      "QB00694-syllabus-v1"
+    ],
+    "referenceIds": [
+      "QB00325",
+      "QB00339",
+      "QB00350",
+      "QB00409"
+    ]
+  },
+  {
+    "id": "syllabus-08-05",
+    "code": "08-05",
+    "name": "整数的拆分和Ferrers图像",
+    "section": "母函数与递推关系",
+    "prerequisites": [
+      "syllabus-08-01"
+    ],
+    "questionIds": [],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-08-06",
+    "code": "08-06",
+    "name": "指数型母函数",
+    "section": "母函数与递推关系",
+    "prerequisites": [
+      "syllabus-08-01"
+    ],
+    "questionIds": [
+      "QB00455-syllabus-v1",
+      "QB00457-syllabus-v1",
+      "QB00458-syllabus-v1",
+      "QB00459-syllabus-v1",
+      "QB00460-syllabus-v1",
+      "QB00591-syllabus-v1",
+      "QB00602-syllabus-v1",
+      "QB00614-syllabus-v1",
+      "QB00615-syllabus-v1",
+      "QB00645-syllabus-v1",
+      "QB00672-syllabus-v1",
+      "QB00703-syllabus-v1",
+      "QB00735-syllabus-v1"
+    ],
+    "referenceIds": [
+      "QB00302",
+      "QB00361",
+      "QB00395"
+    ]
+  },
+  {
+    "id": "syllabus-08-07",
+    "code": "08-07",
+    "name": "母函数和递推关系应用举例",
+    "section": "母函数与递推关系",
+    "prerequisites": [
+      "syllabus-08-01",
+      "syllabus-08-02"
+    ],
+    "questionIds": [],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-08-08",
+    "code": "08-08",
+    "name": "错排问题",
+    "section": "母函数与递推关系",
+    "prerequisites": [
+      "syllabus-07-02"
+    ],
+    "questionIds": [
+      "QB00472-syllabus-v1",
+      "QB00473-syllabus-v1",
+      "QB00565-syllabus-v1",
+      "QB00590-syllabus-v1",
+      "QB00664-syllabus-v1"
+    ],
+    "referenceIds": [
+      "QB00322",
+      "QB00360"
+    ]
+  },
+  {
+    "id": "syllabus-08-09",
+    "code": "08-09",
+    "name": "Stirling数",
+    "section": "母函数与递推关系",
+    "prerequisites": [
+      "syllabus-07-02"
+    ],
+    "questionIds": [
+      "QB00303",
+      "QB00374",
+      "QB00438-syllabus-v1",
+      "QB00442-syllabus-v1",
+      "QB00607-syllabus-v1",
+      "QB00616-syllabus-v1",
+      "QB00646-syllabus-v1",
+      "QB00715-syllabus-v1"
+    ],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-08-10",
+    "code": "08-10",
+    "name": "Catalan数",
+    "section": "母函数与递推关系",
+    "prerequisites": [
+      "syllabus-07-07"
+    ],
+    "questionIds": [],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-09-01",
+    "code": "09-01",
+    "name": "容斥原理",
+    "section": "容斥原理和鸽巢原理",
+    "prerequisites": [
+      "syllabus-03-02"
+    ],
+    "questionIds": [
+      "QB00173-syllabus-v1",
+      "QB00372-r2",
+      "QB00468-syllabus-v1",
+      "QB00470-syllabus-v1",
+      "QB00605-syllabus-v1",
+      "QB00713-syllabus-v1",
+      "QB00926",
+      "QB00943"
+    ],
+    "referenceIds": [
+      "QB00373"
+    ]
+  },
+  {
+    "id": "syllabus-09-02",
+    "code": "09-02",
+    "name": "棋盘多项式与有限制排列",
+    "section": "容斥原理和鸽巢原理",
+    "prerequisites": [
+      "syllabus-09-01",
+      "syllabus-07-02"
+    ],
+    "questionIds": [
+      "QB00315-r2",
+      "QB00408-r2",
+      "QB00467-syllabus-v1-r2",
+      "QB00469-syllabus-v1",
+      "QB00471-syllabus-v1-r2",
+      "QB00474-syllabus-v1",
+      "QB00598-syllabus-v1-r2",
+      "QB00606-syllabus-v1",
+      "QB00714-syllabus-v1",
+      "QB00749-syllabus-v1-r2"
+    ],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-09-03",
+    "code": "09-03",
+    "name": "一般公式",
+    "section": "容斥原理和鸽巢原理",
+    "prerequisites": [
+      "syllabus-09-01"
+    ],
+    "questionIds": [],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-09-04",
+    "code": "09-04",
+    "name": "二项式反演与Mobius反演",
+    "section": "容斥原理和鸽巢原理",
+    "prerequisites": [
+      "syllabus-07-07",
+      "syllabus-09-01"
+    ],
+    "questionIds": [],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-09-05",
+    "code": "09-05",
+    "name": "鸽巢原理",
+    "section": "容斥原理和鸽巢原理",
+    "prerequisites": [
+      "syllabus-07-01"
+    ],
+    "questionIds": [
+      "QB00318-syllabus-v1-r2",
+      "QB00362-syllabus-v1-coach-v1-r2",
+      "QB00397-syllabus-v1",
+      "QB00476-syllabus-v1",
+      "QB00477-syllabus-v1",
+      "QB00478-syllabus-v1",
+      "QB00479-syllabus-v1",
+      "QB00480-syllabus-v1",
+      "QB00623-syllabus-v1",
+      "QB00627-syllabus-v1",
+      "QB00633-syllabus-v1",
+      "QB00661-syllabus-v1",
+      "QB00704-syllabus-v1",
+      "QB00737-syllabus-v1"
+    ],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-09-06",
+    "code": "09-06",
+    "name": "Ramsey问题和Ramsey数",
+    "section": "容斥原理和鸽巢原理",
+    "prerequisites": [
+      "syllabus-04-01",
+      "syllabus-09-05"
+    ],
+    "questionIds": [],
+    "referenceIds": [
+      "QB00932"
+    ]
+  },
+  {
+    "id": "syllabus-10-01",
+    "code": "10-01",
+    "name": "Burnside引理",
+    "section": "Polya 定理",
+    "prerequisites": [
+      "syllabus-06-05",
+      "syllabus-07-01"
+    ],
+    "questionIds": [],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-10-02",
+    "code": "10-02",
+    "name": "Polya定理",
+    "section": "Polya 定理",
+    "prerequisites": [
+      "syllabus-10-01"
+    ],
+    "questionIds": [],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-10-03",
+    "code": "10-03",
+    "name": "母函数型的Polya定理",
+    "section": "Polya 定理",
+    "prerequisites": [
+      "syllabus-10-02",
+      "syllabus-08-01"
+    ],
+    "questionIds": [],
+    "referenceIds": []
+  },
+  {
+    "id": "syllabus-10-04",
+    "code": "10-04",
+    "name": "图的计数",
+    "section": "Polya 定理",
+    "prerequisites": [
+      "syllabus-10-02",
+      "syllabus-04-01"
+    ],
+    "questionIds": [],
+    "referenceIds": []
+  }
+]

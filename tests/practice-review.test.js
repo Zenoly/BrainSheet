@@ -15,7 +15,7 @@ test('复核版题量、题族、考纲和优先试练范围一致，参考题�
   assert.equal(ids.size,666)
   assert.equal(refs.length,68)
   assert.ok(refs.every(x=>x.answer.mode==='reference'&&x.answer.value&&x.answer.explanation&&!x.trial))
-  assert.equal(count(items,x=>x.trial),293)
+  assert.equal(count(items,x=>x.trial),241)
   assert.equal(count(items,x=>x.trial&&x.type==='判断推理'),0)
   assert.equal(count(families,f=>f.kind==='相同任务'),27)
   assert.equal(count(families,f=>f.kind==='变式'),72)
@@ -29,7 +29,8 @@ test('复核版题量、题族、考纲和优先试练范围一致，参考题�
     assert.equal(count(items,x=>matches(x)&&x.trial),c.trial)
   }
   for (const x of items) {
-    if (x.reviewedId) assert.equal(x.id,x.reviewedId+'-r2')
+    if (x.previousId) assert.equal(x.id,x.previousId+'-r3')
+    if (x.reviewedId) assert.equal(x.previousId || x.id,x.reviewedId+'-r2')
     assert.equal(new Set(x.hints.map(h=>h.text)).size,4)
     if (x.answer.mode==='integers') assert.notEqual(x.hints[2].text,x.feedback.fallback,x.id)
   }

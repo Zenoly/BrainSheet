@@ -7,7 +7,7 @@ import { AI_PROXY_ROUTES, AI_PROXY_TARGETS } from '#app/ai/proxy'
 import { buildPage } from './build.mjs'
 import { read, root } from './data.mjs'
 import { openProgress } from './progress.mjs'
-import { questionView } from '#app/core/practice'
+import { practiceState } from '#app/core/practice'
 
 const defaultFile = fileURLToPath(new URL('local/brainsheet.db',root))
 const AI_PROXY_BODY_LIMIT = 1024 * 1024
@@ -151,7 +151,7 @@ export function createAppServer({
 } = {}) {
   const practice = JSON.parse(read('data/practice.json'))
   const bank = new Map(practice.map(q => [q.id,q]))
-  const items = practice.map(questionView)
+  const paths = new Map(JSON.parse(read('data/training-paths.json')).map(p => [p.id,p]))
   const store = openProgress(filename)
   const server = createServer(async (req,res) => {
     const path = req.url.split('?')[0]
@@ -177,12 +177,12 @@ export function createAppServer({
           if (!isSameOrigin(req)) throw new ProgressError(403,'仅允许同源请求')
           if (path === '/api/practice') {
             if (req.method !== 'GET') throw new ProgressError(405,'请求方法无效')
-            return json(res,200,{items,records:store.practiceAll(bank)})
+            return json(res,200,practiceState(practice,paths,store.practiceAll(bank),now()))
           }
           const q = bank.get(path.slice('/api/practice/'.length))
           if (!q) throw new ProgressError(404,'题目不存在')
           if (req.method !== 'PUT') throw new ProgressError(405,'请求方法无效')
-          return json(res,200,store.practiceSave(q,await readBody(req),now))
+          return json(res,200,store.practiceSave(q,await readBody(req),now,paths.get(q.pathId)))
         }
         const id = path.match(/^\/api\/progress\/([a-z][a-z0-9-]*)$/)?.[1]
         if (!id && path !== '/api/progress') throw new ProgressError(404,'接口不存在')

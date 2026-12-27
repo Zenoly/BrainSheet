@@ -14,9 +14,11 @@
     "topicIds": [
       "existential",
       "universal",
-      "quantifier-negation"
+      "quantifier-negation",
+      "syllabus-02-02"
     ],
-    "revision": "review-v2"
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-02-02"
   },
   {
     "id": "QB00297",
@@ -30,8 +32,11 @@
     "syllabusId": "08-02",
     "syllabusTitle": "递推关系",
     "module": "母函数与递推",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-08-02"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-08-02"
   },
   {
     "id": "QB00298",
@@ -46,9 +51,11 @@
     "syllabusTitle": "平面图与极大平面图",
     "module": "树与平面图",
     "topicIds": [
-      "euler-formula"
+      "euler-formula",
+      "syllabus-05-05"
     ],
-    "revision": "review-v2"
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-05-05"
   },
   {
     "id": "QB00302",
@@ -62,8 +69,11 @@
     "syllabusId": "08-06",
     "syllabusTitle": "指数型母函数",
     "module": "母函数与递推",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-08-06"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-08-06"
   },
   {
     "id": "QB00304",
@@ -78,9 +88,11 @@
     "syllabusTitle": "等价关系和划分，偏序关系与哈斯图",
     "module": "集合与关系",
     "topicIds": [
-      "equivalence"
+      "equivalence",
+      "syllabus-03-06"
     ],
-    "revision": "review-v2"
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-03-06"
   },
   {
     "id": "QB00308",
@@ -95,9 +107,11 @@
     "syllabusTitle": "集合的概念、性质和基本运算，集合间的关系和特殊集合",
     "module": "集合与关系",
     "topicIds": [
-      "powerset"
+      "powerset",
+      "syllabus-03-01"
     ],
-    "revision": "review-v2"
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-03-01"
   },
   {
     "id": "QB00311",
@@ -111,8 +125,11 @@
     "syllabusId": "04-01",
     "syllabusTitle": "图的基本概念与性质",
     "module": "图论基础",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-04-01"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-04-01"
   },
   {
     "id": "QB00314",
@@ -126,8 +143,11 @@
     "syllabusId": "01-04",
     "syllabusTitle": "命题公式与真值表的关系、联结词的完备集",
     "module": "命题逻辑",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-01-04"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-01-04"
   },
   {
     "id": "QB00321",
@@ -141,8 +161,11 @@
     "syllabusId": "08-01",
     "syllabusTitle": "母函数",
     "module": "母函数与递推",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-08-01"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-08-01"
   },
   {
     "id": "QB00322",
@@ -156,8 +179,11 @@
     "syllabusId": "08-08",
     "syllabusTitle": "错排问题",
     "module": "母函数与递推",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-08-08"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-08-08"
   },
   {
     "id": "QB00323",
@@ -172,9 +198,11 @@
     "syllabusTitle": "平面图与极大平面图",
     "module": "树与平面图",
     "topicIds": [
-      "euler-formula"
+      "euler-formula",
+      "syllabus-05-05"
     ],
-    "revision": "review-v2"
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-05-05"
   },
   {
     "id": "QB00325",
@@ -188,8 +216,11 @@
     "syllabusId": "08-04",
     "syllabusTitle": "线性常系数递推关系",
     "module": "母函数与递推",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-08-04"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-08-04"
   },
   {
     "id": "QB00326",
@@ -204,9 +235,11 @@
     "syllabusTitle": "任意集合上的函数定义与性质、特殊函数，满射、单射与双射",
     "module": "集合与关系",
     "topicIds": [
-      "injection"
+      "injection",
+      "syllabus-03-07"
     ],
-    "revision": "review-v2"
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-03-07"
   },
   {
     "id": "QB00327",
@@ -220,8 +253,11 @@
     "syllabusId": "03-06",
     "syllabusTitle": "等价关系和划分，偏序关系与哈斯图",
     "module": "集合与关系",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-03-06"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-03-06"
   },
   {
     "id": "QB00328",
@@ -235,12 +271,16 @@
     "syllabusId": "03-06",
     "syllabusTitle": "等价关系和划分,偏序关系与哈斯图",
     "module": "集合与关系",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-03-06"
+    ],
+    "revision": "review-v3",
+    "knowledgeId": "syllabus-03-06",
+    "figure": "figures/QB00328.svg"
   },
   {
     "id": "QB00331",
-    "stem": "集合A 的任一元素的元素都是A 的元素。",
+    "stem": "请只用成员关系符号、集合常量 A、变量、量词和逻辑联结词表示下列陈述。集合A 的任一元素的元素都是A 的元素。",
     "options": [],
     "answer": {
       "value": "∀x(x∈A → ∀y(y∈x → y∈A))",
@@ -250,8 +290,11 @@
     "syllabusId": "02-02",
     "syllabusTitle": "复杂自然语句的形式化",
     "module": "谓词逻辑",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-02-02"
+    ],
+    "revision": "review-v3",
+    "knowledgeId": "syllabus-02-02"
   },
   {
     "id": "QB00332",
@@ -265,8 +308,11 @@
     "syllabusId": "02-02",
     "syllabusTitle": "复杂自然语句的形式化",
     "module": "谓词逻辑",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-02-02"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-02-02"
   },
   {
     "id": "QB00333",
@@ -280,8 +326,11 @@
     "syllabusId": "03-01",
     "syllabusTitle": "集合的概念、性质和基本运算，集合间的关系和特殊集合",
     "module": "集合与关系",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-03-01"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-03-01"
   },
   {
     "id": "QB00334",
@@ -296,8 +345,13 @@
     "syllabusTitle": "集合论公理系统，无穷公理和自然数集合",
     "module": "集合与关系",
     "editorNote": "原页后两项为下标 N_N、R_R，未见记法定义。函数集是改编约定，原意待核。",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-03-03"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-03-03",
+    "origin": "adapted",
+    "sourceNote": "原卷含义待核实，仅按所列改编条件自查。"
   },
   {
     "id": "QB00335",
@@ -311,8 +365,11 @@
     "syllabusId": "08-01",
     "syllabusTitle": "母函数",
     "module": "母函数与递推",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-08-01"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-08-01"
   },
   {
     "id": "QB00336",
@@ -326,8 +383,11 @@
     "syllabusId": "05-06",
     "syllabusTitle": "对偶图",
     "module": "树与平面图",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-05-06"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-05-06"
   },
   {
     "id": "QB00339",
@@ -341,8 +401,11 @@
     "syllabusId": "08-04",
     "syllabusTitle": "线性常系数递推关系",
     "module": "母函数与递推",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-08-04"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-08-04"
   },
   {
     "id": "QB00342",
@@ -356,8 +419,11 @@
     "syllabusId": "02-02",
     "syllabusTitle": "复杂自然语句的形式化",
     "module": "谓词逻辑",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-02-02"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-02-02"
   },
   {
     "id": "QB00343",
@@ -372,8 +438,11 @@
     "syllabusTitle": "复杂自然语句的形式化",
     "module": "谓词逻辑",
     "editorNote": "原页“未必不是”按存在断言改写。",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-02-02"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-02-02"
   },
   {
     "id": "QB00345",
@@ -388,8 +457,11 @@
     "syllabusTitle": "关系的逆、合成,关系的基本性质,关系的闭包",
     "module": "集合与关系",
     "editorNote": "首空确认是平方。原页未明示执行顺序，若先走 R₂ 再走 R₁，第二空为 {(a,c),(d,c)}。",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-03-05"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-03-05"
   },
   {
     "id": "QB00347",
@@ -404,9 +476,11 @@
     "syllabusTitle": "色数与色多项式",
     "module": "树与平面图",
     "topicIds": [
-      "bipartite"
+      "bipartite",
+      "syllabus-05-07"
     ],
-    "revision": "review-v2"
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-05-07"
   },
   {
     "id": "QB00348",
@@ -421,8 +495,11 @@
     "syllabusTitle": "树的定义及等价条件",
     "module": "树与平面图",
     "editorNote": "原页写成顶点求和。依据“平均度”定义改为度数求和。",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-05-01"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-05-01"
   },
   {
     "id": "QB00349",
@@ -438,9 +515,11 @@
     "module": "集合与关系",
     "topicIds": [
       "partial-order",
-      "equivalence"
+      "equivalence",
+      "syllabus-03-06"
     ],
-    "revision": "review-v2"
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-03-06"
   },
   {
     "id": "QB00350",
@@ -454,8 +533,11 @@
     "syllabusId": "08-04",
     "syllabusTitle": "线性常系数递推关系",
     "module": "母函数与递推",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-08-04"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-08-04"
   },
   {
     "id": "QB00351",
@@ -469,8 +551,11 @@
     "syllabusId": "02-01",
     "syllabusTitle": "谓词、量词的基本概念及表示法",
     "module": "谓词逻辑",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-02-01"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-02-01"
   },
   {
     "id": "QB00352",
@@ -484,8 +569,11 @@
     "syllabusId": "01-05",
     "syllabusTitle": "析取范式、合取范式、主析取范式和主合取范式",
     "module": "命题逻辑",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-01-05"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-01-05"
   },
   {
     "id": "QB00357",
@@ -499,8 +587,11 @@
     "syllabusId": "08-01",
     "syllabusTitle": "母函数",
     "module": "母函数与递推",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-08-01"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-08-01"
   },
   {
     "id": "QB00358",
@@ -514,8 +605,11 @@
     "syllabusId": "01-04",
     "syllabusTitle": "命题公式与真值表的关系、联结词的完备集",
     "module": "命题逻辑",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-01-04"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-01-04"
   },
   {
     "id": "QB00359",
@@ -529,8 +623,11 @@
     "syllabusId": "07-07",
     "syllabusTitle": "若干等式及其组合意义",
     "module": "排列组合",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-07-07"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-07-07"
   },
   {
     "id": "QB00360",
@@ -545,8 +642,11 @@
     "syllabusTitle": "错排问题",
     "module": "母函数与递推",
     "editorNote": "原页未明示等可能，按均匀随机排列改编。",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-08-08"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-08-08"
   },
   {
     "id": "QB00361",
@@ -560,8 +660,11 @@
     "syllabusId": "08-06",
     "syllabusTitle": "指数型母函数",
     "module": "母函数与递推",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-08-06"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-08-06"
   },
   {
     "id": "QB00368",
@@ -576,9 +679,11 @@
     "syllabusTitle": "色数与色多项式",
     "module": "树与平面图",
     "topicIds": [
-      "bipartite"
+      "bipartite",
+      "syllabus-05-07"
     ],
-    "revision": "review-v2"
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-05-07"
   },
   {
     "id": "QB00369",
@@ -592,8 +697,11 @@
     "syllabusId": "08-01",
     "syllabusTitle": "母函数",
     "module": "母函数与递推",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-08-01"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-08-01"
   },
   {
     "id": "QB00373",
@@ -608,8 +716,11 @@
     "syllabusTitle": "容斥原理",
     "module": "容斥与计数",
     "editorNote": "原页未限定每人次数。这里补入每天一人且每人一天。若允许重复、允许缺勤，则前三天各有5种选择，后三天各有6种，共5³×6³=27000。",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-09-01"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-09-01"
   },
   {
     "id": "QB00375",
@@ -625,13 +736,15 @@
     "module": "集合与关系",
     "topicIds": [
       "equivalence",
-      "partial-order"
+      "partial-order",
+      "syllabus-03-06"
     ],
-    "revision": "review-v2"
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-03-06"
   },
   {
     "id": "QB00376",
-    "stem": "任意一个自然数，有且只有一个后继（论域为一切自然数）。",
+    "stem": "请用一阶逻辑公式表示下列陈述，令 S(x,y) 表示 y 是 x 的后继。任意一个自然数，有且只有一个后继（论域为一切自然数）。",
     "options": [],
     "answer": {
       "value": "∀x∃y(S(x,y)∧∀z(S(x,z)→z=y))",
@@ -641,8 +754,11 @@
     "syllabusId": "02-02",
     "syllabusTitle": "复杂自然语句的形式化",
     "module": "谓词逻辑",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-02-02"
+    ],
+    "revision": "review-v3",
+    "knowledgeId": "syllabus-02-02"
   },
   {
     "id": "QB00377",
@@ -657,8 +773,11 @@
     "syllabusTitle": "命题逻辑的推理规则与推理演算，归结推理证明方法",
     "module": "命题逻辑",
     "editorNote": "原页两个否定号均存在。前提不相容，可推出任何公式，原填空无唯一答案，改问相容性。",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-01-06"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-01-06"
   },
   {
     "id": "QB00378",
@@ -672,8 +791,11 @@
     "syllabusId": "03-07",
     "syllabusTitle": "任意集合上的函数定义与性质、特殊函数,满射、单射与双射",
     "module": "集合与关系",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-03-07"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-03-07"
   },
   {
     "id": "QB00381",
@@ -688,9 +810,11 @@
     "syllabusTitle": "平面图与极大平面图",
     "module": "树与平面图",
     "topicIds": [
-      "euler-formula"
+      "euler-formula",
+      "syllabus-05-05"
     ],
-    "revision": "review-v2"
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-05-05"
   },
   {
     "id": "QB00383",
@@ -704,12 +828,16 @@
     "syllabusId": "03-06",
     "syllabusTitle": "等价关系和划分,偏序关系与哈斯图",
     "module": "集合与关系",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-03-06"
+    ],
+    "revision": "review-v3",
+    "knowledgeId": "syllabus-03-06",
+    "figure": "figures/QB00383.svg"
   },
   {
     "id": "QB00388",
-    "stem": "自然数不是奇数就是偶数，且奇数不能被2 整除。",
+    "stem": "请用一阶逻辑公式表示下列陈述，并说明所用的谓词。自然数不是奇数就是偶数，且奇数不能被2 整除。",
     "options": [],
     "answer": {
       "value": "∀x((O(x)∨E(x))∧¬(O(x)∧E(x))∧(O(x)→¬D(x)))",
@@ -719,8 +847,11 @@
     "syllabusId": "02-02",
     "syllabusTitle": "复杂自然语句的形式化",
     "module": "谓词逻辑",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-02-02"
+    ],
+    "revision": "review-v3",
+    "knowledgeId": "syllabus-02-02"
   },
   {
     "id": "QB00389",
@@ -734,8 +865,11 @@
     "syllabusId": "03-07",
     "syllabusTitle": "任意集合上的函数定义与性质、特殊函数,满射、单射与双射",
     "module": "集合与关系",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-03-07"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-03-07"
   },
   {
     "id": "QB00395",
@@ -749,8 +883,11 @@
     "syllabusId": "08-06",
     "syllabusTitle": "指数型母函数",
     "module": "母函数与递推",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-08-06"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-08-06"
   },
   {
     "id": "QB00398",
@@ -764,8 +901,11 @@
     "syllabusId": "02-02",
     "syllabusTitle": "复杂自然语句的形式化",
     "module": "谓词逻辑",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-02-02"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-02-02"
   },
   {
     "id": "QB00406",
@@ -780,8 +920,11 @@
     "syllabusTitle": "等价关系和划分，偏序关系与哈斯图",
     "module": "集合与关系",
     "editorNote": "2024年整理卷第3页与2024年度摘录第2页均为八空。链长按元素数计。",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-03-06"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-03-06"
   },
   {
     "id": "QB00409",
@@ -795,8 +938,11 @@
     "syllabusId": "08-04",
     "syllabusTitle": "线性常系数递推关系",
     "module": "母函数与递推",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-08-04"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-08-04"
   },
   {
     "id": "QB00412",
@@ -810,8 +956,11 @@
     "syllabusId": "02-02",
     "syllabusTitle": "复杂自然语句的形式化",
     "module": "谓词逻辑",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-02-02"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-02-02"
   },
   {
     "id": "QB00416",
@@ -825,8 +974,11 @@
     "syllabusId": "08-01",
     "syllabusTitle": "母函数",
     "module": "母函数与递推",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-08-01"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-08-01"
   },
   {
     "id": "QB00417",
@@ -840,8 +992,11 @@
     "syllabusId": "07-07",
     "syllabusTitle": "若干等式及其组合意义",
     "module": "排列组合",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-07-07"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-07-07"
   },
   {
     "id": "QB00418",
@@ -856,8 +1011,13 @@
     "syllabusTitle": "排列与组合",
     "module": "排列组合",
     "editorNote": "原页写“最有一位”，按“最后一位”改编，原意待核。",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-07-02"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-07-02",
+    "origin": "adapted",
+    "sourceNote": "原卷含义待核实，仅按所列改编条件自查。"
   },
   {
     "id": "QB00421",
@@ -871,8 +1031,11 @@
     "syllabusId": "04-02",
     "syllabusTitle": "图的代数表示",
     "module": "图论基础",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-04-02"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-04-02"
   },
   {
     "id": "QB00422",
@@ -888,13 +1051,15 @@
     "module": "集合与关系",
     "topicIds": [
       "intersection",
-      "union"
+      "union",
+      "syllabus-03-01"
     ],
-    "revision": "review-v2"
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-03-01"
   },
   {
     "id": "QB00921",
-    "stem": "并非所有的有理数都是整数。（个体域为全体数；R(x)：x 是有理数，Z(x)：x 是整数）",
+    "stem": "请用给定的谓词将下列陈述表示成一阶逻辑公式。并非所有的有理数都是整数。（个体域为全体数；R(x)：x 是有理数，Z(x)：x 是整数）",
     "options": [],
     "answer": {
       "value": "∃x(R(x)∧¬Z(x))",
@@ -904,12 +1069,15 @@
     "syllabusId": "02-01",
     "syllabusTitle": "谓词、量词的基本概念及表示法",
     "module": "谓词逻辑",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-02-01"
+    ],
+    "revision": "review-v3",
+    "knowledgeId": "syllabus-02-01"
   },
   {
     "id": "QB00922",
-    "stem": "有的学生既会讲英语又会讲法语，并且有的学生不会讲英语。（个体域为全体学生；\nS(x)：x 是学生，E(x)：x 会讲英语，F(x)：x 会讲法语）",
+    "stem": "请用给定的谓词将下列陈述表示成一阶逻辑公式。有的学生既会讲英语又会讲法语，并且有的学生不会讲英语。（个体域为全体学生；\nS(x)：x 是学生，E(x)：x 会讲英语，F(x)：x 会讲法语）",
     "options": [],
     "answer": {
       "value": "∃x(E(x)∧F(x)) ∧ ∃y¬E(y)",
@@ -919,8 +1087,11 @@
     "syllabusId": "02-02",
     "syllabusTitle": "复杂自然语句的形式化",
     "module": "谓词逻辑",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-02-02"
+    ],
+    "revision": "review-v3",
+    "knowledgeId": "syllabus-02-02"
   },
   {
     "id": "QB00928",
@@ -935,9 +1106,12 @@
     "syllabusTitle": "关系的逆、合成，关系的基本性质，关系的闭包",
     "module": "集合与关系",
     "topicIds": [
-      "transitivity"
+      "transitivity",
+      "syllabus-03-05"
     ],
-    "revision": "review-v2"
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-03-05",
+    "figure": "figures/QB00928.svg"
   },
   {
     "id": "QB00929",
@@ -953,9 +1127,11 @@
     "module": "命题逻辑",
     "topicIds": [
       "implication",
-      "tautology"
+      "tautology",
+      "syllabus-01-03"
     ],
-    "revision": "review-v2"
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-01-03"
   },
   {
     "id": "QB00931",
@@ -970,9 +1146,11 @@
     "syllabusTitle": "等价关系和划分，偏序关系与哈斯图",
     "module": "集合与关系",
     "topicIds": [
-      "equivalence"
+      "equivalence",
+      "syllabus-03-06"
     ],
-    "revision": "review-v2"
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-03-06"
   },
   {
     "id": "QB00932",
@@ -986,12 +1164,15 @@
     "syllabusId": "09-06",
     "syllabusTitle": "Ｒａｍｓｅｙ问题和Ｒａｍｓｅｙ数",
     "module": "容斥与计数",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-09-06"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-09-06"
   },
   {
     "id": "QB00933",
-    "stem": "每个计算机专业学生都学习离散数学，并且有的学习离散数学的学生不学习编译原理；\n同时并非所有学生都学习离散数学。（个体域为全体学生；C(x)：x 是计算机专业学生，\nD(x)：x 学习离散数学，P(x)：x 学习编译原理）",
+    "stem": "请用给定的谓词将下列陈述表示成一阶逻辑公式。每个计算机专业学生都学习离散数学，并且有的学习离散数学的学生不学习编译原理；\n同时并非所有学生都学习离散数学。（个体域为全体学生；C(x)：x 是计算机专业学生，\nD(x)：x 学习离散数学，P(x)：x 学习编译原理）",
     "options": [],
     "answer": {
       "value": "∀x(C(x)→D(x)) ∧ ∃x(D(x)∧¬P(x)) ∧ ¬∀xD(x)",
@@ -1003,9 +1184,11 @@
     "module": "谓词逻辑",
     "topicIds": [
       "existential",
-      "universal"
+      "universal",
+      "syllabus-02-02"
     ],
-    "revision": "review-v2"
+    "revision": "review-v3",
+    "knowledgeId": "syllabus-02-02"
   },
   {
     "id": "QB00946",
@@ -1023,9 +1206,11 @@
       "reflexivity",
       "symmetry",
       "equivalence",
-      "partial-order"
+      "partial-order",
+      "syllabus-03-05"
     ],
-    "revision": "review-v2"
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-03-05"
   },
   {
     "id": "QB00947",
@@ -1039,8 +1224,11 @@
     "syllabusId": "01-05",
     "syllabusTitle": "析取范式、合取范式、主析取范式和主合取范式",
     "module": "命题逻辑",
-    "topicIds": [],
-    "revision": "review-v2"
+    "topicIds": [
+      "syllabus-01-05"
+    ],
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-01-05"
   },
   {
     "id": "QB00948",
@@ -1056,9 +1244,11 @@
     "module": "集合与关系",
     "topicIds": [
       "intersection",
-      "union"
+      "union",
+      "syllabus-03-01"
     ],
-    "revision": "review-v2"
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-03-01"
   },
   {
     "id": "QB00949",
@@ -1073,8 +1263,10 @@
     "syllabusTitle": "平面图与极大平面图",
     "module": "树与平面图",
     "topicIds": [
-      "euler-formula"
+      "euler-formula",
+      "syllabus-05-05"
     ],
-    "revision": "review-v2"
+    "revision": "review-v2",
+    "knowledgeId": "syllabus-05-05"
   }
 ]
