@@ -1,15 +1,11 @@
 import { createCatalog } from '#app/content/catalog'
 import { loadSaved, persist, loadRecite, persistRecite } from '#app/core/storage'
 import { createBoard } from '#app/core/board'
-import { createProgress } from '#app/core/progress'
-import { createCoach } from '#app/core/coach'
-import { recommend } from '#app/core/priority'
-import { paintCoach } from '#app/components/coach'
+import { mountPractice } from '#app/components/practice'
 import { pendingPanel } from '#app/components/recommendations'
 import { chapterProgress, chapterProgressGuide } from '#app/components/profile'
 import { createRecite } from '#app/core/recite'
 import { answer } from '#app/ai/answer'
-import { grade, getHint, createProfileBuilder } from '#app/ai/coach'
 import { icon } from '#app/components/icons'
 import { showDialog } from '#app/components/dialog'
 import { get, render, paintNav, paintGrid, paintPair, paintSaved, paintStudy, clock, notify } from '#app/components/dashboard'
@@ -20,6 +16,9 @@ import { createAgent } from '#app/ai/agent'
 import { createLightExplainer } from '#app/ai/light'
 import { buildTopicContext } from '#app/ai/topic-context'
 import { createAiController } from '#app/core/ai-controller'
+import { createAccountController } from '#app/core/account-controller'
+import { createSubjectController } from '#app/core/subject-controller'
+import { createSubjectModel } from '#app/core/subjects'
 import { DEFAULT_SKILL_CDN, DEFAULT_SKILL_TTL_MS } from '#app/ai/config'
 
 function embeddedJson(id) {
@@ -42,29 +41,15 @@ export function mount(data, services = {}) {
   const reciteInside = get('recite-inside')
   const ask = (id,q) => answer(db,id,q)
 
-  // D 的画像未注入时，只声明训练点尚未测试，不推算任何掌握度。
-  function untestedProfile() {
-    const rows = []
-    for (const question of db.exercises) {
-      if (rows.some(row => row.topicId === question.topicId)) continue
-      rows.push({ topicId:question.topicId, score:null, maxHint:0, due:null,
-        initial:null, variant:null, retest:null })
-    }
-    return { initialComplete:false, allCorrect:false, rows }
-  }
-
-  let coachState = null
+  let overview = { rows:[], items:[] }
+  let progressData = { questions:[], records:{} }
   let expanded = false
   let progressExpanded = false
-  function currentProfile() {
-    return coachState?.profile ?? untestedProfile()
-  }
   function paintPending() {
     const panel = get('recommend')
-    const profile = currentProfile()
     const profilePanel = get('profile')
     const progressHeight = profilePanel.querySelector('.profile-chart')?.getBoundingClientRect().height
-    profilePanel.innerHTML = chapterProgress(db,profile,progressExpanded ? 9 : 3)
+    profilePanel.innerHTML = chapterProgress(progressData,progressExpanded ? 9 : 3)
     profilePanel.classList.toggle('expanded',progressExpanded)
     if (progressExpanded && progressHeight !== undefined) {
       profilePanel.querySelector('.profile-chart').style.height = progressHeight + 'px'
@@ -72,16 +57,17 @@ export function mount(data, services = {}) {
     const progressToggle = get('profile-toggle')
     progressToggle.textContent = progressExpanded ? '收起' : '查看全部 9 章'
     progressToggle.setAttribute('aria-expanded',progressExpanded)
-    get('progress-guide').innerHTML = chapterProgressGuide(db,profile)
-    const result = coachState?.recommendations ?? recommend(profile,db.frequency,Date.now())
+    get('progress-guide').innerHTML = chapterProgressGuide()
     const listHeight = panel.querySelector('.recommend-list')?.getBoundingClientRect().height
-    panel.innerHTML = pendingPanel(db,result,profile,expanded ? db.topics.length : 3)
+    const extra = db.syllabusCards.filter(t => overview.items.some(i => i.topicId === t.id && (i.stage !== 'practice' || i.weak)))
+    const topics = [...db.topics,...extra]
+    panel.innerHTML = pendingPanel({...db,topics},overview,overview,expanded ? topics.length : 3)
     panel.classList.toggle('expanded',expanded)
     if (expanded && listHeight !== undefined) {
       panel.querySelector('.recommend-list').style.height = listHeight + 'px'
     }
     const toggle = get('recommend-toggle')
-    toggle.textContent = expanded ? '收起' : '查看全部 ' + db.topics.length + ' 项'
+    toggle.textContent = expanded ? '收起' : '查看全部 ' + topics.length + ' 项'
     toggle.setAttribute('aria-expanded',expanded)
   }
   get('recommend-toggle').onclick = () => {
@@ -92,13 +78,13 @@ export function mount(data, services = {}) {
     progressExpanded = !progressExpanded
     paintPending()
   }
-  const paint = state => {
-    coachState = state
-    paintCoach(state)
+  const practice = mountPractice(get('practice'),embeddedJson('practice-data'),db,(next,total,detail) => {
+    overview = next
+    if (detail) progressData = detail
+    const count = get('coach-count')
+    count.hidden = !total.count
+    count.textContent = total.count+'/'+total.size
     if (!get('dashboard').hidden) paintPending()
-  }
-  const coach = createCoach(db,createProgress(db.exercises),paint,{
-    grade, getHint, buildProfile:createProfileBuilder(db.exercises), recommend, ...services
   })
   for (const el of document.querySelectorAll('[data-icon]')) {
     el.innerHTML = icon(el.dataset.icon,20)
@@ -122,12 +108,16 @@ export function mount(data, services = {}) {
     if (!context) return null
     return lightExplainer.explain({ question, context, signal, onStart, onText })
   }
+  const account = createAccountController({ notify })
+  const subjectModel = createSubjectModel(embeddedJson('subjects'))
+  createSubjectController({ model:subjectModel, notify })
   createAiController({
     keyStore,
     skillEngine,
     agent,
     buildTopicContext: id => buildTopicContext(db, id),
-    notify
+    notify,
+    onAccountAction: action => account.handle(action)
   })
 
   let chapterScroll = 0
@@ -195,9 +185,7 @@ export function mount(data, services = {}) {
     paintNav(active ? 'coach' : state.mode)
     if (active) {
       back.lastElementChild.textContent = {board:'返回看板',pairs:'返回易混辨析',saved:'返回我的收藏'}[state.mode]
-      const target = history.state?.questionId
-      if (target && coachState?.questions.some(q => q.id === target)) coach.dispatch('question',target)
-      else coach.dispatch('open')
+      practice.open(history.state?.questionId)
     } else paintPending()
     window.scrollTo(0,active ? 0 : boardScroll)
     const focus = active ? get('coach-title') : entry
@@ -237,8 +225,9 @@ export function mount(data, services = {}) {
         history.pushState({fromBoard:true,questionId:d.value},'','#training')
         syncPage()
       }
-    } else if (d.coach) {
-      coach.dispatch(d.coach,d.value)
+    } else if (d.mode === 'recite') {
+      // 背诵是覆盖当前页面的弹窗，不能作为看板模式传入 select。
+      openRecite()
     } else if (d.mode && !training.hidden) {
       if (d.mode !== state.mode) {
         select(d.mode)
@@ -290,8 +279,6 @@ export function mount(data, services = {}) {
       try { recite.rate(d.rate) } catch (err) { notify(err.message || '请先查看知识点'); return }
       saveRecite()
       paintRecite()
-    } else if (d.mode === 'recite') {
-      openRecite()
     } else if (d.mode) select(d.mode)
     else if ('ch' in d) select(state.mode,d.ch || null)
     else if (d.summary) {
@@ -328,6 +315,9 @@ export function mount(data, services = {}) {
   }
   render(db,state)
   syncPage()
-  if (training.hidden) coach.dispatch('open')
+  if (training.hidden) {
+    paintPending()
+    practice.open()
+  }
   window.setInterval(clock,1000)
 }

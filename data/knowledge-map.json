@@ -1,0 +1,2353 @@
+{
+  "comparisons": {
+    "quantifier-negation": "否定全称只需一个反例，否定存在要排除全部见证。并非人人及格与无人及格不同。",
+    "bijection": "单射检查是否撞像，满射检查是否覆盖陪域。双射两项都满足，每个目标恰有一个原像。",
+    "hasse": "偏序关系图保留全部序偶。哈斯图省去自环和可由中间点推出的边，向上表示严格增大。",
+    "equivalence-class": "等价关系是序偶集合，等价类是与指定代表元等价的元素集合，所有不同等价类组成划分。",
+    "mst": "生成树只要求连通无圈并覆盖全图。最小生成树使总边权最小，最短路径树则保留从指定源点到各点的最短距离。",
+    "implication": "蕴含仅排除前真后假，双条件还排除前假后真。",
+    "tautology": "重言式在全部赋值下真，可满足式只要求至少一行真。矛盾式没有真行。",
+    "demorgan": "否定合取得到否定项的析取，否定析取得到否定项的合取。",
+    "powerset": "幂集的元素是原集合的子集。n 元集有 n 个元素，幂集有 2ⁿ 个元素。",
+    "product": "直积列出有次序的配对，交集寻找共有元素，交换坐标一般改变直积。",
+    "composition": "函数复合先计算内层函数的值，函数乘积则对同一输入得到的值相乘。",
+    "transitivity": "传递性要求每条两步路径已有直达边，传递闭包负责补齐所有缺失的可达对。",
+    "reflexivity": "自反要求每个点都有环，反自反要求没有任何环。不自反仅说明至少缺一个环。",
+    "handshake": "无向边计两端，度数和为边数两倍。有向弧分别给总入度与总出度各加一。",
+    "euler-formula": "连通平面图满足 n−m+f=2，有 k 个分量时右侧为1+k。两者都计外部面。",
+    "bipartite": "二部图只允许跨部边。完全二部图还要求不同部之间每对顶点都相邻。",
+    "irreflexivity": "反自反禁止一切自环，反对称只禁止不同顶点互为逆边。"
+  },
+  "questions": {
+    "QB00001-syllabus-v1-coach-v1-r2": [
+      "hamilton-cycle",
+      "syllabus-04-05"
+    ],
+    "QB00002-syllabus-v1": [
+      "hamilton-cycle",
+      "syllabus-04-05"
+    ],
+    "QB00003-syllabus-v1-coach-v1-r2": [
+      "hamilton-cycle",
+      "syllabus-04-05"
+    ],
+    "QB00004-syllabus-v1-coach-v1-r2": [
+      "syllabus-06-02"
+    ],
+    "QB00005-syllabus-v1-coach-v1-r2": [
+      "syllabus-06-02"
+    ],
+    "QB00006-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-03"
+    ],
+    "QB00007-syllabus-v1-coach-v1-r2": [
+      "demorgan",
+      "syllabus-01-03"
+    ],
+    "QB00008-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-05"
+    ],
+    "QB00009-syllabus-v1": [
+      "syllabus-01-05"
+    ],
+    "QB00010-syllabus-v1": [
+      "syllabus-01-05"
+    ],
+    "QB00011-syllabus-v1": [
+      "syllabus-01-05"
+    ],
+    "QB00012-syllabus-v1": [
+      "syllabus-01-05"
+    ],
+    "QB00013-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-05"
+    ],
+    "QB00014-syllabus-v1": [
+      "syllabus-01-05"
+    ],
+    "QB00015-coach-v1": [
+      "syllabus-01-05"
+    ],
+    "QB00016-r2": [
+      "syllabus-01-05"
+    ],
+    "QB00017-syllabus-v1": [
+      "product",
+      "syllabus-03-04"
+    ],
+    "QB00018-coach-v1-r2": [
+      "syllabus-03-01"
+    ],
+    "QB00019-syllabus-v1": [
+      "product",
+      "syllabus-03-04"
+    ],
+    "QB00020-coach-v1": [
+      "syllabus-03-05"
+    ],
+    "QB00021-syllabus-v1-coach-v1-r2": [
+      "symmetry",
+      "antisymmetry",
+      "syllabus-03-05"
+    ],
+    "QB00022-r2": [
+      "symmetry",
+      "antisymmetry",
+      "syllabus-03-05"
+    ],
+    "QB00023-r2": [
+      "transitivity",
+      "syllabus-03-05"
+    ],
+    "QB00024-syllabus-v1": [
+      "reflexivity",
+      "syllabus-03-05"
+    ],
+    "QB00025-syllabus-v1": [
+      "symmetry",
+      "syllabus-03-05"
+    ],
+    "QB00026-syllabus-v1": [
+      "transitivity",
+      "syllabus-03-05"
+    ],
+    "QB00027-coach-v1-r2": [
+      "symmetry",
+      "reflexivity",
+      "transitivity",
+      "syllabus-03-05"
+    ],
+    "QB00028-syllabus-v1-coach-v1-r2": [
+      "equivalence",
+      "syllabus-03-06"
+    ],
+    "QB00029-syllabus-v1": [
+      "equivalence",
+      "equivalence-class",
+      "syllabus-03-06"
+    ],
+    "QB00030-syllabus-v1": [
+      "equivalence",
+      "equivalence-class",
+      "syllabus-03-06"
+    ],
+    "QB00031-syllabus-v1-coach-v1-r2": [
+      "equivalence",
+      "equivalence-class",
+      "syllabus-03-06"
+    ],
+    "QB00032-syllabus-v1": [
+      "syllabus-03-01"
+    ],
+    "QB00033-syllabus-v1": [
+      "syllabus-03-01"
+    ],
+    "QB00034-syllabus-v1-r3": [
+      "powerset",
+      "syllabus-03-01"
+    ],
+    "QB00035-syllabus-v1": [
+      "union",
+      "intersection",
+      "syllabus-03-02"
+    ],
+    "QB00036-syllabus-v1-coach-v1-r2": [
+      "union",
+      "intersection",
+      "syllabus-03-01"
+    ],
+    "QB00037-syllabus-v1": [
+      "syllabus-06-06"
+    ],
+    "QB00038-syllabus-v1": [
+      "syllabus-06-06"
+    ],
+    "QB00039-syllabus-v1": [
+      "syllabus-06-06"
+    ],
+    "QB00040-syllabus-v1-coach-v1-r2": [
+      "syllabus-06-06"
+    ],
+    "QB00041-syllabus-v1-coach-v1-r2": [
+      "syllabus-06-06"
+    ],
+    "QB00042-syllabus-v1": [
+      "syllabus-06-06"
+    ],
+    "QB00043-syllabus-v1": [
+      "equivalence",
+      "equivalence-class",
+      "syllabus-03-06"
+    ],
+    "QB00044-syllabus-v1": [
+      "equivalence",
+      "equivalence-class",
+      "syllabus-03-06"
+    ],
+    "QB00045-syllabus-v1-coach-v1-r2": [
+      "partial-order",
+      "syllabus-03-06"
+    ],
+    "QB00046-syllabus-v1": [
+      "partial-order",
+      "hasse",
+      "syllabus-03-06"
+    ],
+    "QB00047-syllabus-v1": [
+      "partial-order",
+      "syllabus-03-06"
+    ],
+    "QB00048-syllabus-v1": [
+      "partial-order",
+      "syllabus-03-06"
+    ],
+    "QB00049-syllabus-v1-coach-v1-r2": [
+      "partial-order",
+      "syllabus-03-06"
+    ],
+    "QB00050-syllabus-v1": [
+      "partial-order",
+      "syllabus-03-06"
+    ],
+    "QB00051-syllabus-v1-coach-v1-r2": [
+      "syllabus-05-05"
+    ],
+    "QB00052-syllabus-v1": [
+      "euler-formula",
+      "syllabus-05-06"
+    ],
+    "QB00053-syllabus-v1": [
+      "euler-formula",
+      "syllabus-05-05"
+    ],
+    "QB00055-syllabus-v1-r2": [
+      "syllabus-05-07"
+    ],
+    "QB00056-syllabus-v1-coach-v1-r2": [
+      "syllabus-06-03"
+    ],
+    "QB00057-syllabus-v1-coach-v1-r2": [
+      "syllabus-06-03"
+    ],
+    "QB00058-syllabus-v1-coach-v1-r2": [
+      "syllabus-06-03"
+    ],
+    "QB00059-syllabus-v1": [
+      "syllabus-06-01"
+    ],
+    "QB00060-syllabus-v1": [
+      "syllabus-06-03"
+    ],
+    "QB00061-syllabus-v1-coach-v1-r2": [
+      "syllabus-06-03"
+    ],
+    "QB00062-syllabus-v1": [
+      "syllabus-06-03"
+    ],
+    "QB00063-syllabus-v1": [
+      "syllabus-06-03"
+    ],
+    "QB00064-syllabus-v1-coach-v1-r2": [
+      "syllabus-06-01"
+    ],
+    "QB00065-syllabus-v1": [
+      "syllabus-06-03"
+    ],
+    "QB00066-syllabus-v1": [
+      "syllabus-06-01"
+    ],
+    "QB00067-syllabus-v1-coach-v1-r2": [
+      "syllabus-06-01"
+    ],
+    "QB00068-syllabus-v1-coach-v1-r2": [
+      "syllabus-06-01"
+    ],
+    "QB00069-syllabus-v1": [
+      "syllabus-06-01"
+    ],
+    "QB00070-syllabus-v1": [
+      "syllabus-06-01"
+    ],
+    "QB00071-syllabus-v1-coach-v1-r2": [
+      "syllabus-06-01"
+    ],
+    "QB00072-syllabus-v1-coach-v1-r2": [
+      "syllabus-06-01"
+    ],
+    "QB00073-syllabus-v1-coach-v1-r2": [
+      "union",
+      "intersection",
+      "syllabus-06-01"
+    ],
+    "QB00074-syllabus-v1-coach-v1-r2": [
+      "syllabus-06-01"
+    ],
+    "QB00075-syllabus-v1": [
+      "syllabus-06-01"
+    ],
+    "QB00076-syllabus-v1": [
+      "syllabus-06-03"
+    ],
+    "QB00077-syllabus-v1": [
+      "spanning-tree",
+      "syllabus-05-02"
+    ],
+    "QB00078-syllabus-v1": [
+      "spanning-tree",
+      "mst",
+      "syllabus-05-04"
+    ],
+    "QB00079-syllabus-v1": [
+      "syllabus-04-07"
+    ],
+    "QB00080-syllabus-v1": [
+      "tree",
+      "syllabus-05-01"
+    ],
+    "QB00081-syllabus-v1": [
+      "syllabus-04-07"
+    ],
+    "QB00082-syllabus-v1": [
+      "syllabus-04-02"
+    ],
+    "QB00083-syllabus-v1-coach-v1-r2": [
+      "euler-circuit",
+      "syllabus-04-04"
+    ],
+    "QB00084-syllabus-v1-coach-v1-r2": [
+      "euler-circuit",
+      "syllabus-04-04"
+    ],
+    "QB00085-syllabus-v1-coach-v1-r2": [
+      "hamilton-cycle",
+      "bipartite",
+      "syllabus-04-05"
+    ],
+    "QB00086-syllabus-v1": [
+      "hamilton-cycle",
+      "syllabus-04-05"
+    ],
+    "QB00087-syllabus-v1-coach-v1-r2": [
+      "hamilton-cycle",
+      "syllabus-04-05"
+    ],
+    "QB00088-syllabus-v1": [
+      "syllabus-04-07"
+    ],
+    "QB00089-syllabus-v1": [
+      "syllabus-04-08"
+    ],
+    "QB00090-syllabus-v1": [
+      "handshake",
+      "syllabus-04-02"
+    ],
+    "QB00091-syllabus-v1": [
+      "handshake",
+      "syllabus-04-02"
+    ],
+    "QB00092-syllabus-v1-coach-v1-r2-r3": [
+      "handshake",
+      "syllabus-04-01"
+    ],
+    "QB00093-syllabus-v1": [
+      "syllabus-04-01"
+    ],
+    "QB00094-syllabus-v1-coach-v1-r2": [
+      "tautology",
+      "syllabus-01-06"
+    ],
+    "QB00095-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00096-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00097-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00098-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00099-syllabus-v1-coach-v1-r2": [
+      "quantifier-negation",
+      "syllabus-02-03"
+    ],
+    "QB00100-syllabus-v1-coach-v1-r2": [
+      "syllabus-02-01"
+    ],
+    "QB00101-syllabus-v1": [
+      "universal",
+      "existential",
+      "syllabus-02-01"
+    ],
+    "QB00102-syllabus-v1": [
+      "universal",
+      "existential",
+      "syllabus-02-01"
+    ],
+    "QB00103-syllabus-v1": [
+      "syllabus-02-01"
+    ],
+    "QB00104-syllabus-v1": [
+      "existential",
+      "syllabus-02-01"
+    ],
+    "QB00105-syllabus-v1-coach-v1-r2": [
+      "universal",
+      "syllabus-02-01"
+    ],
+    "QB00106-syllabus-v1-coach-v1-r2": [
+      "universal",
+      "syllabus-02-06"
+    ],
+    "QB00107-syllabus-v1-coach-v1-r2": [
+      "universal",
+      "syllabus-02-06"
+    ],
+    "QB00108-syllabus-v1": [
+      "syllabus-06-04"
+    ],
+    "QB00109-syllabus-v1-coach-v1-r2": [
+      "syllabus-06-04"
+    ],
+    "QB00110-syllabus-v1-coach-v1-r2": [
+      "syllabus-06-03"
+    ],
+    "QB00111-syllabus-v1-coach-v1-r2": [
+      "syllabus-06-03"
+    ],
+    "QB00112-syllabus-v1": [
+      "syllabus-04-06"
+    ],
+    "QB00113-syllabus-v1-coach-v1-r2": [
+      "syllabus-04-06"
+    ],
+    "QB00114-syllabus-v1": [
+      "syllabus-04-06"
+    ],
+    "QB00115-syllabus-v1": [
+      "syllabus-04-06"
+    ],
+    "QB00116-syllabus-v1": [
+      "syllabus-01-05"
+    ],
+    "QB00117-syllabus-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00118-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00119-syllabus-v1-coach-v1-r2": [
+      "universal",
+      "existential",
+      "syllabus-02-06"
+    ],
+    "QB00120-syllabus-v1": [
+      "syllabus-03-02"
+    ],
+    "QB00121-syllabus-v1": [
+      "tree",
+      "syllabus-05-01"
+    ],
+    "QB00122-syllabus-v1": [
+      "tree",
+      "syllabus-05-01"
+    ],
+    "QB00124-syllabus-v1": [
+      "tree",
+      "syllabus-05-01"
+    ],
+    "QB00125-syllabus-v1-coach-v1-r2": [
+      "syllabus-06-03"
+    ],
+    "QB00126-syllabus-v1": [
+      "syllabus-06-02"
+    ],
+    "QB00127-syllabus-v1": [
+      "syllabus-06-06"
+    ],
+    "QB00128-syllabus-v1": [
+      "syllabus-06-04"
+    ],
+    "QB00129-syllabus-v1": [
+      "syllabus-03-02"
+    ],
+    "QB00130-syllabus-v1": [
+      "syllabus-03-02"
+    ],
+    "QB00131-syllabus-v1-coach-v1-r2": [
+      "implication",
+      "syllabus-01-01"
+    ],
+    "QB00132-syllabus-v1-r2": [
+      "syllabus-01-01"
+    ],
+    "QB00133-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-02"
+    ],
+    "QB00134-syllabus-v1": [
+      "syllabus-01-01"
+    ],
+    "QB00135-syllabus-v1": [
+      "syllabus-01-02"
+    ],
+    "QB00136-syllabus-v1-coach-v1-r2": [
+      "converse",
+      "syllabus-01-02"
+    ],
+    "QB00137-syllabus-v1-coach-v1-r2": [
+      "implication",
+      "syllabus-01-06"
+    ],
+    "QB00138-syllabus-v1-coach-v1-r2": [
+      "universal",
+      "existential",
+      "quantifier-negation",
+      "syllabus-02-02"
+    ],
+    "QB00139-syllabus-v1-coach-v1-r2": [
+      "universal",
+      "syllabus-02-02"
+    ],
+    "QB00140-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-03"
+    ],
+    "QB00141-syllabus-v1-coach-v1-r2": [
+      "syllabus-02-04"
+    ],
+    "QB00142-syllabus-v1": [
+      "syllabus-06-03"
+    ],
+    "QB00143-syllabus-v1": [
+      "syllabus-06-04"
+    ],
+    "QB00144-syllabus-v1": [
+      "syllabus-06-03"
+    ],
+    "QB00145-syllabus-v1": [
+      "syllabus-03-04"
+    ],
+    "QB00146-syllabus-v1-r3": [
+      "reflexivity",
+      "transitivity",
+      "equivalence",
+      "equivalence-class",
+      "syllabus-03-05"
+    ],
+    "QB00147-syllabus-v1-coach-v1-r2": [
+      "syllabus-03-05"
+    ],
+    "QB00148-syllabus-v1": [
+      "syllabus-04-08"
+    ],
+    "QB00149-syllabus-v1": [
+      "syllabus-03-05"
+    ],
+    "QB00150-syllabus-v1": [
+      "transitivity",
+      "syllabus-03-05"
+    ],
+    "QB00151-syllabus-v1": [
+      "transitivity",
+      "syllabus-03-05"
+    ],
+    "QB00152-syllabus-v1": [
+      "transitivity",
+      "syllabus-03-05"
+    ],
+    "QB00153-syllabus-v1": [
+      "symmetry",
+      "antisymmetry",
+      "reflexivity",
+      "transitivity",
+      "syllabus-03-05"
+    ],
+    "QB00154-syllabus-v1-coach-v1-r2": [
+      "symmetry",
+      "antisymmetry",
+      "transitivity",
+      "syllabus-03-05"
+    ],
+    "QB00155-syllabus-v1": [
+      "tautology",
+      "syllabus-01-03"
+    ],
+    "QB00156-syllabus-v1-coach-v1-r2": [
+      "implication",
+      "tautology",
+      "syllabus-01-03"
+    ],
+    "QB00157-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-03"
+    ],
+    "QB00158-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-03"
+    ],
+    "QB00159-syllabus-v1-coach-v1-r2": [
+      "implication",
+      "syllabus-01-03"
+    ],
+    "QB00161-syllabus-v1": [
+      "tautology",
+      "syllabus-01-03"
+    ],
+    "QB00162-syllabus-v1-coach-v1-r2": [
+      "implication",
+      "syllabus-01-03"
+    ],
+    "QB00163-syllabus-v1-coach-v1-r2": [
+      "implication",
+      "syllabus-01-06"
+    ],
+    "QB00164-syllabus-v1-coach-v1-r2": [
+      "handshake",
+      "syllabus-04-01"
+    ],
+    "QB00165-syllabus-v1": [
+      "euler-circuit",
+      "handshake",
+      "syllabus-04-04"
+    ],
+    "QB00166-syllabus-v1-coach-v1-r2": [
+      "euler-formula",
+      "syllabus-05-05"
+    ],
+    "QB00167-syllabus-v1-r2": [
+      "union",
+      "intersection",
+      "syllabus-03-02"
+    ],
+    "QB00168-syllabus-v1": [
+      "union",
+      "intersection",
+      "syllabus-03-02"
+    ],
+    "QB00169-syllabus-v1": [
+      "syllabus-03-02"
+    ],
+    "QB00170-syllabus-v1": [
+      "syllabus-03-02"
+    ],
+    "QB00171-syllabus-v1": [
+      "syllabus-03-02"
+    ],
+    "QB00172-syllabus-v1": [
+      "syllabus-03-02"
+    ],
+    "QB00173-syllabus-v1": [
+      "syllabus-09-01"
+    ],
+    "QB00174-syllabus-v1": [
+      "syllabus-03-02"
+    ],
+    "QB00175-syllabus-v1": [
+      "union",
+      "intersection",
+      "syllabus-03-02"
+    ],
+    "QB00176-syllabus-v1": [
+      "syllabus-03-02"
+    ],
+    "QB00177-syllabus-v1": [
+      "union",
+      "intersection",
+      "syllabus-03-02"
+    ],
+    "QB00178-syllabus-v1": [
+      "syllabus-03-02"
+    ],
+    "QB00179-syllabus-v1": [
+      "syllabus-01-01"
+    ],
+    "QB00184-syllabus-v1-coach-v1-r2": [
+      "implication",
+      "syllabus-01-02"
+    ],
+    "QB00185-syllabus-v1": [
+      "syllabus-01-02"
+    ],
+    "QB00186-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-02"
+    ],
+    "QB00187-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-01"
+    ],
+    "QB00188-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-02"
+    ],
+    "QB00189-syllabus-v1-coach-v1-r2": [
+      "demorgan",
+      "syllabus-01-02"
+    ],
+    "QB00190-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-02"
+    ],
+    "QB00191-syllabus-v1": [
+      "implication",
+      "syllabus-01-02"
+    ],
+    "QB00192-syllabus-v1": [
+      "syllabus-01-02"
+    ],
+    "QB00193-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-02"
+    ],
+    "QB00194-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-02"
+    ],
+    "QB00195-syllabus-v1-coach-v1-r2": [
+      "tautology",
+      "syllabus-01-01"
+    ],
+    "QB00196-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00197-syllabus-v1-coach-v1-r2": [
+      "implication",
+      "syllabus-01-02"
+    ],
+    "QB00198-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-01"
+    ],
+    "QB00199-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-02"
+    ],
+    "QB00200-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-02"
+    ],
+    "QB00201-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00202-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00203-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00204-syllabus-v1": [
+      "syllabus-01-05"
+    ],
+    "QB00205-syllabus-v1-r2": [
+      "syllabus-01-05"
+    ],
+    "QB00207-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00208-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00209-syllabus-v1-coach-v1-r2": [
+      "contrapositive",
+      "syllabus-01-06"
+    ],
+    "QB00210-syllabus-v1": [
+      "syllabus-01-05"
+    ],
+    "QB00211-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00212-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00213-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00214-syllabus-v1": [
+      "syllabus-01-05"
+    ],
+    "QB00215-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00216-syllabus-v1": [
+      "syllabus-01-05"
+    ],
+    "QB00217-syllabus-v1-r2": [
+      "syllabus-01-05"
+    ],
+    "QB00218-syllabus-v1": [
+      "syllabus-01-05"
+    ],
+    "QB00219-syllabus-v1": [
+      "syllabus-01-05"
+    ],
+    "QB00220-syllabus-v1": [
+      "syllabus-01-05"
+    ],
+    "QB00221-syllabus-v1": [
+      "implication",
+      "syllabus-01-06"
+    ],
+    "QB00222-syllabus-v1": [
+      "implication",
+      "syllabus-01-06"
+    ],
+    "QB00223-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00224-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00225-syllabus-v1": [
+      "syllabus-01-06"
+    ],
+    "QB00226-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00227-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00228-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00229-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00230-syllabus-v1": [
+      "syllabus-01-06"
+    ],
+    "QB00231-syllabus-v1": [
+      "syllabus-01-06"
+    ],
+    "QB00232-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00233-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00234-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00235-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00236-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00237-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00238-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00239-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00240-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00241-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00242-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00243-syllabus-v1": [
+      "syllabus-01-06"
+    ],
+    "QB00244-syllabus-v1-coach-v1-r2": [
+      "implication",
+      "syllabus-01-06"
+    ],
+    "QB00245-syllabus-v1": [
+      "syllabus-01-06"
+    ],
+    "QB00246-syllabus-v1": [
+      "syllabus-01-06"
+    ],
+    "QB00247-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00248-syllabus-v1-coach-v1-r2": [
+      "implication",
+      "syllabus-01-06"
+    ],
+    "QB00249-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00250-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00251-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00252-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00254-syllabus-v1-coach-v1-r2": [
+      "implication",
+      "syllabus-01-06"
+    ],
+    "QB00256-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00257-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00258-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00259-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00260-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00261-syllabus-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00262-syllabus-v1": [
+      "syllabus-01-06"
+    ],
+    "QB00263-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00264-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00265-syllabus-v1": [
+      "implication",
+      "syllabus-01-06"
+    ],
+    "QB00266-syllabus-v1": [
+      "syllabus-01-06"
+    ],
+    "QB00267-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-06"
+    ],
+    "QB00268-syllabus-v1": [
+      "syllabus-01-06"
+    ],
+    "QB00269-syllabus-v1": [
+      "partial-order",
+      "hasse",
+      "syllabus-03-06"
+    ],
+    "QB00270-syllabus-v1": [
+      "partial-order",
+      "hasse",
+      "syllabus-03-06"
+    ],
+    "QB00271-syllabus-v1": [
+      "partial-order",
+      "hasse",
+      "syllabus-03-06"
+    ],
+    "QB00272-syllabus-v1": [
+      "partial-order",
+      "hasse",
+      "syllabus-03-06"
+    ],
+    "QB00273-syllabus-v1": [
+      "transitivity",
+      "syllabus-03-05"
+    ],
+    "QB00274-syllabus-v1": [
+      "partial-order",
+      "hasse",
+      "syllabus-03-06"
+    ],
+    "QB00275-syllabus-v1": [
+      "transitivity",
+      "syllabus-03-05"
+    ],
+    "QB00276-syllabus-v1-coach-v1-r2": [
+      "transitivity",
+      "syllabus-03-05"
+    ],
+    "QB00277-syllabus-v1": [
+      "syllabus-03-04"
+    ],
+    "QB00278-syllabus-v1": [
+      "syllabus-03-04"
+    ],
+    "QB00279-syllabus-v1": [
+      "partial-order",
+      "syllabus-03-06"
+    ],
+    "QB00280-syllabus-v1-coach-v1-r2": [
+      "syllabus-06-03"
+    ],
+    "QB00281-syllabus-v1": [
+      "syllabus-06-06"
+    ],
+    "QB00282-syllabus-v1": [
+      "syllabus-06-04"
+    ],
+    "QB00283-syllabus-v1": [
+      "syllabus-06-06"
+    ],
+    "QB00284-syllabus-v1-coach-v1-r2": [
+      "universal",
+      "existential",
+      "syllabus-02-06"
+    ],
+    "QB00285-syllabus-v1-coach-v1-r2": [
+      "syllabus-02-06"
+    ],
+    "QB00286-syllabus-v1-coach-v1-r2": [
+      "syllabus-02-06"
+    ],
+    "QB00287-syllabus-v1-coach-v1-r2": [
+      "syllabus-02-06"
+    ],
+    "QB00288-syllabus-v1-coach-v1-r2": [
+      "syllabus-02-06"
+    ],
+    "QB00289-syllabus-v1-coach-v1-r2": [
+      "syllabus-02-06"
+    ],
+    "QB00290-syllabus-v1-coach-v1-r2": [
+      "syllabus-02-06"
+    ],
+    "QB00291-syllabus-v1-coach-v1-r2": [
+      "universal",
+      "existential",
+      "syllabus-02-06"
+    ],
+    "QB00292-syllabus-v1-coach-v1-r2": [
+      "universal",
+      "syllabus-02-05"
+    ],
+    "QB00293-syllabus-v1": [
+      "syllabus-08-04"
+    ],
+    "QB00299": [
+      "syllabus-07-02"
+    ],
+    "QB00300": [
+      "syllabus-07-02"
+    ],
+    "QB00301": [
+      "spanning-tree",
+      "syllabus-05-02"
+    ],
+    "QB00303": [
+      "syllabus-08-09"
+    ],
+    "QB00310-r2": [
+      "syllabus-07-02"
+    ],
+    "QB00312-coach-v1": [
+      "syllabus-06-01"
+    ],
+    "QB00313": [
+      "syllabus-07-06"
+    ],
+    "QB00315-r2": [
+      "syllabus-09-02"
+    ],
+    "QB00317-syllabus-v1-coach-v1-r2": [
+      "symmetry",
+      "reflexivity",
+      "transitivity",
+      "syllabus-03-05"
+    ],
+    "QB00318-syllabus-v1-r2": [
+      "syllabus-09-05"
+    ],
+    "QB00324": [
+      "syllabus-05-07"
+    ],
+    "QB00329": [
+      "syllabus-07-06"
+    ],
+    "QB00337-r2": [
+      "syllabus-04-01"
+    ],
+    "QB00338-r2": [
+      "syllabus-07-02"
+    ],
+    "QB00341-syllabus-v1-coach-v1-r2": [
+      "handshake",
+      "syllabus-04-01"
+    ],
+    "QB00344-r2": [
+      "equivalence",
+      "equivalence-class",
+      "partial-order",
+      "symmetry",
+      "antisymmetry",
+      "syllabus-03-06"
+    ],
+    "QB00346-r2": [
+      "syllabus-07-06"
+    ],
+    "QB00353-syllabus-v1": [
+      "syllabus-07-07"
+    ],
+    "QB00356": [
+      "syllabus-07-02"
+    ],
+    "QB00362-syllabus-v1-coach-v1-r2": [
+      "syllabus-09-05"
+    ],
+    "QB00363-syllabus-v1-r2": [
+      "syllabus-04-03"
+    ],
+    "QB00365": [
+      "equivalence",
+      "syllabus-03-06"
+    ],
+    "QB00367": [
+      "syllabus-07-02"
+    ],
+    "QB00372-r2": [
+      "syllabus-09-01"
+    ],
+    "QB00374": [
+      "syllabus-08-09"
+    ],
+    "QB00379": [
+      "syllabus-07-02"
+    ],
+    "QB00382-syllabus-v1": [
+      "syllabus-08-01"
+    ],
+    "QB00384-r2": [
+      "syllabus-07-01"
+    ],
+    "QB00385-syllabus-v1-coach-v1-r2": [
+      "universal",
+      "existential",
+      "syllabus-02-06"
+    ],
+    "QB00386-syllabus-v1": [
+      "syllabus-07-07"
+    ],
+    "QB00390-r2": [
+      "syllabus-07-02"
+    ],
+    "QB00391": [
+      "syllabus-07-01"
+    ],
+    "QB00392": [
+      "spanning-tree",
+      "syllabus-05-02"
+    ],
+    "QB00394-r2": [
+      "syllabus-05-01"
+    ],
+    "QB00396-syllabus-v1-coach-v1-r2": [
+      "reflexivity",
+      "transitivity",
+      "equivalence",
+      "syllabus-03-06"
+    ],
+    "QB00397-syllabus-v1": [
+      "syllabus-09-05"
+    ],
+    "QB00399": [
+      "powerset",
+      "syllabus-03-01"
+    ],
+    "QB00400": [
+      "syllabus-07-07"
+    ],
+    "QB00401": [
+      "syllabus-07-02"
+    ],
+    "QB00402": [
+      "syllabus-04-02"
+    ],
+    "QB00403": [
+      "syllabus-01-04"
+    ],
+    "QB00404": [
+      "transitivity",
+      "syllabus-03-05"
+    ],
+    "QB00405-coach-v1": [
+      "tree",
+      "syllabus-05-01"
+    ],
+    "QB00407": [
+      "syllabus-07-06"
+    ],
+    "QB00408-r2": [
+      "syllabus-09-02"
+    ],
+    "QB00410-syllabus-v1": [
+      "product",
+      "syllabus-03-01"
+    ],
+    "QB00411-syllabus-v1": [
+      "syllabus-05-05"
+    ],
+    "QB00413-coach-v1": [
+      "tree",
+      "handshake",
+      "syllabus-05-01"
+    ],
+    "QB00414-coach-v1": [
+      "syllabus-07-02"
+    ],
+    "QB00419-coach-v1": [
+      "syllabus-07-02"
+    ],
+    "QB00420": [
+      "euler-formula",
+      "handshake",
+      "syllabus-05-05"
+    ],
+    "QB00424-syllabus-v1": [
+      "syllabus-07-02"
+    ],
+    "QB00425-syllabus-v1": [
+      "syllabus-07-02"
+    ],
+    "QB00426-syllabus-v1": [
+      "syllabus-07-02"
+    ],
+    "QB00427-r2": [
+      "syllabus-07-02"
+    ],
+    "QB00428-syllabus-v1": [
+      "syllabus-07-02"
+    ],
+    "QB00429-r2": [
+      "syllabus-07-02"
+    ],
+    "QB00430-syllabus-v1": [
+      "syllabus-07-02"
+    ],
+    "QB00431-syllabus-v1": [
+      "syllabus-07-02"
+    ],
+    "QB00432-syllabus-v1": [
+      "syllabus-07-01"
+    ],
+    "QB00433-syllabus-v1": [
+      "syllabus-07-02"
+    ],
+    "QB00436-syllabus-v1": [
+      "syllabus-07-02"
+    ],
+    "QB00437-syllabus-v1": [
+      "syllabus-07-02"
+    ],
+    "QB00438-syllabus-v1": [
+      "syllabus-08-09"
+    ],
+    "QB00439-syllabus-v1": [
+      "syllabus-07-06"
+    ],
+    "QB00440-syllabus-v1": [
+      "syllabus-07-06"
+    ],
+    "QB00441-syllabus-v1": [
+      "syllabus-07-06"
+    ],
+    "QB00442-syllabus-v1": [
+      "syllabus-08-09"
+    ],
+    "QB00443-syllabus-v1": [
+      "syllabus-07-06"
+    ],
+    "QB00444-syllabus-v1": [
+      "syllabus-07-01"
+    ],
+    "QB00445-syllabus-v1": [
+      "syllabus-07-07"
+    ],
+    "QB00446-syllabus-v1": [
+      "syllabus-07-07"
+    ],
+    "QB00447-syllabus-v1": [
+      "syllabus-07-07"
+    ],
+    "QB00448-syllabus-v1": [
+      "syllabus-08-01"
+    ],
+    "QB00449-syllabus-v1": [
+      "syllabus-07-07"
+    ],
+    "QB00452-syllabus-v1": [
+      "syllabus-08-01"
+    ],
+    "QB00453-syllabus-v1": [
+      "syllabus-08-01"
+    ],
+    "QB00454-syllabus-v1": [
+      "syllabus-08-01"
+    ],
+    "QB00455-syllabus-v1": [
+      "syllabus-08-06"
+    ],
+    "QB00457-syllabus-v1": [
+      "syllabus-08-06"
+    ],
+    "QB00458-syllabus-v1": [
+      "syllabus-08-06"
+    ],
+    "QB00459-syllabus-v1": [
+      "syllabus-08-06"
+    ],
+    "QB00460-syllabus-v1": [
+      "syllabus-08-06"
+    ],
+    "QB00461-syllabus-v1": [
+      "syllabus-08-02"
+    ],
+    "QB00462-syllabus-v1": [
+      "syllabus-08-04"
+    ],
+    "QB00463-syllabus-v1": [
+      "syllabus-08-04"
+    ],
+    "QB00464-syllabus-v1": [
+      "syllabus-08-04"
+    ],
+    "QB00465-syllabus-v1": [
+      "syllabus-08-04"
+    ],
+    "QB00466-syllabus-v1": [
+      "syllabus-08-02"
+    ],
+    "QB00467-syllabus-v1-r2": [
+      "syllabus-09-02"
+    ],
+    "QB00468-syllabus-v1": [
+      "syllabus-09-01"
+    ],
+    "QB00469-syllabus-v1": [
+      "syllabus-09-02"
+    ],
+    "QB00470-syllabus-v1": [
+      "union",
+      "intersection",
+      "syllabus-09-01"
+    ],
+    "QB00471-syllabus-v1-r2": [
+      "syllabus-09-02"
+    ],
+    "QB00472-syllabus-v1": [
+      "syllabus-08-08"
+    ],
+    "QB00473-syllabus-v1": [
+      "syllabus-08-08"
+    ],
+    "QB00474-syllabus-v1": [
+      "syllabus-09-02"
+    ],
+    "QB00475-syllabus-v1": [
+      "handshake",
+      "syllabus-04-01"
+    ],
+    "QB00476-syllabus-v1": [
+      "syllabus-09-05"
+    ],
+    "QB00477-syllabus-v1": [
+      "syllabus-09-05"
+    ],
+    "QB00478-syllabus-v1": [
+      "syllabus-09-05"
+    ],
+    "QB00479-syllabus-v1": [
+      "syllabus-09-05"
+    ],
+    "QB00480-syllabus-v1": [
+      "syllabus-09-05"
+    ],
+    "QB00485-syllabus-v1": [
+      "implication",
+      "syllabus-01-05"
+    ],
+    "QB00486-syllabus-v1-coach-v1-r2": [
+      "universal",
+      "syllabus-02-02"
+    ],
+    "QB00487-syllabus-v1-coach-v1-r2": [
+      "universal",
+      "existential",
+      "syllabus-02-02"
+    ],
+    "QB00488-syllabus-v1-coach-v1-r2": [
+      "existential",
+      "syllabus-02-02"
+    ],
+    "QB00490-syllabus-v1-coach-v1-r2": [
+      "union",
+      "intersection",
+      "syllabus-03-01"
+    ],
+    "QB00493-syllabus-v1": [
+      "product",
+      "syllabus-03-01"
+    ],
+    "QB00495-syllabus-v1": [
+      "union",
+      "intersection",
+      "syllabus-03-01"
+    ],
+    "QB00496-syllabus-v1-coach-v1-r2": [
+      "syllabus-03-01"
+    ],
+    "QB00501-syllabus-v1": [
+      "partial-order",
+      "hasse",
+      "syllabus-03-06"
+    ],
+    "QB00503-syllabus-v1": [
+      "syllabus-05-05"
+    ],
+    "QB00504-syllabus-v1": [
+      "euler-formula",
+      "syllabus-05-05"
+    ],
+    "QB00506-syllabus-v1": [
+      "euler-formula",
+      "syllabus-05-05"
+    ],
+    "QB00507-syllabus-v1-coach-v1-r2": [
+      "universal",
+      "syllabus-02-02"
+    ],
+    "QB00510-syllabus-v1-coach-v1-r2": [
+      "universal",
+      "syllabus-02-02"
+    ],
+    "QB00511-syllabus-v1-coach-v1-r2": [
+      "universal",
+      "existential",
+      "syllabus-02-02"
+    ],
+    "QB00512-syllabus-v1-coach-v1-r2": [
+      "universal",
+      "existential",
+      "syllabus-02-02"
+    ],
+    "QB00513-syllabus-v1-coach-v1-r2": [
+      "quantifier-negation",
+      "syllabus-02-03"
+    ],
+    "QB00514-syllabus-v1-coach-v1-r2": [
+      "existential",
+      "syllabus-02-02"
+    ],
+    "QB00516-syllabus-v1-coach-v1-r2": [
+      "syllabus-02-02"
+    ],
+    "QB00517-syllabus-v1-coach-v1-r2": [
+      "syllabus-03-01"
+    ],
+    "QB00519-syllabus-v1-coach-v1-r2": [
+      "universal",
+      "syllabus-02-02"
+    ],
+    "QB00520-syllabus-v1-coach-v1-r2": [
+      "universal",
+      "syllabus-02-02"
+    ],
+    "QB00521-syllabus-v1-coach-v1-r2": [
+      "quantifier-negation",
+      "syllabus-02-03"
+    ],
+    "QB00522-syllabus-v1-coach-v1-r2": [
+      "existential",
+      "syllabus-02-02"
+    ],
+    "QB00523-syllabus-v1-coach-v1-r2": [
+      "existential",
+      "quantifier-negation",
+      "syllabus-02-02"
+    ],
+    "QB00524-syllabus-v1-coach-v1-r2": [
+      "existential",
+      "syllabus-02-02"
+    ],
+    "QB00539-syllabus-v1": [
+      "syllabus-07-02"
+    ],
+    "QB00540-syllabus-v1": [
+      "syllabus-07-01"
+    ],
+    "QB00542-syllabus-v1": [
+      "syllabus-01-06"
+    ],
+    "QB00543-syllabus-v1": [
+      "syllabus-03-07"
+    ],
+    "QB00544-syllabus-v1": [
+      "syllabus-07-02"
+    ],
+    "QB00546-syllabus-v1": [
+      "euler-formula",
+      "syllabus-05-05"
+    ],
+    "QB00551-syllabus-v1": [
+      "syllabus-08-01"
+    ],
+    "QB00552-syllabus-v1": [
+      "syllabus-07-02"
+    ],
+    "QB00553-syllabus-v1": [
+      "syllabus-08-01"
+    ],
+    "QB00554-syllabus-v1": [
+      "equivalence",
+      "equivalence-class",
+      "syllabus-03-06"
+    ],
+    "QB00555-syllabus-v1": [
+      "syllabus-03-05"
+    ],
+    "QB00556-syllabus-v1": [
+      "syllabus-07-06"
+    ],
+    "QB00557-syllabus-v1": [
+      "bipartite",
+      "syllabus-05-07"
+    ],
+    "QB00558-syllabus-v1": [
+      "tree",
+      "syllabus-05-01"
+    ],
+    "QB00561-syllabus-v1": [
+      "syllabus-08-01"
+    ],
+    "QB00564-syllabus-v1": [
+      "syllabus-07-02"
+    ],
+    "QB00565-syllabus-v1": [
+      "syllabus-08-08"
+    ],
+    "QB00566-syllabus-v1": [
+      "euler-formula",
+      "syllabus-05-05"
+    ],
+    "QB00567-syllabus-v1": [
+      "syllabus-05-07"
+    ],
+    "QB00568-syllabus-v1": [
+      "syllabus-08-04"
+    ],
+    "QB00569-syllabus-v1": [
+      "powerset",
+      "syllabus-03-01"
+    ],
+    "QB00570-syllabus-v1-r2": [
+      "handshake",
+      "syllabus-04-01"
+    ],
+    "QB00571-syllabus-v1": [
+      "syllabus-07-02"
+    ],
+    "QB00572-syllabus-v1": [
+      "handshake",
+      "syllabus-04-01"
+    ],
+    "QB00573-syllabus-v1": [
+      "syllabus-06-01"
+    ],
+    "QB00574-syllabus-v1": [
+      "syllabus-07-06"
+    ],
+    "QB00575-syllabus-v1": [
+      "syllabus-07-07"
+    ],
+    "QB00576-syllabus-v1": [
+      "syllabus-08-02"
+    ],
+    "QB00577-syllabus-v1": [
+      "euler-formula",
+      "syllabus-05-05"
+    ],
+    "QB00578-syllabus-v1": [
+      "syllabus-07-02"
+    ],
+    "QB00579-syllabus-v1": [
+      "syllabus-07-02"
+    ],
+    "QB00580-syllabus-v1": [
+      "spanning-tree",
+      "syllabus-05-02"
+    ],
+    "QB00581-syllabus-v1": [
+      "syllabus-07-02"
+    ],
+    "QB00583-syllabus-v1": [
+      "euler-formula",
+      "syllabus-05-05"
+    ],
+    "QB00584-syllabus-v1": [
+      "syllabus-04-02"
+    ],
+    "QB00587-syllabus-v1": [
+      "syllabus-08-01"
+    ],
+    "QB00588-syllabus-v1": [
+      "universal",
+      "existential",
+      "syllabus-02-01"
+    ],
+    "QB00589-syllabus-v1": [
+      "implication",
+      "syllabus-01-05"
+    ],
+    "QB00590-syllabus-v1": [
+      "syllabus-08-08"
+    ],
+    "QB00591-syllabus-v1": [
+      "syllabus-08-06"
+    ],
+    "QB00592-syllabus-v1": [
+      "universal",
+      "existential",
+      "syllabus-02-01"
+    ],
+    "QB00593-syllabus-v1": [
+      "implication",
+      "syllabus-01-05"
+    ],
+    "QB00594-syllabus-v1": [
+      "injection",
+      "syllabus-03-07"
+    ],
+    "QB00595-syllabus-v1": [
+      "equivalence",
+      "equivalence-class",
+      "syllabus-03-06"
+    ],
+    "QB00596-syllabus-v1": [
+      "partial-order",
+      "syllabus-03-06"
+    ],
+    "QB00597-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-04"
+    ],
+    "QB00598-syllabus-v1-r2": [
+      "syllabus-09-02"
+    ],
+    "QB00600-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-04"
+    ],
+    "QB00601-syllabus-v1": [
+      "tree",
+      "syllabus-05-01"
+    ],
+    "QB00602-syllabus-v1": [
+      "syllabus-08-06"
+    ],
+    "QB00603-syllabus-v1": [
+      "equivalence",
+      "equivalence-class",
+      "powerset",
+      "syllabus-03-06"
+    ],
+    "QB00604-syllabus-v1": [
+      "syllabus-07-01"
+    ],
+    "QB00605-syllabus-v1": [
+      "syllabus-09-01"
+    ],
+    "QB00606-syllabus-v1": [
+      "syllabus-09-02"
+    ],
+    "QB00607-syllabus-v1": [
+      "syllabus-08-09"
+    ],
+    "QB00608-syllabus-v1-coach-v1-r2": [
+      "syllabus-01-04"
+    ],
+    "QB00609-syllabus-v1": [
+      "syllabus-07-07"
+    ],
+    "QB00610-syllabus-v1": [
+      "equivalence",
+      "partial-order",
+      "syllabus-03-06"
+    ],
+    "QB00611-syllabus-v1": [
+      "syllabus-08-04"
+    ],
+    "QB00612-syllabus-v1": [
+      "syllabus-08-04"
+    ],
+    "QB00613-syllabus-v1": [
+      "syllabus-07-06"
+    ],
+    "QB00614-syllabus-v1": [
+      "syllabus-08-06"
+    ],
+    "QB00615-syllabus-v1": [
+      "syllabus-08-06"
+    ],
+    "QB00616-syllabus-v1": [
+      "syllabus-08-09"
+    ],
+    "QB00617-syllabus-v1": [
+      "equivalence",
+      "equivalence-class",
+      "syllabus-03-06"
+    ],
+    "QB00618-syllabus-v1-coach-v1-r2": [
+      "syllabus-03-01"
+    ],
+    "QB00619-syllabus-v1": [
+      "syllabus-08-01"
+    ],
+    "QB00622-syllabus-v1-coach-v1-r2": [
+      "reflexivity",
+      "syllabus-03-06"
+    ],
+    "QB00623-syllabus-v1": [
+      "syllabus-09-05"
+    ],
+    "QB00624-syllabus-v1-coach-v1-r2": [
+      "universal",
+      "existential",
+      "syllabus-02-06"
+    ],
+    "QB00625-syllabus-v1": [
+      "syllabus-07-07"
+    ],
+    "QB00626-syllabus-v1": [
+      "equivalence",
+      "partial-order",
+      "syllabus-03-06"
+    ],
+    "QB00627-syllabus-v1": [
+      "syllabus-09-05"
+    ],
+    "QB00628-syllabus-v1-r2": [
+      "syllabus-04-03"
+    ],
+    "QB00629-syllabus-v1": [
+      "syllabus-07-07"
+    ],
+    "QB00630-syllabus-v1-coach-v1-r2": [
+      "antisymmetry",
+      "reflexivity",
+      "transitivity",
+      "syllabus-03-05"
+    ],
+    "QB00631-syllabus-v1": [
+      "handshake",
+      "syllabus-04-01"
+    ],
+    "QB00632-syllabus-v1-coach-v1-r2": [
+      "symmetry",
+      "transitivity",
+      "syllabus-03-05"
+    ],
+    "QB00633-syllabus-v1": [
+      "syllabus-09-05"
+    ],
+    "QB00637-syllabus-v1-coach-v1-r2": [
+      "quantifier-negation",
+      "syllabus-02-03"
+    ],
+    "QB00639-syllabus-v1": [
+      "syllabus-07-07"
+    ],
+    "QB00640-syllabus-v1": [
+      "syllabus-08-02"
+    ],
+    "QB00641-syllabus-v1": [
+      "euler-formula",
+      "syllabus-05-05"
+    ],
+    "QB00642-syllabus-v1": [
+      "syllabus-07-02"
+    ],
+    "QB00643-syllabus-v1": [
+      "syllabus-07-02"
+    ],
+    "QB00644-syllabus-v1": [
+      "spanning-tree",
+      "syllabus-05-02"
+    ],
+    "QB00645-syllabus-v1": [
+      "syllabus-08-06"
+    ],
+    "QB00646-syllabus-v1": [
+      "syllabus-08-09"
+    ],
+    "QB00650-syllabus-v1-coach-v1-r2": [
+      "quantifier-negation",
+      "syllabus-02-03"
+    ],
+    "QB00651-syllabus-v1": [
+      "powerset",
+      "syllabus-03-01"
+    ],
+    "QB00652-syllabus-v1-coach-v1-r2": [
+      "handshake",
+      "syllabus-04-01"
+    ],
+    "QB00653-syllabus-v1": [
+      "syllabus-07-02"
+    ],
+    "QB00654-syllabus-v1": [
+      "handshake",
+      "syllabus-04-01"
+    ],
+    "QB00655-syllabus-v1": [
+      "syllabus-06-01"
+    ],
+    "QB00656-syllabus-v1": [
+      "syllabus-07-06"
+    ],
+    "QB00657-syllabus-v1": [
+      "syllabus-01-04"
+    ],
+    "QB00660-syllabus-v1-coach-v1-r2": [
+      "symmetry",
+      "reflexivity",
+      "transitivity",
+      "syllabus-03-05"
+    ],
+    "QB00661-syllabus-v1": [
+      "syllabus-09-05"
+    ],
+    "QB00663-syllabus-v1-coach-v1-r2": [
+      "quantifier-negation",
+      "syllabus-02-03"
+    ],
+    "QB00664-syllabus-v1": [
+      "syllabus-08-08"
+    ],
+    "QB00665-syllabus-v1": [
+      "euler-formula",
+      "syllabus-05-05"
+    ],
+    "QB00666-syllabus-v1": [
+      "syllabus-05-07"
+    ],
+    "QB00667-syllabus-v1": [
+      "syllabus-08-04"
+    ],
+    "QB00668-syllabus-v1": [
+      "injection",
+      "syllabus-03-07"
+    ],
+    "QB00670-syllabus-v1": [
+      "partial-order",
+      "syllabus-03-06"
+    ],
+    "QB00671-syllabus-v1": [
+      "syllabus-07-06"
+    ],
+    "QB00672-syllabus-v1": [
+      "syllabus-08-06"
+    ],
+    "QB00674-syllabus-v1-coach-v1-r2": [
+      "syllabus-02-02"
+    ],
+    "QB00677-syllabus-v1": [
+      "syllabus-08-01"
+    ],
+    "QB00680-syllabus-v1": [
+      "syllabus-07-02"
+    ],
+    "QB00681-syllabus-v1": [
+      "syllabus-08-04"
+    ],
+    "QB00682-syllabus-v1-coach-v1-r2": [
+      "irreflexivity",
+      "antisymmetry",
+      "transitivity",
+      "syllabus-03-05"
+    ],
+    "QB00683-syllabus-v1": [
+      "handshake",
+      "syllabus-04-01"
+    ],
+    "QB00684-syllabus-v1-coach-v1-r2": [
+      "syllabus-02-02"
+    ],
+    "QB00685-syllabus-v1-coach-v1-r2": [
+      "syllabus-02-03"
+    ],
+    "QB00686-syllabus-v1": [
+      "equivalence",
+      "equivalence-class",
+      "syllabus-03-06"
+    ],
+    "QB00687-syllabus-v1": [
+      "syllabus-03-05"
+    ],
+    "QB00688-syllabus-v1": [
+      "syllabus-07-06"
+    ],
+    "QB00689-syllabus-v1-coach-v1-r2": [
+      "bipartite",
+      "syllabus-05-07"
+    ],
+    "QB00690-syllabus-v1": [
+      "tree",
+      "syllabus-05-01"
+    ],
+    "QB00691-syllabus-v1": [
+      "universal",
+      "existential",
+      "syllabus-02-01"
+    ],
+    "QB00692-syllabus-v1": [
+      "implication",
+      "syllabus-01-05"
+    ],
+    "QB00693-syllabus-v1": [
+      "equivalence",
+      "partial-order",
+      "syllabus-03-06"
+    ],
+    "QB00694-syllabus-v1": [
+      "syllabus-08-04"
+    ],
+    "QB00695-syllabus-v1": [
+      "syllabus-07-07"
+    ],
+    "QB00696-syllabus-v1-coach-v1-r2": [
+      "quantifier-negation",
+      "syllabus-02-03"
+    ],
+    "QB00697-syllabus-v1-coach-v1-r2": [
+      "syllabus-02-02"
+    ],
+    "QB00698-syllabus-v1": [
+      "syllabus-07-02"
+    ],
+    "QB00699-syllabus-v1": [
+      "syllabus-08-01"
+    ],
+    "QB00701-syllabus-v1": [
+      "syllabus-07-07"
+    ],
+    "QB00703-syllabus-v1": [
+      "syllabus-08-06"
+    ],
+    "QB00704-syllabus-v1": [
+      "syllabus-09-05"
+    ],
+    "QB00705-syllabus-v1-r2": [
+      "syllabus-04-03"
+    ],
+    "QB00706-syllabus-v1-coach-v1-r2": [
+      "universal",
+      "existential",
+      "syllabus-02-02"
+    ],
+    "QB00711-syllabus-v1": [
+      "universal",
+      "existential",
+      "syllabus-02-01"
+    ],
+    "QB00712-syllabus-v1": [
+      "implication",
+      "syllabus-01-05"
+    ],
+    "QB00713-syllabus-v1": [
+      "syllabus-09-01"
+    ],
+    "QB00714-syllabus-v1": [
+      "syllabus-09-02"
+    ],
+    "QB00715-syllabus-v1": [
+      "syllabus-08-09"
+    ],
+    "QB00716-syllabus-v1": [
+      "equivalence",
+      "partial-order",
+      "syllabus-03-06"
+    ],
+    "QB00717-syllabus-v1-coach-v1-r2": [
+      "universal",
+      "syllabus-02-02"
+    ],
+    "QB00718-syllabus-v1-coach-v1-r2": [
+      "implication",
+      "syllabus-01-06"
+    ],
+    "QB00719-syllabus-v1": [
+      "syllabus-03-07"
+    ],
+    "QB00720-syllabus-v1": [
+      "syllabus-07-02"
+    ],
+    "QB00722-syllabus-v1": [
+      "euler-formula",
+      "syllabus-05-05"
+    ],
+    "QB00723-syllabus-v1": [
+      "syllabus-08-01"
+    ],
+    "QB00724-syllabus-v1": [
+      "equivalence",
+      "equivalence-class",
+      "powerset",
+      "syllabus-03-06"
+    ],
+    "QB00725-syllabus-v1": [
+      "syllabus-07-01"
+    ],
+    "QB00726-syllabus-v1-coach-v1-r2": [
+      "universal",
+      "existential",
+      "syllabus-02-06"
+    ],
+    "QB00727-syllabus-v1": [
+      "syllabus-07-07"
+    ],
+    "QB00729-syllabus-v1-coach-v1-r2": [
+      "syllabus-02-02"
+    ],
+    "QB00730-syllabus-v1": [
+      "syllabus-07-02"
+    ],
+    "QB00731-syllabus-v1": [
+      "syllabus-07-01"
+    ],
+    "QB00733-syllabus-v1": [
+      "syllabus-01-04"
+    ],
+    "QB00734-syllabus-v1": [
+      "tree",
+      "syllabus-05-01"
+    ],
+    "QB00735-syllabus-v1": [
+      "syllabus-08-06"
+    ],
+    "QB00736-syllabus-v1-coach-v1-r2": [
+      "transitivity",
+      "syllabus-03-06"
+    ],
+    "QB00737-syllabus-v1": [
+      "syllabus-09-05"
+    ],
+    "QB00738-syllabus-v1-coach-v1-r2": [
+      "quantifier-negation",
+      "syllabus-02-03"
+    ],
+    "QB00749-syllabus-v1-r2": [
+      "syllabus-09-02"
+    ],
+    "QB00750-syllabus-v1": [
+      "syllabus-08-02"
+    ],
+    "QB00751-syllabus-v1": [
+      "product",
+      "syllabus-03-01"
+    ],
+    "QB00752-syllabus-v1": [
+      "syllabus-05-05"
+    ],
+    "QB00753-syllabus-v1-coach-v1-r2": [
+      "syllabus-02-02"
+    ],
+    "QB00759-syllabus-v1": [
+      "syllabus-07-02"
+    ],
+    "QB00760-syllabus-v1": [
+      "syllabus-07-02"
+    ],
+    "QB00761-syllabus-v1": [
+      "syllabus-07-02"
+    ],
+    "QB00762-syllabus-v1": [
+      "euler-formula",
+      "syllabus-05-05"
+    ],
+    "QB00923": [
+      "symmetry",
+      "syllabus-03-05"
+    ],
+    "QB00924": [
+      "tree",
+      "handshake",
+      "syllabus-05-01"
+    ],
+    "QB00925": [
+      "handshake",
+      "syllabus-04-01"
+    ],
+    "QB00926": [
+      "syllabus-09-01"
+    ],
+    "QB00927": [
+      "reflexivity",
+      "transitivity",
+      "syllabus-03-05"
+    ],
+    "QB00930": [
+      "syllabus-07-02"
+    ],
+    "QB00934": [
+      "powerset",
+      "syllabus-03-01"
+    ],
+    "QB00935": [
+      "syllabus-03-08"
+    ],
+    "QB00936": [
+      "partial-order",
+      "syllabus-03-06"
+    ],
+    "QB00937": [
+      "tree",
+      "syllabus-05-01"
+    ],
+    "QB00938": [
+      "tautology",
+      "syllabus-01-01"
+    ],
+    "QB00939": [
+      "syllabus-04-01"
+    ],
+    "QB00940": [
+      "syllabus-07-01"
+    ],
+    "QB00941": [
+      "injection",
+      "syllabus-03-07"
+    ],
+    "QB00942": [
+      "handshake",
+      "syllabus-04-01"
+    ],
+    "QB00943": [
+      "syllabus-09-01"
+    ],
+    "QB00944": [
+      "transitivity",
+      "syllabus-03-05"
+    ],
+    "QB00945": [
+      "syllabus-07-02"
+    ],
+    "QB00294": [
+      "existential",
+      "universal",
+      "quantifier-negation",
+      "syllabus-02-02"
+    ],
+    "QB00297": [
+      "syllabus-08-02"
+    ],
+    "QB00298": [
+      "euler-formula",
+      "syllabus-05-05"
+    ],
+    "QB00302": [
+      "syllabus-08-06"
+    ],
+    "QB00304": [
+      "equivalence",
+      "syllabus-03-06"
+    ],
+    "QB00308": [
+      "powerset",
+      "syllabus-03-01"
+    ],
+    "QB00311": [
+      "syllabus-04-01"
+    ],
+    "QB00314": [
+      "syllabus-01-04"
+    ],
+    "QB00321": [
+      "syllabus-08-01"
+    ],
+    "QB00322": [
+      "syllabus-08-08"
+    ],
+    "QB00323": [
+      "euler-formula",
+      "syllabus-05-05"
+    ],
+    "QB00325": [
+      "syllabus-08-04"
+    ],
+    "QB00326": [
+      "injection",
+      "syllabus-03-07"
+    ],
+    "QB00327": [
+      "syllabus-03-06"
+    ],
+    "QB00328": [
+      "syllabus-03-06"
+    ],
+    "QB00331": [
+      "syllabus-02-02"
+    ],
+    "QB00332": [
+      "syllabus-02-02"
+    ],
+    "QB00333": [
+      "syllabus-03-01"
+    ],
+    "QB00334": [
+      "syllabus-03-03"
+    ],
+    "QB00335": [
+      "syllabus-08-01"
+    ],
+    "QB00336": [
+      "syllabus-05-06"
+    ],
+    "QB00339": [
+      "syllabus-08-04"
+    ],
+    "QB00342": [
+      "syllabus-02-02"
+    ],
+    "QB00343": [
+      "syllabus-02-02"
+    ],
+    "QB00345": [
+      "syllabus-03-05"
+    ],
+    "QB00347": [
+      "bipartite",
+      "syllabus-05-07"
+    ],
+    "QB00348": [
+      "syllabus-05-01"
+    ],
+    "QB00349": [
+      "partial-order",
+      "equivalence",
+      "syllabus-03-06"
+    ],
+    "QB00350": [
+      "syllabus-08-04"
+    ],
+    "QB00351": [
+      "syllabus-02-01"
+    ],
+    "QB00352": [
+      "syllabus-01-05"
+    ],
+    "QB00357": [
+      "syllabus-08-01"
+    ],
+    "QB00358": [
+      "syllabus-01-04"
+    ],
+    "QB00359": [
+      "syllabus-07-07"
+    ],
+    "QB00360": [
+      "syllabus-08-08"
+    ],
+    "QB00361": [
+      "syllabus-08-06"
+    ],
+    "QB00368": [
+      "bipartite",
+      "syllabus-05-07"
+    ],
+    "QB00369": [
+      "syllabus-08-01"
+    ],
+    "QB00373": [
+      "syllabus-09-01"
+    ],
+    "QB00375": [
+      "equivalence",
+      "partial-order",
+      "syllabus-03-06"
+    ],
+    "QB00376": [
+      "syllabus-02-02"
+    ],
+    "QB00377": [
+      "syllabus-01-06"
+    ],
+    "QB00378": [
+      "syllabus-03-07"
+    ],
+    "QB00381": [
+      "euler-formula",
+      "syllabus-05-05"
+    ],
+    "QB00383": [
+      "syllabus-03-06"
+    ],
+    "QB00388": [
+      "syllabus-02-02"
+    ],
+    "QB00389": [
+      "syllabus-03-07"
+    ],
+    "QB00395": [
+      "syllabus-08-06"
+    ],
+    "QB00398": [
+      "syllabus-02-02"
+    ],
+    "QB00406": [
+      "syllabus-03-06"
+    ],
+    "QB00409": [
+      "syllabus-08-04"
+    ],
+    "QB00412": [
+      "syllabus-02-02"
+    ],
+    "QB00416": [
+      "syllabus-08-01"
+    ],
+    "QB00417": [
+      "syllabus-07-07"
+    ],
+    "QB00418": [
+      "syllabus-07-02"
+    ],
+    "QB00421": [
+      "syllabus-04-02"
+    ],
+    "QB00422": [
+      "intersection",
+      "union",
+      "syllabus-03-01"
+    ],
+    "QB00921": [
+      "syllabus-02-01"
+    ],
+    "QB00922": [
+      "syllabus-02-02"
+    ],
+    "QB00928": [
+      "transitivity",
+      "syllabus-03-05"
+    ],
+    "QB00929": [
+      "implication",
+      "tautology",
+      "syllabus-01-03"
+    ],
+    "QB00931": [
+      "equivalence",
+      "syllabus-03-06"
+    ],
+    "QB00932": [
+      "syllabus-09-06"
+    ],
+    "QB00933": [
+      "existential",
+      "universal",
+      "syllabus-02-02"
+    ],
+    "QB00946": [
+      "reflexivity",
+      "symmetry",
+      "equivalence",
+      "partial-order",
+      "syllabus-03-05"
+    ],
+    "QB00947": [
+      "syllabus-01-05"
+    ],
+    "QB00948": [
+      "intersection",
+      "union",
+      "syllabus-03-01"
+    ],
+    "QB00949": [
+      "euler-formula",
+      "syllabus-05-05"
+    ]
+  }
+}

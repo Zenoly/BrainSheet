@@ -1,0 +1,722 @@
+{
+  "review": "review-v2",
+  "trialIds": [
+    "QB00938",
+    "QB00185-syllabus-v1",
+    "QB00191-syllabus-v1",
+    "QB00192-syllabus-v1",
+    "QB00155-syllabus-v1",
+    "QB00161-syllabus-v1",
+    "QB00403",
+    "QB00657-syllabus-v1",
+    "QB00733-syllabus-v1",
+    "QB00010-syllabus-v1",
+    "QB00116-syllabus-v1",
+    "QB00204-syllabus-v1",
+    "QB00210-syllabus-v1",
+    "QB00214-syllabus-v1",
+    "QB00216-syllabus-v1",
+    "QB00219-syllabus-v1",
+    "QB00220-syllabus-v1",
+    "QB00485-syllabus-v1",
+    "QB00589-syllabus-v1",
+    "QB00593-syllabus-v1",
+    "QB00692-syllabus-v1",
+    "QB00712-syllabus-v1",
+    "QB00221-syllabus-v1",
+    "QB00225-syllabus-v1",
+    "QB00230-syllabus-v1",
+    "QB00231-syllabus-v1",
+    "QB00243-syllabus-v1",
+    "QB00246-syllabus-v1",
+    "QB00265-syllabus-v1",
+    "QB00266-syllabus-v1",
+    "QB00268-syllabus-v1",
+    "QB00542-syllabus-v1",
+    "QB00101-syllabus-v1",
+    "QB00102-syllabus-v1",
+    "QB00103-syllabus-v1",
+    "QB00104-syllabus-v1",
+    "QB00588-syllabus-v1",
+    "QB00592-syllabus-v1",
+    "QB00691-syllabus-v1",
+    "QB00711-syllabus-v1",
+    "QB00032-syllabus-v1",
+    "QB00033-syllabus-v1",
+    "QB00399",
+    "QB00934",
+    "QB00120-syllabus-v1",
+    "QB00129-syllabus-v1",
+    "QB00170-syllabus-v1",
+    "QB00175-syllabus-v1",
+    "QB00177-syllabus-v1",
+    "QB00178-syllabus-v1",
+    "QB00145-syllabus-v1",
+    "QB00277-syllabus-v1",
+    "QB00278-syllabus-v1",
+    "QB00026-syllabus-v1",
+    "QB00150-syllabus-v1",
+    "QB00151-syllabus-v1",
+    "QB00152-syllabus-v1",
+    "QB00273-syllabus-v1",
+    "QB00275-syllabus-v1",
+    "QB00404",
+    "QB00555-syllabus-v1",
+    "QB00687-syllabus-v1",
+    "QB00927",
+    "QB00029-syllabus-v1",
+    "QB00030-syllabus-v1",
+    "QB00043-syllabus-v1",
+    "QB00044-syllabus-v1",
+    "QB00046-syllabus-v1",
+    "QB00047-syllabus-v1",
+    "QB00048-syllabus-v1",
+    "QB00269-syllabus-v1",
+    "QB00270-syllabus-v1",
+    "QB00271-syllabus-v1",
+    "QB00272-syllabus-v1",
+    "QB00274-syllabus-v1",
+    "QB00279-syllabus-v1",
+    "QB00501-syllabus-v1",
+    "QB00554-syllabus-v1",
+    "QB00595-syllabus-v1",
+    "QB00596-syllabus-v1",
+    "QB00670-syllabus-v1",
+    "QB00686-syllabus-v1",
+    "QB00935",
+    "QB00093-syllabus-v1",
+    "QB00572-syllabus-v1",
+    "QB00654-syllabus-v1",
+    "QB00925",
+    "QB00939",
+    "QB00942",
+    "QB00090-syllabus-v1",
+    "QB00091-syllabus-v1",
+    "QB00402",
+    "QB00584-syllabus-v1",
+    "QB00165-syllabus-v1",
+    "QB00002-syllabus-v1",
+    "QB00086-syllabus-v1",
+    "QB00079-syllabus-v1",
+    "QB00081-syllabus-v1",
+    "QB00088-syllabus-v1",
+    "QB00089-syllabus-v1",
+    "QB00080-syllabus-v1",
+    "QB00558-syllabus-v1",
+    "QB00690-syllabus-v1",
+    "QB00924",
+    "QB00937",
+    "QB00077-syllabus-v1",
+    "QB00301",
+    "QB00392",
+    "QB00644-syllabus-v1",
+    "QB00078-syllabus-v1",
+    "QB00053-syllabus-v1",
+    "QB00411-syllabus-v1",
+    "QB00420",
+    "QB00503-syllabus-v1",
+    "QB00504-syllabus-v1",
+    "QB00506-syllabus-v1",
+    "QB00546-syllabus-v1",
+    "QB00566-syllabus-v1",
+    "QB00577-syllabus-v1",
+    "QB00583-syllabus-v1",
+    "QB00641-syllabus-v1",
+    "QB00665-syllabus-v1",
+    "QB00722-syllabus-v1",
+    "QB00752-syllabus-v1",
+    "QB00762-syllabus-v1",
+    "QB00052-syllabus-v1",
+    "QB00324",
+    "QB00557-syllabus-v1",
+    "QB00567-syllabus-v1",
+    "QB00666-syllabus-v1",
+    "QB00059-syllabus-v1",
+    "QB00069-syllabus-v1",
+    "QB00070-syllabus-v1",
+    "QB00075-syllabus-v1",
+    "QB00060-syllabus-v1",
+    "QB00062-syllabus-v1",
+    "QB00063-syllabus-v1",
+    "QB00065-syllabus-v1",
+    "QB00076-syllabus-v1",
+    "QB00144-syllabus-v1",
+    "QB00143-syllabus-v1",
+    "QB00042-syllabus-v1",
+    "QB00127-syllabus-v1",
+    "QB00281-syllabus-v1",
+    "QB00391",
+    "QB00444-syllabus-v1",
+    "QB00540-syllabus-v1",
+    "QB00604-syllabus-v1",
+    "QB00725-syllabus-v1",
+    "QB00731-syllabus-v1",
+    "QB00940",
+    "QB00299",
+    "QB00300",
+    "QB00356",
+    "QB00367",
+    "QB00401",
+    "QB00426-syllabus-v1",
+    "QB00431-syllabus-v1",
+    "QB00433-syllabus-v1",
+    "QB00539-syllabus-v1",
+    "QB00552-syllabus-v1",
+    "QB00564-syllabus-v1",
+    "QB00571-syllabus-v1",
+    "QB00578-syllabus-v1",
+    "QB00579-syllabus-v1",
+    "QB00581-syllabus-v1",
+    "QB00642-syllabus-v1",
+    "QB00643-syllabus-v1",
+    "QB00653-syllabus-v1",
+    "QB00680-syllabus-v1",
+    "QB00698-syllabus-v1",
+    "QB00730-syllabus-v1",
+    "QB00759-syllabus-v1",
+    "QB00760-syllabus-v1",
+    "QB00930",
+    "QB00945",
+    "QB00313",
+    "QB00329",
+    "QB00407",
+    "QB00441-syllabus-v1",
+    "QB00443-syllabus-v1",
+    "QB00556-syllabus-v1",
+    "QB00574-syllabus-v1",
+    "QB00613-syllabus-v1",
+    "QB00656-syllabus-v1",
+    "QB00671-syllabus-v1",
+    "QB00688-syllabus-v1",
+    "QB00353-syllabus-v1",
+    "QB00386-syllabus-v1",
+    "QB00400",
+    "QB00445-syllabus-v1",
+    "QB00446-syllabus-v1",
+    "QB00447-syllabus-v1",
+    "QB00449-syllabus-v1",
+    "QB00575-syllabus-v1",
+    "QB00609-syllabus-v1",
+    "QB00625-syllabus-v1",
+    "QB00629-syllabus-v1",
+    "QB00639-syllabus-v1",
+    "QB00695-syllabus-v1",
+    "QB00701-syllabus-v1",
+    "QB00727-syllabus-v1",
+    "QB00382-syllabus-v1",
+    "QB00448-syllabus-v1",
+    "QB00452-syllabus-v1",
+    "QB00453-syllabus-v1",
+    "QB00454-syllabus-v1",
+    "QB00551-syllabus-v1",
+    "QB00553-syllabus-v1",
+    "QB00561-syllabus-v1",
+    "QB00587-syllabus-v1",
+    "QB00619-syllabus-v1",
+    "QB00677-syllabus-v1",
+    "QB00699-syllabus-v1",
+    "QB00723-syllabus-v1",
+    "QB00461-syllabus-v1",
+    "QB00466-syllabus-v1",
+    "QB00576-syllabus-v1",
+    "QB00640-syllabus-v1",
+    "QB00750-syllabus-v1",
+    "QB00462-syllabus-v1",
+    "QB00465-syllabus-v1",
+    "QB00568-syllabus-v1",
+    "QB00667-syllabus-v1",
+    "QB00590-syllabus-v1",
+    "QB00303",
+    "QB00374",
+    "QB00607-syllabus-v1",
+    "QB00616-syllabus-v1",
+    "QB00646-syllabus-v1",
+    "QB00715-syllabus-v1",
+    "QB00173-syllabus-v1",
+    "QB00468-syllabus-v1",
+    "QB00605-syllabus-v1",
+    "QB00713-syllabus-v1",
+    "QB00926",
+    "QB00474-syllabus-v1",
+    "QB00397-syllabus-v1",
+    "QB00477-syllabus-v1",
+    "QB00623-syllabus-v1",
+    "QB00737-syllabus-v1"
+  ],
+  "revisions": [
+    {
+      "id": "QB00034-syllabus-v1-r3",
+      "reviewedId": "QB00034-syllabus-v1",
+      "path": "stem",
+      "issue": "条件歧义"
+    },
+    {
+      "id": "QB00146-syllabus-v1-r3",
+      "reviewedId": "QB00146-syllabus-v1",
+      "path": "stem",
+      "issue": "条件歧义"
+    },
+    {
+      "id": "QB00092-syllabus-v1-coach-v1-r2-r3",
+      "reviewedId": "QB00092-syllabus-v1-coach-v1",
+      "path": "stem",
+      "issue": "条件歧义"
+    },
+    {
+      "id": "QB00055-syllabus-v1-r2",
+      "reviewedId": "QB00055-syllabus-v1",
+      "path": "hints[2].text",
+      "issue": "提示过早"
+    },
+    {
+      "id": "QB00217-syllabus-v1-r2",
+      "reviewedId": "QB00217-syllabus-v1",
+      "path": "hints[0].text",
+      "issue": "提示偏题"
+    },
+    {
+      "id": "QB00074-syllabus-v1-coach-v1-r2",
+      "reviewedId": "QB00074-syllabus-v1-coach-v1",
+      "path": "options[id=C].text",
+      "issue": "理由表述"
+    },
+    {
+      "id": "QB00074-syllabus-v1-coach-v1-r2",
+      "reviewedId": "QB00074-syllabus-v1-coach-v1",
+      "path": "hints[0].text",
+      "issue": "提示偏题"
+    },
+    {
+      "id": "QB00087-syllabus-v1-coach-v1-r2",
+      "reviewedId": "QB00087-syllabus-v1-coach-v1",
+      "path": "options[id=B].text",
+      "issue": "理由表述"
+    },
+    {
+      "id": "QB00193-syllabus-v1-coach-v1-r2",
+      "reviewedId": "QB00193-syllabus-v1-coach-v1",
+      "path": "stem",
+      "issue": "条件歧义"
+    },
+    {
+      "id": "QB00227-syllabus-v1-coach-v1-r2",
+      "reviewedId": "QB00227-syllabus-v1-coach-v1",
+      "path": "options[id=A].text",
+      "issue": "理由表述"
+    },
+    {
+      "id": "QB00256-syllabus-v1-coach-v1-r2",
+      "reviewedId": "QB00256-syllabus-v1-coach-v1",
+      "path": "options[id=C].text",
+      "issue": "理由表述"
+    },
+    {
+      "id": "QB00276-syllabus-v1-coach-v1-r2",
+      "reviewedId": "QB00276-syllabus-v1-coach-v1",
+      "path": "options[id=B].text",
+      "issue": "理由表述"
+    },
+    {
+      "id": "QB00328",
+      "reviewedId": "QB00328",
+      "path": "参考图附件",
+      "issue": "图示缺失"
+    },
+    {
+      "id": "QB00331",
+      "reviewedId": "QB00331",
+      "path": "stem",
+      "issue": "条件歧义"
+    },
+    {
+      "id": "QB00376",
+      "reviewedId": "QB00376",
+      "path": "stem",
+      "issue": "条件歧义"
+    },
+    {
+      "id": "QB00383",
+      "reviewedId": "QB00383",
+      "path": "参考图附件",
+      "issue": "图示缺失"
+    },
+    {
+      "id": "QB00388",
+      "reviewedId": "QB00388",
+      "path": "stem",
+      "issue": "条件歧义"
+    },
+    {
+      "id": "QB00513-syllabus-v1-coach-v1-r2",
+      "reviewedId": "QB00513-syllabus-v1-coach-v1",
+      "path": "answer.explanation",
+      "issue": "解析表述"
+    },
+    {
+      "id": "QB00674-syllabus-v1-coach-v1-r2",
+      "reviewedId": "QB00674-syllabus-v1-coach-v1",
+      "path": "options[id=A].text",
+      "issue": "理由表述"
+    },
+    {
+      "id": "QB00921",
+      "reviewedId": "QB00921",
+      "path": "stem",
+      "issue": "条件歧义"
+    },
+    {
+      "id": "QB00922",
+      "reviewedId": "QB00922",
+      "path": "stem",
+      "issue": "条件歧义"
+    },
+    {
+      "id": "QB00933",
+      "reviewedId": "QB00933",
+      "path": "stem",
+      "issue": "条件歧义"
+    },
+    {
+      "id": "QB00009-syllabus-v1",
+      "reviewedId": "QB00009-syllabus-v1",
+      "path": "feedback.fallback",
+      "issue": "错因不符"
+    },
+    {
+      "id": "QB00011-syllabus-v1",
+      "reviewedId": "QB00011-syllabus-v1",
+      "path": "feedback.fallback",
+      "issue": "错因不符"
+    },
+    {
+      "id": "QB00012-syllabus-v1",
+      "reviewedId": "QB00012-syllabus-v1",
+      "path": "feedback.fallback",
+      "issue": "错因不符"
+    },
+    {
+      "id": "QB00014-syllabus-v1",
+      "reviewedId": "QB00014-syllabus-v1",
+      "path": "hints[1].text",
+      "issue": "提示过早"
+    },
+    {
+      "id": "QB00017-syllabus-v1",
+      "reviewedId": "QB00017-syllabus-v1",
+      "path": "feedback.fallback",
+      "issue": "错因不符"
+    },
+    {
+      "id": "QB00019-syllabus-v1",
+      "reviewedId": "QB00019-syllabus-v1",
+      "path": "feedback.fallback",
+      "issue": "错因不符"
+    },
+    {
+      "id": "QB00038-syllabus-v1",
+      "reviewedId": "QB00038-syllabus-v1",
+      "path": "feedback.fallback",
+      "issue": "错因不符"
+    },
+    {
+      "id": "QB00108-syllabus-v1",
+      "reviewedId": "QB00108-syllabus-v1",
+      "path": "feedback.fallback",
+      "issue": "错因不符"
+    },
+    {
+      "id": "QB00112-syllabus-v1",
+      "reviewedId": "QB00112-syllabus-v1",
+      "path": "hints[1].text",
+      "issue": "提示偏题"
+    },
+    {
+      "id": "QB00114-syllabus-v1",
+      "reviewedId": "QB00114-syllabus-v1",
+      "path": "hints[1].text",
+      "issue": "提示偏题"
+    },
+    {
+      "id": "QB00114-syllabus-v1",
+      "reviewedId": "QB00114-syllabus-v1",
+      "path": "feedback.fallback",
+      "issue": "错因不符"
+    },
+    {
+      "id": "QB00115-syllabus-v1",
+      "reviewedId": "QB00115-syllabus-v1",
+      "path": "hints[1].text",
+      "issue": "提示偏题"
+    },
+    {
+      "id": "QB00115-syllabus-v1",
+      "reviewedId": "QB00115-syllabus-v1",
+      "path": "feedback.fallback",
+      "issue": "错因不符"
+    },
+    {
+      "id": "QB00121-syllabus-v1",
+      "reviewedId": "QB00121-syllabus-v1",
+      "path": "feedback.fallback",
+      "issue": "错因不符"
+    },
+    {
+      "id": "QB00122-syllabus-v1",
+      "reviewedId": "QB00122-syllabus-v1",
+      "path": "feedback.fallback",
+      "issue": "错因不符"
+    },
+    {
+      "id": "QB00124-syllabus-v1",
+      "reviewedId": "QB00124-syllabus-v1",
+      "path": "feedback.fallback",
+      "issue": "错因不符"
+    },
+    {
+      "id": "QB00128-syllabus-v1",
+      "reviewedId": "QB00128-syllabus-v1",
+      "path": "feedback.fallback",
+      "issue": "错因不符"
+    },
+    {
+      "id": "QB00130-syllabus-v1",
+      "reviewedId": "QB00130-syllabus-v1",
+      "path": "feedback.wrong[\"800\"]",
+      "issue": "错因不符"
+    },
+    {
+      "id": "QB00134-syllabus-v1",
+      "reviewedId": "QB00134-syllabus-v1",
+      "path": "feedback.fallback",
+      "issue": "错因不符"
+    },
+    {
+      "id": "QB00171-syllabus-v1",
+      "reviewedId": "QB00171-syllabus-v1",
+      "path": "hints[1].text",
+      "issue": "提示偏题"
+    },
+    {
+      "id": "QB00172-syllabus-v1",
+      "reviewedId": "QB00172-syllabus-v1",
+      "path": "hints[1].text",
+      "issue": "提示偏题"
+    },
+    {
+      "id": "QB00218-syllabus-v1",
+      "reviewedId": "QB00218-syllabus-v1",
+      "path": "hints[0].text",
+      "issue": "提示偏题"
+    },
+    {
+      "id": "QB00282-syllabus-v1",
+      "reviewedId": "QB00282-syllabus-v1",
+      "path": "feedback.fallback",
+      "issue": "错因不符"
+    },
+    {
+      "id": "QB00365",
+      "reviewedId": "QB00365",
+      "path": "hints[1].text",
+      "issue": "提示偏题"
+    },
+    {
+      "id": "QB00410-syllabus-v1",
+      "reviewedId": "QB00410-syllabus-v1",
+      "path": "feedback.fallback",
+      "issue": "错因不符"
+    },
+    {
+      "id": "QB00493-syllabus-v1",
+      "reviewedId": "QB00493-syllabus-v1",
+      "path": "feedback.fallback",
+      "issue": "错因不符"
+    },
+    {
+      "id": "QB00495-syllabus-v1",
+      "reviewedId": "QB00495-syllabus-v1",
+      "path": "feedback.fallback",
+      "issue": "错因不符"
+    },
+    {
+      "id": "QB00569-syllabus-v1",
+      "reviewedId": "QB00569-syllabus-v1",
+      "path": "feedback.fallback",
+      "issue": "错因不符"
+    },
+    {
+      "id": "QB00594-syllabus-v1",
+      "reviewedId": "QB00594-syllabus-v1",
+      "path": "feedback.fallback",
+      "issue": "错因不符"
+    },
+    {
+      "id": "QB00603-syllabus-v1",
+      "reviewedId": "QB00603-syllabus-v1",
+      "path": "hints[1].text",
+      "issue": "提示偏题"
+    },
+    {
+      "id": "QB00610-syllabus-v1",
+      "reviewedId": "QB00610-syllabus-v1",
+      "path": "hints[1].text",
+      "issue": "提示偏题"
+    },
+    {
+      "id": "QB00617-syllabus-v1",
+      "reviewedId": "QB00617-syllabus-v1",
+      "path": "hints[1].text",
+      "issue": "提示偏题"
+    },
+    {
+      "id": "QB00626-syllabus-v1",
+      "reviewedId": "QB00626-syllabus-v1",
+      "path": "hints[1].text",
+      "issue": "提示偏题"
+    },
+    {
+      "id": "QB00651-syllabus-v1",
+      "reviewedId": "QB00651-syllabus-v1",
+      "path": "feedback.fallback",
+      "issue": "错因不符"
+    },
+    {
+      "id": "QB00668-syllabus-v1",
+      "reviewedId": "QB00668-syllabus-v1",
+      "path": "feedback.fallback",
+      "issue": "错因不符"
+    },
+    {
+      "id": "QB00693-syllabus-v1",
+      "reviewedId": "QB00693-syllabus-v1",
+      "path": "hints[1].text",
+      "issue": "提示偏题"
+    },
+    {
+      "id": "QB00716-syllabus-v1",
+      "reviewedId": "QB00716-syllabus-v1",
+      "path": "hints[1].text",
+      "issue": "提示偏题"
+    },
+    {
+      "id": "QB00724-syllabus-v1",
+      "reviewedId": "QB00724-syllabus-v1",
+      "path": "hints[1].text",
+      "issue": "提示偏题"
+    },
+    {
+      "id": "QB00751-syllabus-v1",
+      "reviewedId": "QB00751-syllabus-v1",
+      "path": "feedback.fallback",
+      "issue": "错因不符"
+    },
+    {
+      "id": "QB00923",
+      "reviewedId": "QB00923",
+      "path": "feedback.fallback",
+      "issue": "错因不符"
+    },
+    {
+      "id": "QB00936",
+      "reviewedId": "QB00936",
+      "path": "hints[1].text",
+      "issue": "提示偏题"
+    },
+    {
+      "id": "QB00941",
+      "reviewedId": "QB00941",
+      "path": "feedback.fallback",
+      "issue": "错因不符"
+    },
+    {
+      "id": "QB00020-coach-v1",
+      "reviewedId": "QB00020-coach-v1",
+      "path": "hints[1].text",
+      "issue": "提示过早"
+    },
+    {
+      "id": "QB00022-r2",
+      "reviewedId": "QB00022",
+      "path": "hints[1].text",
+      "issue": "提示偏题"
+    },
+    {
+      "id": "QB00136-syllabus-v1-coach-v1-r2",
+      "reviewedId": "QB00136-syllabus-v1-coach-v1",
+      "path": "hints[2].text",
+      "issue": "提示过早"
+    },
+    {
+      "id": "QB00157-syllabus-v1-coach-v1-r2",
+      "reviewedId": "QB00157-syllabus-v1-coach-v1",
+      "path": "hints[2].text",
+      "issue": "提示过早"
+    },
+    {
+      "id": "QB00169-syllabus-v1",
+      "reviewedId": "QB00169-syllabus-v1",
+      "path": "feedback.fallback",
+      "issue": "错因不符"
+    },
+    {
+      "id": "QB00241-syllabus-v1-coach-v1-r2",
+      "reviewedId": "QB00241-syllabus-v1-coach-v1",
+      "path": "hints[2].text",
+      "issue": "提示偏题"
+    },
+    {
+      "id": "QB00262-syllabus-v1",
+      "reviewedId": "QB00262-syllabus-v1",
+      "path": "hints[1].text",
+      "issue": "提示偏题"
+    },
+    {
+      "id": "QB00262-syllabus-v1",
+      "reviewedId": "QB00262-syllabus-v1",
+      "path": "feedback.fallback",
+      "issue": "错因不符"
+    },
+    {
+      "id": "QB00467-syllabus-v1-r2",
+      "reviewedId": "QB00467-syllabus-v1",
+      "path": "feedback.wrong[\"0\"]",
+      "issue": "错因不符"
+    },
+    {
+      "id": "QB00472-syllabus-v1",
+      "reviewedId": "QB00472-syllabus-v1",
+      "path": "feedback.wrong[\"0\"]",
+      "issue": "错因不符"
+    },
+    {
+      "id": "QB00490-syllabus-v1-coach-v1-r2",
+      "reviewedId": "QB00490-syllabus-v1-coach-v1",
+      "path": "hints[2].text",
+      "issue": "提示过早"
+    },
+    {
+      "id": "QB00543-syllabus-v1",
+      "reviewedId": "QB00543-syllabus-v1",
+      "path": "feedback.wrong[\"3\"]",
+      "issue": "错因不符"
+    },
+    {
+      "id": "QB00565-syllabus-v1",
+      "reviewedId": "QB00565-syllabus-v1",
+      "path": "feedback.wrong[\"0\"]",
+      "issue": "错因不符"
+    },
+    {
+      "id": "QB00598-syllabus-v1-r2",
+      "reviewedId": "QB00598-syllabus-v1",
+      "path": "feedback.wrong[\"0\"]",
+      "issue": "错因不符"
+    },
+    {
+      "id": "QB00664-syllabus-v1",
+      "reviewedId": "QB00664-syllabus-v1",
+      "path": "feedback.wrong[\"0\"]",
+      "issue": "错因不符"
+    }
+  ]
+}

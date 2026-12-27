@@ -5,8 +5,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { ProgressError } from '#app/core/attempts'
 import { AI_PROXY_ROUTES, AI_PROXY_TARGETS } from '#app/ai/proxy'
 import { buildPage } from './build.mjs'
-import { loadData, read, root } from './data.mjs'
+import { read, root } from './data.mjs'
 import { openProgress } from './progress.mjs'
+import { practiceState } from '#app/core/practice'
 
 const defaultFile = fileURLToPath(new URL('local/brainsheet.db',root))
 const AI_PROXY_BODY_LIMIT = 1024 * 1024
@@ -144,10 +145,13 @@ async function handleAiProxy(req, res, route, { aiProxyFetch, proxyTimeoutMs }) 
 export function createAppServer({
   filename = defaultFile,
   now = Date.now,
-  exercises = loadData().exercises,
+  exercises = null,
   aiProxyFetch = defaultFetch,
   proxyTimeoutMs = 60000
 } = {}) {
+  const practice = JSON.parse(read('data/practice.json'))
+  const bank = new Map(practice.map(q => [q.id,q]))
+  const paths = new Map(JSON.parse(read('data/training-paths.json')).map(p => [p.id,p]))
   const store = openProgress(filename)
   const server = createServer(async (req,res) => {
     const path = req.url.split('?')[0]
@@ -169,9 +173,21 @@ export function createAppServer({
     }
     if (path.startsWith('/api/')) {
       try {
+        if (path === '/api/practice' || path.startsWith('/api/practice/')) {
+          if (!isSameOrigin(req)) throw new ProgressError(403,'仅允许同源请求')
+          if (path === '/api/practice') {
+            if (req.method !== 'GET') throw new ProgressError(405,'请求方法无效')
+            return json(res,200,practiceState(practice,paths,store.practiceAll(bank),now()))
+          }
+          const q = bank.get(path.slice('/api/practice/'.length))
+          if (!q) throw new ProgressError(404,'题目不存在')
+          if (req.method !== 'PUT') throw new ProgressError(405,'请求方法无效')
+          return json(res,200,store.practiceSave(q,await readBody(req),now,paths.get(q.pathId)))
+        }
         const id = path.match(/^\/api\/progress\/([a-z][a-z0-9-]*)$/)?.[1]
         if (!id && path !== '/api/progress') throw new ProgressError(404,'接口不存在')
         if (req.method !== (id ? 'PUT' : 'GET')) throw new ProgressError(405,'请求方法无效')
+        if (exercises === null) throw new ProgressError(410,'旧训练已停用，请刷新页面')
         const data = id ? store.save(exercises,id,await readBody(req),now) : store.all()
         json(res,200,data)
       } catch (error) {

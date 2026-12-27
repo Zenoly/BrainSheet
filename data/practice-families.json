@@ -1,0 +1,952 @@
+[
+  {
+    "kind": "相同任务",
+    "name": "与非表达三式",
+    "ids": [
+      "QB00314",
+      "QB00358"
+    ]
+  },
+  {
+    "kind": "相同任务",
+    "name": "四点链传递闭包",
+    "ids": [
+      "QB00404",
+      "QB00944"
+    ]
+  },
+  {
+    "kind": "相同任务",
+    "name": "13个顶点树的叶数",
+    "ids": [
+      "QB00394-r2",
+      "QB00601-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "相同任务",
+    "name": "已知二三四度点求叶数",
+    "ids": [
+      "QB00413-coach-v1",
+      "QB00924"
+    ]
+  },
+  {
+    "kind": "相同任务",
+    "name": "五边形加一条叶边",
+    "ids": [
+      "QB00301",
+      "QB00580-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "相同任务",
+    "name": "新乘法的单位元",
+    "ids": [
+      "QB00312-coach-v1",
+      "QB00573-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "相同任务",
+    "name": "五位专家评五本书",
+    "ids": [
+      "QB00384-r2",
+      "QB00444-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "相同任务",
+    "name": "2310的奇因子",
+    "ids": [
+      "QB00391",
+      "QB00432-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "相同任务",
+    "name": "两类各五人交替站队",
+    "ids": [
+      "QB00356",
+      "QB00424-syllabus-v1",
+      "QB00428-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "相同任务",
+    "name": "相同字母的全排列",
+    "ids": [
+      "QB00300",
+      "QB00425-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "相同任务",
+    "name": "六对中指定三对相邻",
+    "ids": [
+      "QB00338-r2",
+      "QB00427-r2",
+      "QB00564-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "相同任务",
+    "name": "五男三女，女不相邻",
+    "ids": [
+      "QB00367",
+      "QB00429-r2"
+    ]
+  },
+  {
+    "kind": "相同任务",
+    "name": "十一人按4、3、0、4分组",
+    "ids": [
+      "QB00379",
+      "QB00430-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "相同任务",
+    "name": "五师三生围桌插空",
+    "ids": [
+      "QB00390-r2",
+      "QB00431-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "相同任务",
+    "name": "八选六再分三对",
+    "ids": [
+      "QB00419-coach-v1",
+      "QB00437-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "相同任务",
+    "name": "六个相同球分给三人",
+    "ids": [
+      "QB00313",
+      "QB00439-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "相同任务",
+    "name": "总数20的四元下界方程",
+    "ids": [
+      "QB00329",
+      "QB00440-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "相同任务",
+    "name": "三种笔选五支",
+    "ids": [
+      "QB00346-r2",
+      "QB00441-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "相同任务",
+    "name": "四球三盒满射",
+    "ids": [
+      "QB00303",
+      "QB00438-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "相同任务",
+    "name": "六件不同物品分五个无标号非空组",
+    "ids": [
+      "QB00374",
+      "QB00442-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "相同任务",
+    "name": "四对至少一对不相邻",
+    "ids": [
+      "QB00372-r2",
+      "QB00468-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "相同任务",
+    "name": "四个字母避开两个双字串",
+    "ids": [
+      "QB00315-r2",
+      "QB00467-syllabus-v1-r2"
+    ]
+  },
+  {
+    "kind": "相同任务",
+    "name": "六个字母避开三字串和双字串",
+    "ids": [
+      "QB00408-r2",
+      "QB00471-syllabus-v1-r2"
+    ]
+  },
+  {
+    "kind": "相同任务",
+    "name": "全体面三角形求边数",
+    "ids": [
+      "QB00323",
+      "QB00381"
+    ]
+  },
+  {
+    "kind": "相同任务",
+    "name": "邻接矩阵维数",
+    "ids": [
+      "QB00402",
+      "QB00421"
+    ]
+  },
+  {
+    "kind": "相同任务",
+    "name": "交替且女生末位",
+    "ids": [
+      "QB00401",
+      "QB00418"
+    ]
+  },
+  {
+    "kind": "相同任务",
+    "name": "提取二重几何级数系数",
+    "ids": [
+      "QB00321",
+      "QB00369"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "同一三变量公式的大小项",
+    "ids": [
+      "QB00485-syllabus-v1",
+      "QB00589-syllabus-v1",
+      "QB00593-syllabus-v1",
+      "QB00692-syllabus-v1",
+      "QB00712-syllabus-v1",
+      "QB00352"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "前提矛盾与满足赋值",
+    "ids": [
+      "QB00377",
+      "QB00542-syllabus-v1",
+      "QB00718-syllabus-v1-coach-v1-r2"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "有限域量词消去与计数",
+    "ids": [
+      "QB00588-syllabus-v1",
+      "QB00592-syllabus-v1",
+      "QB00691-syllabus-v1",
+      "QB00711-syllabus-v1",
+      "QB00351"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "达标与资格方向",
+    "ids": [
+      "QB00486-syllabus-v1-coach-v1-r2",
+      "QB00398"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "否定居住者的全称条件",
+    "ids": [
+      "QB00294",
+      "QB00523-syllabus-v1-coach-v1-r2",
+      "QB00637-syllabus-v1-coach-v1-r2"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "异人约束与指纹",
+    "ids": [
+      "QB00507-syllabus-v1-coach-v1-r2",
+      "QB00753-syllabus-v1-coach-v1-r2",
+      "QB00412"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "每台有解与共同解",
+    "ids": [
+      "QB00512-syllabus-v1-coach-v1-r2",
+      "QB00706-syllabus-v1-coach-v1-r2"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "存在与唯一后继",
+    "ids": [
+      "QB00511-syllabus-v1-coach-v1-r2",
+      "QB00717-syllabus-v1-coach-v1-r2",
+      "QB00376"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "存在蕴含的见证",
+    "ids": [
+      "QB00385-syllabus-v1-coach-v1-r2",
+      "QB00624-syllabus-v1-coach-v1-r2",
+      "QB00726-syllabus-v1-coach-v1-r2"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "对称差与直积计数",
+    "ids": [
+      "QB00410-syllabus-v1",
+      "QB00493-syllabus-v1",
+      "QB00751-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "子集奇偶配对",
+    "ids": [
+      "QB00569-syllabus-v1",
+      "QB00651-syllabus-v1",
+      "QB00308"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "4、5、6倍数的容斥",
+    "ids": [
+      "QB00120-syllabus-v1",
+      "QB00129-syllabus-v1",
+      "QB00170-syllabus-v1",
+      "QB00176-syllabus-v1",
+      "QB00178-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "固定序偶抽屉计数",
+    "ids": [
+      "QB00476-syllabus-v1",
+      "QB00627-syllabus-v1",
+      "QB00633-syllabus-v1",
+      "QB00661-syllabus-v1",
+      "QB00704-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "差集恒等式",
+    "ids": [
+      "QB00618-syllabus-v1-coach-v1-r2",
+      "QB00422"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "同一关系的幂与复合",
+    "ids": [
+      "QB00345",
+      "QB00555-syllabus-v1",
+      "QB00687-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "对称差的像与原像",
+    "ids": [
+      "QB00543-syllabus-v1",
+      "QB00719-syllabus-v1",
+      "QB00378"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "恒等关系的双重性质",
+    "ids": [
+      "QB00021-syllabus-v1-coach-v1-r2",
+      "QB00349",
+      "QB00375",
+      "QB00610-syllabus-v1",
+      "QB00626-syllabus-v1",
+      "QB00693-syllabus-v1",
+      "QB00716-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "划分块平方和",
+    "ids": [
+      "QB00030-syllabus-v1",
+      "QB00554-syllabus-v1",
+      "QB00686-syllabus-v1",
+      "QB00344-r2"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "整除关系的覆盖计数",
+    "ids": [
+      "QB00046-syllabus-v1",
+      "QB00269-syllabus-v1",
+      "QB00270-syllabus-v1",
+      "QB00271-syllabus-v1",
+      "QB00272-syllabus-v1",
+      "QB00274-syllabus-v1",
+      "QB00501-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "正因子最长链",
+    "ids": [
+      "QB00596-syllabus-v1",
+      "QB00670-syllabus-v1",
+      "QB00328"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "并上固定集诱导划分",
+    "ids": [
+      "QB00603-syllabus-v1",
+      "QB00724-syllabus-v1",
+      "QB00383"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "同起点条件推出对称或传递",
+    "ids": [
+      "QB00396-syllabus-v1-coach-v1-r2",
+      "QB00622-syllabus-v1-coach-v1-r2",
+      "QB00736-syllabus-v1-coach-v1-r2"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "有限单射计数",
+    "ids": [
+      "QB00594-syllabus-v1",
+      "QB00668-syllabus-v1",
+      "QB00941",
+      "QB00326",
+      "QB00389"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "最长路端点下界",
+    "ids": [
+      "QB00363-syllabus-v1-r2",
+      "QB00628-syllabus-v1-r2",
+      "QB00705-syllabus-v1-r2"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "简单无向图握手计数",
+    "ids": [
+      "QB00572-syllabus-v1",
+      "QB00654-syllabus-v1",
+      "QB00942",
+      "QB00925"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "哈夫曼树带权路径长度",
+    "ids": [
+      "QB00121-syllabus-v1",
+      "QB00122-syllabus-v1",
+      "QB00124-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "平均度反求树的阶",
+    "ids": [
+      "QB00558-syllabus-v1",
+      "QB00690-syllabus-v1",
+      "QB00348"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "一二五度树",
+    "ids": [
+      "QB00394-r2",
+      "QB00601-syllabus-v1",
+      "QB00734-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "单圈加叶边",
+    "ids": [
+      "QB00301",
+      "QB00580-syllabus-v1",
+      "QB00644-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "最小面度给出上界",
+    "ids": [
+      "QB00411-syllabus-v1",
+      "QB00503-syllabus-v1",
+      "QB00752-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "三角面平面图",
+    "ids": [
+      "QB00506-syllabus-v1",
+      "QB00546-syllabus-v1",
+      "QB00566-syllabus-v1",
+      "QB00665-syllabus-v1",
+      "QB00722-syllabus-v1",
+      "QB00323",
+      "QB00381"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "欧拉公式给边数",
+    "ids": [
+      "QB00577-syllabus-v1",
+      "QB00641-syllabus-v1",
+      "QB00298"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "总度反求平面图边面数",
+    "ids": [
+      "QB00420",
+      "QB00583-syllabus-v1",
+      "QB00762-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "奇圈边着色",
+    "ids": [
+      "QB00324",
+      "QB00567-syllabus-v1",
+      "QB00666-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "二部图色数",
+    "ids": [
+      "QB00557-syllabus-v1",
+      "QB00689-syllabus-v1-coach-v1-r2",
+      "QB00347",
+      "QB00368"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "有理数上的单位元",
+    "ids": [
+      "QB00312-coach-v1",
+      "QB00573-syllabus-v1",
+      "QB00655-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "由群阶与子群阶数陪集",
+    "ids": [
+      "QB00037-syllabus-v1",
+      "QB00039-syllabus-v1",
+      "QB00042-syllabus-v1",
+      "QB00283-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "五位专家独立审书",
+    "ids": [
+      "QB00384-r2",
+      "QB00444-syllabus-v1",
+      "QB00604-syllabus-v1",
+      "QB00725-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "奇因子个数",
+    "ids": [
+      "QB00391",
+      "QB00432-syllabus-v1",
+      "QB00540-syllabus-v1",
+      "QB00731-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "两类等人数交替",
+    "ids": [
+      "QB00299",
+      "QB00356",
+      "QB00424-syllabus-v1",
+      "QB00428-syllabus-v1",
+      "QB00552-syllabus-v1",
+      "QB00578-syllabus-v1",
+      "QB00642-syllabus-v1",
+      "QB00698-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "同字母排列",
+    "ids": [
+      "QB00300",
+      "QB00425-syllabus-v1",
+      "QB00579-syllabus-v1",
+      "QB00643-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "夫妻圆排捆绑",
+    "ids": [
+      "QB00310-r2",
+      "QB00426-syllabus-v1",
+      "QB00571-syllabus-v1",
+      "QB00653-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "六对中指定若干相邻",
+    "ids": [
+      "QB00338-r2",
+      "QB00427-r2",
+      "QB00564-syllabus-v1",
+      "QB00680-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "排队插空",
+    "ids": [
+      "QB00367",
+      "QB00429-r2",
+      "QB00930"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "按四组人数分学生",
+    "ids": [
+      "QB00379",
+      "QB00430-syllabus-v1",
+      "QB00544-syllabus-v1",
+      "QB00720-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "教师学生圆排插空",
+    "ids": [
+      "QB00390-r2",
+      "QB00431-syllabus-v1",
+      "QB00539-syllabus-v1",
+      "QB00730-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "末位性别固定",
+    "ids": [
+      "QB00401",
+      "QB00581-syllabus-v1",
+      "QB00759-syllabus-v1",
+      "QB00760-syllabus-v1",
+      "QB00418"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "选择六人配对",
+    "ids": [
+      "QB00419-coach-v1",
+      "QB00437-syllabus-v1",
+      "QB00761-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "相同球或笔分三类",
+    "ids": [
+      "QB00313",
+      "QB00346-r2",
+      "QB00439-syllabus-v1",
+      "QB00441-syllabus-v1",
+      "QB00556-syllabus-v1",
+      "QB00574-syllabus-v1",
+      "QB00656-syllabus-v1",
+      "QB00688-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "平移下界",
+    "ids": [
+      "QB00329",
+      "QB00440-syllabus-v1",
+      "QB00613-syllabus-v1",
+      "QB00671-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "求和上下限",
+    "ids": [
+      "QB00353-syllabus-v1",
+      "QB00445-syllabus-v1",
+      "QB00629-syllabus-v1",
+      "QB00695-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "互补选法",
+    "ids": [
+      "QB00386-syllabus-v1",
+      "QB00446-syllabus-v1",
+      "QB00625-syllabus-v1",
+      "QB00727-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "二项式指定次数",
+    "ids": [
+      "QB00447-syllabus-v1",
+      "QB00575-syllabus-v1",
+      "QB00639-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "去掉常数项",
+    "ids": [
+      "QB00449-syllabus-v1",
+      "QB00609-syllabus-v1",
+      "QB00701-syllabus-v1",
+      "QB00359"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "负二项式系数",
+    "ids": [
+      "QB00448-syllabus-v1",
+      "QB00453-syllabus-v1",
+      "QB00454-syllabus-v1",
+      "QB00551-syllabus-v1",
+      "QB00553-syllabus-v1",
+      "QB00587-syllabus-v1",
+      "QB00619-syllabus-v1",
+      "QB00699-syllabus-v1",
+      "QB00723-syllabus-v1",
+      "QB00321",
+      "QB00357",
+      "QB00369",
+      "QB00416"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "有上下界的生成函数",
+    "ids": [
+      "QB00452-syllabus-v1",
+      "QB00561-syllabus-v1",
+      "QB00677-syllabus-v1",
+      "QB00335"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "一阶等差",
+    "ids": [
+      "QB00461-syllabus-v1",
+      "QB00576-syllabus-v1",
+      "QB00640-syllabus-v1",
+      "QB00297"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "减7平移后递推",
+    "ids": [
+      "QB00466-syllabus-v1",
+      "QB00750-syllabus-v1",
+      "QB00409"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "乘3加1递推",
+    "ids": [
+      "QB00462-syllabus-v1",
+      "QB00568-syllabus-v1",
+      "QB00667-syllabus-v1",
+      "QB00325"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "特征根2和3",
+    "ids": [
+      "QB00463-syllabus-v1",
+      "QB00612-syllabus-v1",
+      "QB00681-syllabus-v1",
+      "QB00339"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "特征根1、3和−3",
+    "ids": [
+      "QB00464-syllabus-v1",
+      "QB00611-syllabus-v1",
+      "QB00694-syllabus-v1",
+      "QB00350"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "奇偶加至少一次",
+    "ids": [
+      "QB00455-syllabus-v1",
+      "QB00458-syllabus-v1",
+      "QB00591-syllabus-v1",
+      "QB00615-syllabus-v1",
+      "QB00645-syllabus-v1",
+      "QB00703-syllabus-v1",
+      "QB00302",
+      "QB00361"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "指定两字符均偶次",
+    "ids": [
+      "QB00457-syllabus-v1",
+      "QB00459-syllabus-v1",
+      "QB00602-syllabus-v1",
+      "QB00614-syllabus-v1",
+      "QB00672-syllabus-v1",
+      "QB00735-syllabus-v1",
+      "QB00395"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "无不动点的排列",
+    "ids": [
+      "QB00472-syllabus-v1",
+      "QB00473-syllabus-v1",
+      "QB00565-syllabus-v1",
+      "QB00590-syllabus-v1",
+      "QB00664-syllabus-v1",
+      "QB00360",
+      "QB00322"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "不同物品装有标号非空盒",
+    "ids": [
+      "QB00303",
+      "QB00438-syllabus-v1",
+      "QB00616-syllabus-v1",
+      "QB00646-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "多一件的无标号非空分组",
+    "ids": [
+      "QB00374",
+      "QB00442-syllabus-v1",
+      "QB00607-syllabus-v1",
+      "QB00715-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "至少一对夫妻不相邻",
+    "ids": [
+      "QB00372-r2",
+      "QB00468-syllabus-v1",
+      "QB00605-syllabus-v1",
+      "QB00713-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "两个不重叠的禁串",
+    "ids": [
+      "QB00315-r2",
+      "QB00408-r2",
+      "QB00467-syllabus-v1-r2",
+      "QB00471-syllabus-v1-r2",
+      "QB00598-syllabus-v1-r2",
+      "QB00749-syllabus-v1-r2"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "三人禁位值班",
+    "ids": [
+      "QB00469-syllabus-v1",
+      "QB00606-syllabus-v1",
+      "QB00714-syllabus-v1",
+      "QB00373"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "双色行模式抽屉",
+    "ids": [
+      "QB00397-syllabus-v1",
+      "QB00477-syllabus-v1",
+      "QB00623-syllabus-v1",
+      "QB00737-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "前缀和抽屉",
+    "ids": [
+      "QB00478-syllabus-v1",
+      "QB00479-syllabus-v1",
+      "QB00480-syllabus-v1"
+    ]
+  },
+  {
+    "kind": "变式",
+    "name": "红度握手定理",
+    "ids": [
+      "QB00341-syllabus-v1-coach-v1-r2",
+      "QB00475-syllabus-v1",
+      "QB00631-syllabus-v1",
+      "QB00683-syllabus-v1"
+    ]
+  }
+]

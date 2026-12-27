@@ -1,6 +1,6 @@
 import { escapeHtml as esc } from '#app/components/html'
 
-const actions = { retest:'待复测', variant:'去训练' }
+const actions = { review:'到期复习', variant:'做变式', practice:'去训练' }
 const round = value => Math.round(value * 10) / 10
 
 function meta(entry) {
@@ -72,5 +72,5 @@ export function pendingPanel(db, result, profile, limit = 3) {
       '<span class="recommend-action">' + action + '</span></button>'
   })
   return '<div class="recommend-list">' + list.join('') + '</div>' +
-    '<p class="recommend-note">按五年模拟考频与训练得分排序 · 点击进入训练或考点</p>'
+    '<p class="recommend-note">优先到期复习与变式，再参考训练得分和五年模拟考频</p>'
 }

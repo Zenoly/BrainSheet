@@ -2,7 +2,17 @@
 
 在项目根目录运行 `npm run env:check`，确认当前 Node.js 与 [`.nvmrc`](../.nvmrc) 版本一致且内置 SQLite 可用，再运行 `npm run check`。无第三方 npm 依赖。Node 测试直接导入生产模块，任何一项失败都应先查原因，再重新构建。生成 HTML 前的失败可能留下上次构建文件，不能把它当作本次成功结果。
 
-## 训练验收 M1–M6
+## 考纲题库验收
+
+运行 `node --test tests/content-review-v3.test.js` 核验 75 题清单、试练分流、同题接触、旧数据兼容、25 小时后作答和跨章文风线索。运行 `node scripts/audit-style.mjs` 单独复算选项指标。训练浏览器回归包括参考图解码和 241 题独立离线版。
+
+运行 `node --test tests/content-training.test.js tests/content-math.test.js` 检查知识索引、先修依赖、错因、重复题、组卷、时间边界和独立数学复算。训练浏览器脚本还覆盖考纲卡解析、历史错因筛选、阶段跳转、复测锁定和离线到期复测。
+
+运行 `node --test tests/practice-review.test.js` 复查优先试练、考纲覆盖、按长度盲选、重复提示、重点题计算与分阶段记录。浏览器回归应覆盖试练筛选、重置、知识背诵往返及重启恢复。
+
+运行 `node --test tests/practice.test.js` 检查 598 道答案、提示计分、反馈、存储与旧接口停用。按原冒烟配置设置 CHROME_BIN 后运行 `node scripts/practice-smoke.mjs`。该脚本使用内存 SQLite、独立浏览器目录与临时离线页。
+
+## 历史训练验收 M1–M6（已停用）
 
 A 的进度测试已在基线中。运行 `node --test tests/coach-progress.test.js` 可验证临时库、重复提交、写失败、恢复、离线和时间边界。执行 `node --test tests/coach-content.test.js tests/coach-ai.test.js` 核对正式题库、判分和画像。注入时间和推荐替身仅用于接口验证。24 项冒烟覆盖看板和推荐面板。完成初测后，从“待掌握知识点”点选推荐，核对训练页选中的题目与推荐一致，返回后检查列表高度和排序。
 
@@ -59,7 +69,7 @@ Windows PowerShell 使用 `$env:BRAINSHEET_DB = Join-Path $env:TEMP ("coach-" + 
 | 知识点上下文与保留的 AI 详解 | `node --test tests/ai-topic-skill.test.js` | 单点/归纳上下文边界、范围与风格 Skill、Agent 上下文注入与通用模式隔离、入口与转义 |
 | 知识点 AI 轻解析 | `node --test tests/ai-light.test.js` | 轻解析单轮上下文、流式输出、无模型跳过、代理与脱敏、本地结果优先与关系校验不调用模型、页面无额外 AI 详解入口 |
 | 本机 AI 代理 | `node --test tests/ai-proxy.test.js` | 代理厂商预设与同源路径改写、固定上游转发、流式响应透传、同源/Host/方法/体积限制、错误透传与 Key 脱敏、离线构建不启用代理 |
-| 交互 | `npm start` 后用独立测试窗口打开 [冒烟页](http://127.0.0.1:8010/smoke) | 页首应出现 PASS，并报告 24 项。会短暂操作此来源的收藏，测试结束尝试恢复，勿与真实试用并发 |
+| 交互 | `npm start` 后用独立测试窗口打开 [冒烟页](http://127.0.0.1:8010/smoke) | 页首应出现 PASS，并报告 25 项，含默认三章、展开九章和收起后的章节学习进度。会短暂操作此来源的收藏，测试结束尝试恢复，勿与真实试用并发 |
 | 离线检查 | `npm run smoke` | 调用本机 Chrome，在临时配置中打开 file 地址，输出结果后清理临时目录。若找不到浏览器，请设置 CHROME_BIN |
 
 macOS 示例（在同一终端运行）：

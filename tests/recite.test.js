@@ -142,7 +142,7 @@ test('背诵入口在导航末位、橙色突出，弹窗独立且没有多余�
   const html = buildPage()
   const nav = html.match(/<nav[^>]*>([\s\S]*?)<\/nav>/)[1]
   const modes = [...nav.matchAll(/data-mode="([^"]+)"/g)].map(m => m[1])
-  assert.deepEqual(modes, ['board', 'pairs', 'saved', 'recite'])
+  assert.deepEqual(modes, ['board', 'pairs', 'recite'])
   assert.match(nav, /data-mode="recite" class="recite-entry"/)
   assert.match(html, /#nav \[data-mode="recite"\]/)
   assert.match(html, /<dialog id="recite-dialog"/)
