@@ -130,12 +130,12 @@ function guideRow(topic) {
   const meta = statusMeta[topic.status]
   return '<div class="status-guide-row"><span title="' + esc(topic.title) + '">' +
     esc(topic.title) + '</span><span><i class="status-dot ' + topic.status + '"></i>' +
-    meta.label + '</span><span>' + meta.color + '</span>' +
+    meta.label + '</span>' +
     '<button class="guide-go" data-coach="topic" data-code="' + esc(topic.code) + '">去学习</button></div>'
 }
 
 const guideHead = '<div class="status-guide-head"><span>类型</span><span>状态</span>' +
-  '<span>颜色</span><span></span></div>'
+  '<span>学习么</span></div>'
 
 export function chapterProgressGuide(db, progress, limit = 4) {
   const rows = guideTopics(db,progress).slice(0,limit).map(guideRow).join('')
