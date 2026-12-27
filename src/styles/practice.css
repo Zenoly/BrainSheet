@@ -14,8 +14,34 @@
   flex:1 1 230px;min-width:0;padding:10px 16px;margin:0;
 }
 #practice .pb-resources>details[open] { flex-basis:100% }
-#pb-syllabus :is(.pb-row,select,p,details) { margin-top:12px;line-height:1.7 }
+#pb-syllabus :is(.pb-row,p,details) { margin-top:12px;line-height:1.7 }
 #pb-syllabus summary { cursor:pointer;color:#8ce6d4 }
+.pb-card-tools { display:flex;align-items:center;gap:12px;margin-top:14px }
+.pb-card-tools select { flex:0 1 320px;text-overflow:ellipsis }
+#pb-syllabus .pb-card-tools :is(select,button) { height:42px;white-space:nowrap }
+.pb-card-steps { display:flex;flex:none }
+#pb-syllabus [data-step="-1"] { border-radius:9px 0 0 9px }
+#pb-syllabus [data-step="1"] { border-radius:0 9px 9px 0;margin-left:-1px }
+#pb-syllabus [data-step]:is(:hover,:focus-visible) { z-index:1 }
+.pb-card-steps button::before {
+  content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;
+  transform:rotate(135deg);
+}
+.pb-card-steps [data-step="1"]::before { order:1;transform:rotate(-45deg) }
+.pb-card-action { flex:none;margin-left:auto }
+#pb-syllabus .pb-card-action button {
+  background:#123b38;border-color:#347568;color:var(--mint);font-weight:600;
+}
+#pb-syllabus .pb-card-action button:hover { background:#18534c;border-color:var(--mint) }
+@media(max-width:740px) {
+  .pb-card-tools { flex-wrap:wrap;gap:8px }
+  .pb-card-tools select { flex-basis:100% }
+  #pb-syllabus .pb-card-tools button { font-size:.85rem;padding-inline:8px;gap:4px }
+}
+@media(max-width:370px) {
+  .pb-card-steps button::before { display:none }
+  #pb-syllabus .pb-card-tools button { padding-inline:5px }
+}
 #pb-solution :is(p,img) { margin-top:12px;line-height:1.7 }
 #pb-solution img { max-width:100%;width:580px;background:white;padding:8px;border-radius:8px }
 #pb-written { display:block;width:100%;resize:vertical;line-height:1.7;font-family:inherit;margin:8px 0 }

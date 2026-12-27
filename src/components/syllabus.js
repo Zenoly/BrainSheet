@@ -4,8 +4,13 @@ import { answer } from '#app/ai/answer'
 export function mountSyllabus(panel, db, groups, onChoose) {
   const cards = db.syllabusCards
   panel.innerHTML = '<summary>考纲背诵与自查 · '+cards.length+' 张卡</summary>'+
-    '<select aria-label="选择考纲卡"></select><div class="pb-study"></div>'
+    '<div class="pb-card-tools">'+
+      '<select aria-label="选择考纲卡"></select>'+
+      '<div class="pb-card-steps"><button data-step="-1">上一张</button><button data-step="1">下一张</button></div>'+
+      '<div class="pb-card-action"></div>'+
+    '</div><div class="pb-study"></div>'
   const select = panel.querySelector('select')
+  const action = panel.querySelector('.pb-card-action')
   const body = panel.querySelector('.pb-study')
   for (const t of cards) select.add(new Option(t.code+' · '+t.title,t.id))
   function render(id) {
@@ -13,10 +18,10 @@ export function mountSyllabus(panel, db, groups, onChoose) {
     select.value = id
     const task = t.selfCheck
     const count = groups[t.code]?.length
-    body.innerHTML = '<div class="pb-row"><button data-step="-1">上一张</button><button data-step="1">下一张</button>'+
-      (count ? '<button data-pb="topic" data-id="'+esc(t.code)+'">本考点训练 · '+count+' 题</button>' :
-        '<small>暂未开放计分训练</small>')+'</div>'+
-      '<h2>'+esc(t.title)+'</h2><details><summary>回想定义和公式，再展开核对</summary>'+
+    action.innerHTML = count
+      ? '<button data-pb="topic" data-id="'+esc(t.code)+'">本考点训练 · '+count+' 题</button>'
+      : '<small>暂无练习题</small>'
+    body.innerHTML = '<h2>'+esc(t.title)+'</h2><details><summary>回想定义和公式，再展开核对</summary>'+
       [['定义',t.definition],['公式或判据',t.formula],['例子',t.example],['易错点',t.pitfall],['方法',t.explanation]]
         .map(([k,v])=>'<p><strong>'+k+'</strong>　'+esc(v)+'</p>').join('')+'</details>'+
       (t.prerequisites.length ? '<div class="pb-row">先修 '+t.prerequisites.map(k=>
@@ -34,7 +39,7 @@ export function mountSyllabus(panel, db, groups, onChoose) {
     onChoose(db.courseById.get(id))
   }
   select.oninput = () => choose(select.value)
-  body.onclick = e => {
+  panel.onclick = e => {
     const {step,prereq} = e.target.dataset
     if (step) choose(cards[(select.selectedIndex+Number(step)+cards.length)%cards.length].id)
     if (prereq) choose(prereq)
