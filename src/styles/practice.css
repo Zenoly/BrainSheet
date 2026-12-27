@@ -22,7 +22,8 @@
 #pb-syllabus input { flex:1 1 190px }
 #practice .pb-path { margin:14px 0 }
 #practice .pb-path small { color:var(--muted) }
-#practice :is(input,select,button) {
+#pb-reason { display:block;width:100%;resize:vertical;line-height:1.65;font-family:inherit;margin:12px 0 }
+#practice :is(input,select,button,textarea) {
   max-width:100%;
   min-width:0;
   padding:9px 13px;

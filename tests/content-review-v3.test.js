@@ -11,33 +11,35 @@ import { RETEST_DELAY } from '#app/core/attempts'
 const load=name=>JSON.parse(read('data/'+name+'.json'))
 const bank=load('practice'), refs=load('practice-reference'), all=[...bank,...refs]
 const get=id=>all.find(t=>+t.id.slice(2,7)===id)
-const report=load('review-v3')
+const report=load('review-v3'), release=load('review-v4')
 
-test('独立试练 HTML 仅含 241 道练习，没有三阶段锁和其他题目数据',()=>{
+test('独立试练 HTML 仅含 243 道练习，没有三阶段锁和其他题目数据',()=>{
   const html=buildPage({trialOnly:true})
   const embedded=id=>JSON.parse(html.split('id="'+id+'">')[1].split('</script>')[0])
   const trial=embedded('practice-data')
-  assert.deepEqual(new Set(trial.map(t=>t.id)),new Set(report.trialIds))
+  assert.deepEqual(new Set(trial.map(t=>t.id)),new Set(release.trialIds))
   assert.ok(trial.every(t=>t.stage==='practice'&&!t.pathId&&!t.sameTaskIds))
   assert.equal(embedded('catalog').references.length,0)
   assert.equal(embedded('catalog').paths.length,0)
 })
 
-test('第二轮 75 题 79 处修改可追踪，241 试练和分流名单不重叠',()=>{
+test('第二轮 75 题 79 处修改可追踪，243 试练和分流名单不重叠',()=>{
   const trial=bank.filter(t=>t.trial)
-  assert.deepEqual(new Set(trial.map(t=>t.id)),new Set(report.trialIds))
-  assert.equal(trial.length,241)
-  assert.equal(trial.filter(t=>t.answer.mode==='integers').length,229)
-  assert.equal(new Set(trial.map(t=>t.syllabusId)).size,41)
-  assert.equal(bank.filter(t=>t.trialHold==='review').length,42)
+  assert.deepEqual(new Set(trial.map(t=>t.id)),new Set(release.trialIds))
+  assert.equal(trial.length,243)
+  assert.equal(trial.filter(t=>t.answer.mode==='integers').length,231)
+  assert.equal(new Set(trial.map(t=>t.syllabusId)).size,43)
+  assert.equal(bank.filter(t=>t.trialHold==='review').length,40)
   assert.equal(bank.filter(t=>t.trialHold==='repeat').length,10)
   assert.equal(report.revisions.length,79)
   const revised=new Set(report.revisions.map(m=>m.id))
   assert.equal(revised.size,75)
   assert.equal(refs.filter(t=>revised.has(t.id)).length,8)
   const originals=load('practice-families').filter(f=>f.kind==='相同任务')
-  assert.ok(originals.every(f=>f.ids.filter(id=>report.trialIds.includes(id)).length<=1))
-  for (const q of trial) assert.ok(!q.trialHold&&!revised.has(q.id))
+  assert.ok(originals.every(f=>f.ids.filter(id=>release.trialIds.includes(id)).length<=1))
+  assert.deepEqual(trial.filter(q=>revised.has(q.id)).map(t=>t.id.slice(0,7)),['QB00112','QB00941'])
+  for (const q of trial) assert.ok(!q.trialHold)
+  assert.deepEqual(trial.filter(q=>q.pendingReview).map(q=>q.id),[get(225).id])
   for (const m of report.revisions) {
     const q=all.find(t=>t.id===m.id)
     assert.equal(q.revision,'review-v3')

@@ -82,6 +82,10 @@ const result = answer(db, 'antisymmetry', 'R={(1,2),(2,1)}')
 
 ## 5　考纲练习
 
+`syllabusPlan(cards,items,records,now)` 按 knowledgeId 将题目归入唯一主卡，返回每卡的待训练数 pending、总数 total、优先级 priority 和可选的目标 questionId。各卡的 pending 之和等于全库“待训练”筛选量。尚未解锁的题包含在待训练数内，但不会推荐立即作答。到期或画像分低于 60 为高，有变式或待测为中，其余可练项为低。仅余预约或未解锁题显示待开放，已清空和无自动题时显示横线。此处使用训练进度分级，原有模拟考频只在其他视图使用。
+
+看板跳转时，有目标题则打开该考点的待训练列表，无目标题则进入对应考纲卡。卡片与考点菜单按 code 联动，切换章节按考纲编号前两位筛选。
+
 新版 `loadData(null)` 另含 syllabusCards、comparisons、paths、misconceptions、references。参考自查题的图在构建时以 SVG 数据地址嵌入，只在展开解答后显示。原有 byId 和 entries 继续管理速览和收藏，新增 courseById 管理考纲卡。完整数据口径见 [DATA.md](DATA.md)。
 
 练习视图包含 knowledgeId、topicIds、difficulty、points、stage。分组题含 pathId、nextId、locked、releaseAt、retestId。时间单位为毫秒。locked 为真时只发占位题干和空选项。服务端在写事务内校验阶段，未解锁、分组跳过或独立阶段索取提示均返回 409。离线版使用相同交互规则，完整数据在本地可见，不适合安全考试。
@@ -94,7 +98,11 @@ result.errorIds 为本次匹配的可能错因。记录 errorCounts 按每次提
 
 自由练习新增 view，查看解析但不提交，retry 收起解析。firstContactAt 记录首次练习操作，solutionSeenAt 记录首次展示完整解析，lastHelpAt 记录最近一次帮助或答案展示。maxHint 只记录主动提示最高级，displayedLevel 单独记录自动展示的完整解析。first 保存原有首分，firstAttempt 保存首次实际提交、原始规范化答案和当时是否已看过解析。旧成绩不推断为新版本的独立首答。
 
-首次实际提交无帮助且未接触同一任务时为 independent。看过解析或同题后首次作答为 exposed，使用提示为 assisted。短时间重练按上一次正误分 repeat 和 repair，延迟无提示复测为 retest。skip 计零分且不增加实际作答计数。independentStats 以独立首答中的答对数除以有效样本数，同题只计一次。九组试练同题用 sameTaskId 关联，十道 repeatOf 题在保留题首交满 24 小时后开放，期间再看帮助会推迟开放。
+首次实际提交无帮助且未接触同一任务时为 independent。看过解析或同题后首次作答为 exposed，使用提示为 assisted。短时间重练按上一次正误分 repeat 和 repair，延迟无提示复测为 retest。skip 计零分且不增加实际作答计数。independentStats 以独立首答中的答对数除以有效样本数，同题只计一次。按首次作答时间保留最早的一次。22 组自动训练同题用 sameTaskId 关联，十道 repeatOf 题在保留题首交满 24 小时后开放，期间再看帮助会推迟开放。
+
+判断推理首次加载时 options 为空。PUT /api/practice/{id} 先发 `{"action":"reason","revision":0,"input":{"verdict":"是","text":"自己的理由"}}`，revision 使用当前记录的版本号。返回 reason 和本轮随机的 choices。刷新不换序，重做重新排列。随后用更新后的 revision 提交 submit，input 为展示字母。不能使用底稿字母。结论和所选理由均正确才得分，自写文本仅留作对照。result.verdictRight、reasonRight 分开给出判断，firstAttempt.optionId 记录初次所选底稿键。错结论附加 ERR04。旧版记录按当时字母回显。
+
+自由题即时订正、带提示答对和看解析后首答都保留 24 小时预约。到期后无提示答对可解除。对记录中能确认的旧版即时订正，读取时恢复预约，下次正常保存时写回，不改首分。历史证据不足时不推断。
 
 QB00034、QB00092、QB00146 采用 -r3 版 ID。匹配送审 ID 按 reviewedId、previousId、id 的优先顺序。旧版本成绩保留在原键，未写入新版。QB00130 的错答 800 无法唯一确定错误类型，errorTypes.wrong 中该项为 null。
 

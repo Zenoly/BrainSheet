@@ -23,6 +23,16 @@ graph:'M12 3a3 3 0 1 0 .1 0M5 15a3 3 0 1 0 .1 0m14 0a3 3 0 1 0 .1 0M10 9l-4 6m8-
 export const icon=(id,w=18,fill=false)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="'+(fill?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+icons[id]+'"/></svg>'
 
 export const palette = {
+  '01': { color:'#c0a3ff', icon:'logic' },
+  '02': { color:'#deafff', icon:'logic' },
+  '03': { color:'#62bbff', icon:'set' },
+  '04': { color:'#ffb463', icon:'graph' },
+  '05': { color:'#ffc98b', icon:'graph' },
+  '06': { color:'#46e2c3', icon:'rel' },
+  '07': { color:'#82d4ff', icon:'matrix' },
+  '08': { color:'#9faeff', icon:'logic' },
+  '09': { color:'#78e6b6', icon:'set' },
+  '10': { color:'#ffadac', icon:'graph' },
   logic: { color: '#c0a3ff', icon: 'logic' },
   sets: { color: '#62bbff', icon: 'set' },
   relations: { color: '#46e2c3', icon: 'rel' },

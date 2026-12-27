@@ -11,7 +11,7 @@ import { advance, gradePractice, mastery } from '#app/core/practice'
 import { RETEST_DELAY } from '#app/core/attempts'
 
 const items = JSON.parse(read('data/practice.json'))
-const sample = items.find(q => q.sourceId === 'QB00682')
+const sample = items.find(q => q.sourceId === 'QB00009')
 
 test('考纲题库全部答案键、错因、漏选、提示档位与规范化判分', () => {
   assert.equal(items.length,598)
@@ -43,7 +43,7 @@ test('考纲题库全部答案键、错因、漏选、提示档位与规范化�
   assert(gradePractice(multi,'03628800， ２８８００').right)
   assert.throws(() => gradePractice(multi,'3628800,,28800'))
   assert.throws(() => gradePractice(multi,'-2'))
-  assert(gradePractice(sample,'C').message.includes('结论正确'))
+  assert(gradePractice(items.find(q=>q.sourceId==='QB00682'),'C').message.includes('结论正确'))
   assert.equal(mastery(items,{}).mean,null)
 })
 
@@ -53,7 +53,7 @@ test('考纲练习仅服务端判题，P4 后得 20 分，跳过不覆盖首答�
   let record
   for (let i=0;i<4;i++) record=advance(sample,record,{revision:i,action:'hint'},0)
   assert.throws(() => advance(sample,record,{revision:4,action:'hint'},0))
-  record=advance(sample,record,{revision:4,action:'submit',input:'A'},5)
+  record=advance(sample,record,{revision:4,action:'submit',input:'8'},5)
   assert.equal(record.first.score,20)
   assert.equal(record.due,5+RETEST_DELAY)
   record=advance(sample,record,{revision:5,action:'retry'},10)
@@ -88,21 +88,21 @@ test('正式站接口只返回已展开内容，SQLite 重启恢复，九题记�
   assert.equal(initial.items.length,598)
   assert.deepEqual(initial.records,{})
   for (const q of initial.items) for (const key of ['answer','hints','feedback','solution']) assert(!(key in q))
-  await put({revision:0,action:'submit',input:'A',score:100},400)
+  await put({revision:0,action:'submit',input:'8',score:100},400)
   const first=await put({revision:0,action:'hint'})
   assert.deepEqual(first.hints,[sample.hints[0].text])
   assert(!first.solution)
-  await put({revision:0,action:'submit',input:'A'},409)
-  const wrong=await put({revision:1,action:'submit',input:'C'})
+  await put({revision:0,action:'submit',input:'8'},409)
+  const wrong=await put({revision:1,action:'submit',input:'6'})
   assert.equal(wrong.first.score,0)
   assert.equal(wrong.solution,sample.solution)
   await stop()
   await start()
   assert.deepEqual((await get('practice')).records[sample.id],wrong)
   await put({revision:2,action:'retry'})
-  const right=await put({revision:3,action:'submit',input:'A'})
+  const right=await put({revision:3,action:'submit',input:'8'})
   assert.equal(right.first.score,0)
-  assert.equal(right.due,null)
+  assert.equal(right.due,500+RETEST_DELAY)
   assert.equal(right.result.score,100)
   assert.equal((await fetch(base+'progress')).status,410)
 })

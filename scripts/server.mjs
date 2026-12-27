@@ -177,7 +177,7 @@ export function createAppServer({
           if (!isSameOrigin(req)) throw new ProgressError(403,'仅允许同源请求')
           if (path === '/api/practice') {
             if (req.method !== 'GET') throw new ProgressError(405,'请求方法无效')
-            return json(res,200,practiceState(practice,paths,store.practiceAll(bank),now()))
+            return json(res,200,practiceState(practice,paths,store.practiceAll(),now()))
           }
           const q = bank.get(path.slice('/api/practice/'.length))
           if (!q) throw new ProgressError(404,'题目不存在')

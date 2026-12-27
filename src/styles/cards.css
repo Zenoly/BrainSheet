@@ -41,6 +41,24 @@
   transition:border-color .18s;
   background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 4%,var(--panel)),var(--panel) 47%);
 }
+.course-code {
+  margin-left:auto;
+  margin-right:6px;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.tile:has(.course-code) .formula {
+  font-style:normal;
+  font-size:clamp(1rem,1.1vw,1.18rem);
+  overflow-wrap:anywhere;
+}
+.tile:has(.course-code) .bottom {
+  flex-wrap:wrap;
+  gap:4px;
+  height:auto;
+  min-height:48px;
+  font-size:.85rem;
+}
 .tile:hover {
   border-color:color-mix(in srgb,var(--accent) 50%,var(--line));
 }
