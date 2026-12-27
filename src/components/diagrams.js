@@ -7,7 +7,9 @@ export function draw(t){
  const node=(x,y,r=6)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#122033" stroke="currentColor" stroke-width="2.4"/>'
  const graph=(pts,edges)=>edges.map(([u,v])=>path('M'+pts[u]+'L'+pts[v])).join('')+pts.map(p=>node(...p)).join('')
  const ar=(x,y,X,Y)=>'<g transform="translate('+x+' '+y+') rotate('+Math.atan2(Y-y,X-x)*180/Math.PI+')">'+path('M0 0H'+Math.hypot(Y-y,X-x)+'l-6 -3m6 3-6 3')+'</g>'
- if(['intersection', 'union'].includes(id)){
+ if(id==='symmetric-difference'){
+ a='<path d="M145 38a38 38 0 1 0-76 0a38 38 0 1 0 76 0M191 38a38 38 0 1 0-76 0a38 38 0 1 0 76 0" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity=".32" fill-rule="evenodd"/>'+txt(96,44,'A',19)+txt(164,44,'B',19)+txt(130,93,'A △ B',16)
+ }else if(['intersection', 'union'].includes(id)){
  const s=id === 'intersection'
  a='<g fill="currentColor" fill-opacity="'+(s?'0.06':'0.39')+'" stroke="currentColor" stroke-width="1.8"><circle cx="107" cy="38" r="32"/><circle cx="153" cy="38" r="32"/></g>'+(s?'<path d="M130 15.75A32 32 0 0 1 130 60.25 A32 32 0 0 1 130 15.75" fill="currentColor"/>':'')+txt(96,39,'A',19)+txt(164,39,'B',19)+txt(130,87,f,17)
  }else if(['injection', 'surjection', 'bijection'].includes(id)){

@@ -1,7 +1,7 @@
 // 仅拼装模拟卷清单。答案和评分留在判题端。
 export function buildPaper(bank, families, blueprint, random = Math.random) {
   const blocked = new Set(families.filter(f=>f.kind==='相同任务').flatMap(f=>f.ids))
-  const available = bank.filter(q=>q.stage==='practice' && !blocked.has(q.id))
+  const available = bank.filter(q=>q.stage==='practice' && !q.trialHold && !q.pendingReview && !blocked.has(q.id))
   const questions = [], used = new Set()
   for (const [section,slots] of Object.entries(blueprint.sections)) {
     for (const [difficulty,count] of Object.entries(slots)) {

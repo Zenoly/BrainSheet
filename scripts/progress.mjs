@@ -26,15 +26,17 @@ export function openProgress(filename) {
   const find = db.prepare('SELECT state FROM practice_progress WHERE id=?')
   const upsert = db.prepare('INSERT INTO practice_progress VALUES (?,?) ON CONFLICT(id) DO UPDATE SET state=excluded.state')
   return {
-    practiceAll(bank) {
-      return Object.fromEntries(practiceRows.all().filter(row => bank.has(row.id))
-        .map(row => [row.id,progressView(bank.get(row.id),JSON.parse(row.state))]))
+    practiceAll() {
+      return Object.fromEntries(practiceRows.all().map(row=>[row.id,JSON.parse(row.state)]))
     },
     practiceSave(q, body, now, path) {
       db.exec('BEGIN IMMEDIATE')
       try {
         const records = {}
-        for (const id of path ? [path.initial,path.variant,path.retest] : q.sameTaskIds ?? [q.id]) {
+        const ids=new Set([q.id,q.previousId,q.reviewedId,...(q.sameTaskIds??[])])
+        if (path) for (const id of [path.initial,path.variant,path.retest]) ids.add(id)
+        for (const id of ids) {
+          if (!id) continue
           const row = find.get(id)
           if (row) records[id] = JSON.parse(row.state)
         }

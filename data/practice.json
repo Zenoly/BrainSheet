@@ -34,7 +34,7 @@
     },
     "feedback": {
       "wrong": {
-        "A": "结论正确，但依据有误。两个共点三角形最小度为2，却不能绕过割点。",
+        "A": "两个四边形各取一个顶点，用一条桥相连。共 8 个顶点，最小度为 2，桥不在任何圈上，无法形成跨越两部分的哈密尔顿圈。",
         "C": "结论有误。八个顶点的完全二部图 K₄,₄ 各点度为4，交替访问两部即可成圈。"
       },
       "missing": {},
@@ -669,7 +669,7 @@
       },
       {
         "level": 3,
-        "text": "从总数扣掉唯一一个假大项。"
+        "text": "固定这组赋值，若要让一个大项为假，各个文字应分别取哪种极性？"
       },
       {
         "level": 4,
@@ -3819,7 +3819,7 @@
     "feedback": {
       "wrong": {
         "A": "结论有误。设两逆元为b和c，用b(ac)=(ba)c即可证明相等。",
-        "B": "结论正确，但依据有误。这个等式只移动括号，没有交换因子。"
+        "B": "若 b、c 均为 a 的逆元，b(ac)=(ba)c 只用结合律，等式两端分别等于 b 和 c。"
       },
       "missing": {},
       "fallback": "先找单位元，再检查取逆和运算封闭性。"
@@ -4786,7 +4786,7 @@
     },
     "feedback": {
       "wrong": {
-        "A": "结论正确，但依据有误。原条件允许只属于B与C之一，取交会丢掉这些元素。",
+        "A": "取 x∈A 且 x∈B、x∉C。此时左式包含 x，把两个交集再相交却会丢掉 x。",
         "C": "结论有误。把元素归属改写为命题即可应用逻辑分配律。"
       },
       "missing": {},
@@ -7213,7 +7213,7 @@
     },
     "feedback": {
       "wrong": {
-        "A": "结论有误。整数加法的单位元是0。",
+        "A": "子群要含单位元 0，无须含母群的生成元 1。偶数由 2 的整数倍构成。",
         "C": "结论有误。0=2×0，属于偶数集。"
       },
       "missing": {},
@@ -7250,7 +7250,8 @@
       },
       "missing": {}
     },
-    "revision": "review-v3"
+    "revision": "review-v3",
+    "pendingReview": true
   },
   {
     "id": "QB00111-syllabus-v1-coach-v1-r2",
@@ -7382,7 +7383,7 @@
       "missing": {}
     },
     "revision": "review-v3",
-    "trialHold": "review"
+    "trial": true
   },
   {
     "id": "QB00113-syllabus-v1-coach-v1-r2",
@@ -9511,7 +9512,7 @@
     "options": [
       {
         "id": "A",
-        "text": "是。三条相接的边给出三次复合的见证。"
+        "text": "是。两名中间人见证三步相接的关系链。"
       },
       {
         "id": "B",
@@ -9568,7 +9569,8 @@
       },
       "missing": {}
     },
-    "revision": "review-v3"
+    "revision": "review-v3",
+    "pendingReview": true
   },
   {
     "id": "QB00148-syllabus-v1",
@@ -9963,7 +9965,7 @@
     "feedback": {
       "wrong": {
         "A": "结论有误。自环不是传递的一般要求，严格小于就是反例。",
-        "B": "结论正确，但依据有误。链1→2→3没有自环，仍需检查1→3。"
+        "B": "另取关系 {(1,2),(2,3)}，它没有环却缺 (1,3)。回到本题，应查经 3 的两步路径。"
       },
       "missing": {},
       "fallback": "先约定复合顺序，再检查逆边、对角元和可拼接路径。"
@@ -12261,7 +12263,7 @@
       },
       {
         "level": 3,
-        "text": "把两人都听课代入两个条件。"
+        "text": "把听课人数可能的取值分别写出，比较两个条件允许的范围。"
       },
       {
         "level": 4,
@@ -12813,7 +12815,7 @@
     "options": [
       {
         "id": "A",
-        "text": "否。冠军和亚军两个位置合计最多猜中两次。"
+        "text": "否。两列各无重复预测故每列至多命中一次。"
       },
       {
         "id": "B",
@@ -14254,7 +14256,7 @@
     },
     "feedback": {
       "wrong": {
-        "2": "可能的原因：不能把箭头反向当充分条件。"
+        "2": "由 ¬v 和 u→v 可用逆否推理。先核对 u 的真值，再检查 s∨u、r 及 p∨q。"
       },
       "missing": {},
       "fallback": "核对所求对象。数公式、数文字和数赋值是不同任务，先回到原条件逐项验证。"
@@ -14270,7 +14272,7 @@
       },
       {
         "level": 3,
-        "text": "先用¬v反推u，再检查s∨u。"
+        "text": "已知 v 为假，要使 u→v 为真，u 能取真吗？再检查 s∨u。"
       },
       {
         "level": 4,
@@ -14288,7 +14290,8 @@
         "2": "ERR07"
       },
       "missing": {}
-    }
+    },
+    "pendingReview": true
   },
   {
     "id": "QB00226-syllabus-v1-coach-v1-r2",
@@ -14873,7 +14876,7 @@
     "answer": {
       "value": "A",
       "mode": "choices",
-      "explanation": "p→(p∨q)→(r∧s)→s→(s∨t)→u。"
+      "explanation": "由 p 得 p∨q。用第一条前提得 r∧s，取出 s，再得 s∨t，用第二条前提得到 u。"
     },
     "feedback": {
       "wrong": {
@@ -14898,10 +14901,10 @@
       },
       {
         "level": 4,
-        "text": "A（是）。p→(p∨q)→(r∧s)→s→(s∨t)→u。"
+        "text": "A（是）。由 p 得 p∨q。用第一条前提得 r∧s，取出 s，再得 s∨t，用第二条前提得到 u。"
       }
     ],
-    "solution": "A（是）。p→(p∨q)→(r∧s)→s→(s∨t)→u。",
+    "solution": "A（是）。由 p 得 p∨q。用第一条前提得 r∧s，取出 s，再得 s∨t，用第二条前提得到 u。",
     "reviewedId": "QB00234-syllabus-v1-coach-v1",
     "knowledgeId": "syllabus-01-06",
     "stage": "practice",
@@ -15771,7 +15774,7 @@
       },
       {
         "id": "C",
-        "text": "否。归结所得析取允许其中一项假。"
+        "text": "否。p与q真而r假可使两前提真且合取假。"
       }
     ],
     "answer": {
@@ -15798,7 +15801,7 @@
       },
       {
         "level": 3,
-        "text": "试p和q真、r假。"
+        "text": "让 q∧r 恰有一个分量为假，再找一个 p 的取值使两条原子句都为真。"
       },
       {
         "level": 4,
@@ -15819,7 +15822,8 @@
       },
       "missing": {}
     },
-    "revision": "review-v3"
+    "revision": "review-v3",
+    "pendingReview": true
   },
   {
     "id": "QB00248-syllabus-v1-coach-v1-r2",
@@ -19127,7 +19131,12 @@
         "1": "ERR06"
       },
       "missing": {}
-    }
+    },
+    "sameTaskId": "S06",
+    "sameTaskIds": [
+      "QB00312-coach-v1",
+      "QB00573-syllabus-v1"
+    ]
   },
   {
     "id": "QB00313",
@@ -19248,7 +19257,12 @@
         "12": "ERR08"
       },
       "missing": {}
-    }
+    },
+    "sameTaskId": "S22",
+    "sameTaskIds": [
+      "QB00315-r2",
+      "QB00467-syllabus-v1-r2"
+    ]
   },
   {
     "id": "QB00317-syllabus-v1-coach-v1-r2",
@@ -19614,7 +19628,13 @@
         "645120": "ERR08"
       },
       "missing": {}
-    }
+    },
+    "sameTaskId": "S11",
+    "sameTaskIds": [
+      "QB00338-r2",
+      "QB00427-r2",
+      "QB00564-syllabus-v1"
+    ]
   },
   {
     "id": "QB00341-syllabus-v1-coach-v1-r2",
@@ -19641,7 +19661,7 @@
       },
       {
         "id": "C",
-        "text": "否。红边在两端各贡献一次红度。"
+        "text": "否。红度总和应为偶数而所求总和为27。"
       }
     ],
     "answer": {
@@ -19805,7 +19825,12 @@
         "3": "ERR08"
       },
       "missing": {}
-    }
+    },
+    "sameTaskId": "S18",
+    "sameTaskIds": [
+      "QB00346-r2",
+      "QB00441-syllabus-v1"
+    ]
   },
   {
     "id": "QB00353-syllabus-v1",
@@ -20172,7 +20197,12 @@
         "2400": "ERR08"
       },
       "missing": {}
-    }
+    },
+    "sameTaskId": "S12",
+    "sameTaskIds": [
+      "QB00367",
+      "QB00429-r2"
+    ]
   },
   {
     "id": "QB00372-r2",
@@ -20230,7 +20260,12 @@
         "5040": "ERR08"
       },
       "missing": {}
-    }
+    },
+    "sameTaskId": "S21",
+    "sameTaskIds": [
+      "QB00372-r2",
+      "QB00468-syllabus-v1"
+    ]
   },
   {
     "id": "QB00374",
@@ -20347,7 +20382,12 @@
         "1": "ERR03"
       },
       "missing": {}
-    }
+    },
+    "sameTaskId": "S13",
+    "sameTaskIds": [
+      "QB00379",
+      "QB00430-syllabus-v1"
+    ]
   },
   {
     "id": "QB00382-syllabus-v1",
@@ -20461,7 +20501,12 @@
         "10": "ERR08"
       },
       "missing": {}
-    }
+    },
+    "sameTaskId": "S07",
+    "sameTaskIds": [
+      "QB00384-r2",
+      "QB00444-syllabus-v1"
+    ]
   },
   {
     "id": "QB00385-syllabus-v1-coach-v1-r2",
@@ -20649,7 +20694,12 @@
         "240": "ERR08"
       },
       "missing": {}
-    }
+    },
+    "sameTaskId": "S14",
+    "sameTaskIds": [
+      "QB00390-r2",
+      "QB00431-syllabus-v1"
+    ]
   },
   {
     "id": "QB00391",
@@ -20824,7 +20874,12 @@
         "3": "ERR09"
       },
       "missing": {}
-    }
+    },
+    "sameTaskId": "S03",
+    "sameTaskIds": [
+      "QB00394-r2",
+      "QB00601-syllabus-v1"
+    ]
   },
   {
     "id": "QB00396-syllabus-v1-coach-v1-r2",
@@ -21620,7 +21675,12 @@
         "576": "ERR08"
       },
       "missing": {}
-    }
+    },
+    "sameTaskId": "S23",
+    "sameTaskIds": [
+      "QB00408-r2",
+      "QB00471-syllabus-v1-r2"
+    ]
   },
   {
     "id": "QB00410-syllabus-v1",
@@ -21797,7 +21857,12 @@
         "6": "ERR02"
       },
       "missing": {}
-    }
+    },
+    "sameTaskId": "S04",
+    "sameTaskIds": [
+      "QB00413-coach-v1",
+      "QB00924"
+    ]
   },
   {
     "id": "QB00414-coach-v1",
@@ -21910,7 +21975,12 @@
         "2520": "ERR08"
       },
       "missing": {}
-    }
+    },
+    "sameTaskId": "S15",
+    "sameTaskIds": [
+      "QB00419-coach-v1",
+      "QB00437-syllabus-v1"
+    ]
   },
   {
     "id": "QB00420",
@@ -22210,7 +22280,13 @@
         "645120": "ERR08"
       },
       "missing": {}
-    }
+    },
+    "sameTaskId": "S11",
+    "sameTaskIds": [
+      "QB00338-r2",
+      "QB00427-r2",
+      "QB00564-syllabus-v1"
+    ]
   },
   {
     "id": "QB00428-syllabus-v1",
@@ -22333,7 +22409,12 @@
         "2400": "ERR08"
       },
       "missing": {}
-    }
+    },
+    "sameTaskId": "S12",
+    "sameTaskIds": [
+      "QB00367",
+      "QB00429-r2"
+    ]
   },
   {
     "id": "QB00430-syllabus-v1",
@@ -22390,7 +22471,12 @@
         "1": "ERR03"
       },
       "missing": {}
-    }
+    },
+    "sameTaskId": "S13",
+    "sameTaskIds": [
+      "QB00379",
+      "QB00430-syllabus-v1"
+    ]
   },
   {
     "id": "QB00431-syllabus-v1",
@@ -22447,7 +22533,12 @@
         "240": "ERR08"
       },
       "missing": {}
-    }
+    },
+    "sameTaskId": "S14",
+    "sameTaskIds": [
+      "QB00390-r2",
+      "QB00431-syllabus-v1"
+    ]
   },
   {
     "id": "QB00432-syllabus-v1",
@@ -22679,7 +22770,12 @@
         "2520": "ERR08"
       },
       "missing": {}
-    }
+    },
+    "sameTaskId": "S15",
+    "sameTaskIds": [
+      "QB00419-coach-v1",
+      "QB00437-syllabus-v1"
+    ]
   },
   {
     "id": "QB00438-syllabus-v1",
@@ -22927,7 +23023,12 @@
         "3": "ERR08"
       },
       "missing": {}
-    }
+    },
+    "sameTaskId": "S18",
+    "sameTaskIds": [
+      "QB00346-r2",
+      "QB00441-syllabus-v1"
+    ]
   },
   {
     "id": "QB00442-syllabus-v1",
@@ -23104,7 +23205,12 @@
         "10": "ERR08"
       },
       "missing": {}
-    }
+    },
+    "sameTaskId": "S07",
+    "sameTaskIds": [
+      "QB00384-r2",
+      "QB00444-syllabus-v1"
+    ]
   },
   {
     "id": "QB00445-syllabus-v1",
@@ -24256,7 +24362,12 @@
       },
       "missing": {}
     },
-    "revision": "review-v3"
+    "revision": "review-v3",
+    "sameTaskId": "S22",
+    "sameTaskIds": [
+      "QB00315-r2",
+      "QB00467-syllabus-v1-r2"
+    ]
   },
   {
     "id": "QB00468-syllabus-v1",
@@ -24315,7 +24426,12 @@
         "5040": "ERR08"
       },
       "missing": {}
-    }
+    },
+    "sameTaskId": "S21",
+    "sameTaskIds": [
+      "QB00372-r2",
+      "QB00468-syllabus-v1"
+    ]
   },
   {
     "id": "QB00469-syllabus-v1",
@@ -24491,7 +24607,12 @@
         "576": "ERR08"
       },
       "missing": {}
-    }
+    },
+    "sameTaskId": "S23",
+    "sameTaskIds": [
+      "QB00408-r2",
+      "QB00471-syllabus-v1-r2"
+    ]
   },
   {
     "id": "QB00472-syllabus-v1",
@@ -26336,7 +26457,7 @@
     "options": [
       {
         "id": "A",
-        "text": "是。内层集合只含空集且属于A。"
+        "text": "是。∅无成员且{∅}的唯一成员∅在A中。"
       },
       {
         "id": "B",
@@ -26355,7 +26476,7 @@
     "feedback": {
       "wrong": {
         "B": "结论有误。空集没有任何元素。",
-        "C": "结论有误。外层集合只有一个成员，即空集。"
+        "C": "{∅} 的唯一元素是 ∅。外层集合 A 则有 ∅ 和 {∅} 两个元素。"
       },
       "missing": {},
       "fallback": "逐层拆开括号，用任意元素检验运算。"
@@ -26391,7 +26512,8 @@
       },
       "missing": {}
     },
-    "revision": "review-v3"
+    "revision": "review-v3",
+    "pendingReview": true
   },
   {
     "id": "QB00519-syllabus-v1-coach-v1-r2",
@@ -26566,7 +26688,7 @@
       },
       {
         "id": "C",
-        "text": "否。有一个发光物不是金子便符合原句。"
+        "text": "否。一件金子和一件非金子都发光即可反驳。"
       }
     ],
     "answer": {
@@ -27758,7 +27880,13 @@
         "645120": "ERR08"
       },
       "missing": {}
-    }
+    },
+    "sameTaskId": "S11",
+    "sameTaskIds": [
+      "QB00338-r2",
+      "QB00427-r2",
+      "QB00564-syllabus-v1"
+    ]
   },
   {
     "id": "QB00565-syllabus-v1",
@@ -28279,7 +28407,12 @@
         "1": "ERR06"
       },
       "missing": {}
-    }
+    },
+    "sameTaskId": "S06",
+    "sameTaskIds": [
+      "QB00312-coach-v1",
+      "QB00573-syllabus-v1"
+    ]
   },
   {
     "id": "QB00574-syllabus-v1",
@@ -29705,7 +29838,12 @@
         "3": "ERR09"
       },
       "missing": {}
-    }
+    },
+    "sameTaskId": "S03",
+    "sameTaskIds": [
+      "QB00394-r2",
+      "QB00601-syllabus-v1"
+    ]
   },
   {
     "id": "QB00602-syllabus-v1",
@@ -32728,7 +32866,7 @@
       },
       {
         "id": "C",
-        "text": "是。互换两层量词并将小于等于改为大于。"
+        "text": "是。保留变量顺序逐层对偶并对小于等于取反。"
       }
     ],
     "answer": {
@@ -32738,7 +32876,7 @@
     },
     "feedback": {
       "wrong": {
-        "A": "结论有误。否定逐层内移，两层量词均须对换。",
+        "A": "x 仍在外层，y 仍在内层。否定内移时，外层 ∃ 变 ∀，内层 ∀ 变 ∃，最后否定 y≤x。",
         "B": "结论有误。等于时原式已成立，否定必须排除相等。"
       },
       "missing": {},
@@ -32775,7 +32913,8 @@
       },
       "missing": {}
     },
-    "revision": "review-v3"
+    "revision": "review-v3",
+    "pendingReview": true
   },
   {
     "id": "QB00664-syllabus-v1",
@@ -37122,7 +37261,12 @@
         "6": "ERR02"
       },
       "missing": {}
-    }
+    },
+    "sameTaskId": "S04",
+    "sameTaskIds": [
+      "QB00413-coach-v1",
+      "QB00924"
+    ]
   },
   {
     "id": "QB00925",
@@ -37954,7 +38098,7 @@
       "missing": {}
     },
     "revision": "review-v3",
-    "trialHold": "review"
+    "trial": true
   },
   {
     "id": "QB00942",

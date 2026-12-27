@@ -116,14 +116,19 @@ test('服务端初测、四级变式、到期前一毫秒禁止复测，复测�
     assert.equal(ids.length,new Set(ids).size)
     return {ids,test:items.find(x=>x.id===retest),row:overview.rows.find(x=>x.topicId==='symmetry')}
   }
+  const startReason=async id=>{
+    const state=await put(id,'reason',0,{verdict:'是',text:'检验反向边与两步路径。'})
+    return state.choices.find(o=>o.text===byId.get(id).options.find(c=>c.id===byId.get(id).answer.value).text.slice(2)).id
+  }
   await put(initial,'hint',0,undefined,409)
   await put(variant,'submit',0,'A',409)
   await put(retest,'skip',0,undefined,409)
   const wrong=await put(initial,'submit',0,'8')
   assert.equal(wrong.result.score,0)
   assert.ok((await snapshot()).ids.includes(variant))
-  for(let i=0;i<4;i++) assert.equal((await put(variant,'hint',i)).hints.length,i+1)
-  await put(variant,'submit',4,'C')
+  const choice=await startReason(variant)
+  for(let i=0;i<4;i++) assert.equal((await put(variant,'hint',i+1)).hints.length,i+1)
+  await put(variant,'submit',5,choice)
   now+=RETEST_DELAY-1
   await put(retest,'submit',0,'C',409)
   const before=await snapshot()
@@ -135,9 +140,9 @@ test('服务端初测、四级变式、到期前一毫秒禁止复测，复测�
   now++
   const due=await snapshot()
   assert.equal(due.ids[0],retest)
-  assert.equal(due.test.stem,byId.get(retest).stem)
+  assert.equal(due.test.stem,byId.get(retest).stem.replace('（选出结论和理由都正确的一项。）',''))
   await put(retest,'hint',0,undefined,409)
-  const result=await put(retest,'submit',0,'C')
+  const result=await put(retest,'submit',1,await startReason(retest))
   assert.equal(result.result.phase,'retest')
   const done=await snapshot()
   assert.equal(done.row.score,100)

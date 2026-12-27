@@ -1,18 +1,22 @@
 import { ProgressError, RETEST_DELAY } from '#app/core/attempts'
 import { stageInfo, checkStage, profileScore } from '#app/content/training'
 
+import { startReason, gradeReason, reasonView } from '#app/core/reasoning'
+
 // 服务端和离线页使用相同规则。题面与已解锁的提示、解析分开返回。
 export function questionView(q, info = {}) {
   const { id, module, syllabusId, syllabusTitle, type, stem, options, topicIds, origin } = q
   const blanks = q.answer.mode === 'integers' ? q.answer.value.split(',').length : 0
   return { id, module, syllabusId, syllabusTitle, type, topicIds, origin, blanks, trial:q.trial === true,
-    trialHold:q.trialHold,knowledgeId:q.knowledgeId, points:q.points, difficulty:q.difficulty, ...info,
-    stem:info.locked ? '完成前序训练后解锁' : stem, options:info.locked ? [] : options }
+    pendingReview:q.pendingReview,trialHold:q.trialHold,knowledgeId:q.knowledgeId, points:q.points, difficulty:q.difficulty, ...info,
+    stem:info.locked ? '完成前序训练后解锁' : stem.replace('（选出结论和理由都正确的一项。）',''),
+    options:info.locked || type==='判断推理' ? [] : options }
 }
 
 export function practiceState(bank, paths, records, now) {
   const items = bank.map(q => questionView(q,stageInfo(q,paths.get(q.pathId),records,now)))
-  return { items,records }
+  const visible=Object.fromEntries(bank.filter(q=>records[q.id]).map(q=>[q.id,progressView(q,records[q.id])]))
+  return { items,records:visible }
 }
 
 export function gradePractice(q, raw, level = 0) {
@@ -50,27 +54,43 @@ export function gradePractice(q, raw, level = 0) {
   return { input, right, errorIds, score:right ? 100 - 20*level : 0, message:feedback.join('\n') }
 }
 
+// 旧版只恢复有明确订正证据的记录，不改写首分。首次再操作时随正常事务保存。
+function recoverDue(q,record) {
+  if (!record || record.due!=null || record.lastSubmittedAt==null || record.reviewVersion ||
+      (record.pathStarted && ['initial','variant'].includes(q.stage))) return record
+  const repair=record.result?.phase==='repair' || record.phases?.repair?.submittedAt===record.lastSubmittedAt
+  if (!repair || !(record.result?.right || record.lastRight)) return record
+  return {...record,due:record.lastSubmittedAt+RETEST_DELAY}
+}
+
 export function advance(q, previous, body, now, info = {}) {
   checkStage(info,body)
-  const old = previous || { revision:0, level:0 }
-  if (!body || !['hint','submit','skip','retry','view'].includes(body.action) ||
+  const old = recoverDue(q,previous) || { revision:0, level:0 }
+  if (!body || !['hint','submit','skip','retry','view','reason'].includes(body.action) ||
       Object.keys(body).some(k => !['revision','action','input'].includes(k))) {
     throw new ProgressError(400,'无效的练习操作')
   }
   if (body.revision !== old.revision) throw new ProgressError(409,'进度已更新，请刷新页面')
-  const next = { ...old, revision:old.revision+1 }
+  const next = { ...old, revision:old.revision+1, reviewVersion:4 }
   next.firstContactAt ??= old.first?.submittedAt ?? now
   if (info.pathId) next.pathStarted = true
   if (body.action === 'retry') {
     if (!old.result && !old.viewing) throw new ProgressError(409,'请先提交作答')
+    delete next.reason
+    delete next.order
     return { ...next, level:0, result:null, viewing:false }
   }
   if (old.result || old.viewing) throw new ProgressError(409,'本轮已提交，请先重做')
+  if (body.action==='reason') {
+    if (old.reason) throw new ProgressError(409,'本轮判断已记录')
+    return {...next,...startReason(q,body.input,now)}
+  }
   if (body.action === 'view') {
     return { ...next, viewing:true, solutionSeenAt:old.solutionSeenAt ?? now,
       lastHelpAt:now, displayedLevel:4, due:now+RETEST_DELAY }
   }
   if (body.action === 'hint') {
+    if (q.type==='判断推理' && !old.reason) throw new ProgressError(409,'请先提交判断和理由')
     if (old.level >= 4) throw new ProgressError(409,'已展开全部提示')
     next.lastHelpAt = now
     next.maxHint = Math.max(old.maxHint??0,old.level+1)
@@ -80,19 +100,21 @@ export function advance(q, previous, body, now, info = {}) {
   }
   const result = body.action === 'skip'
     ? { input:'', skipped:true, right:false, score:0, message:'请对照解析复习。' }
+    : q.type==='判断推理' ? gradeReason(q,old,body.input,gradePractice)
     : gradePractice(q,body.input,old.level)
   next.result = result
   // 只使用已保存的作答时间和提示等级划分阶段，旧记录不倒推缺失的历史。
   const last = old.lastSubmittedAt ?? old.first?.submittedAt
   const helped = old.solutionSeenAt!=null || old.lastHelpAt!=null || old.level>0
-  const recent = last!=null && now-last<RETEST_DELAY
+  const started=old.reason?.at??now
+  const recent = last!=null && started-last<RETEST_DELAY
   const phase = result.skipped ? 'skip'
     : info.stage === 'retest' && old.stageAt == null ? 'retest'
     : old.first?.skipped && !old.firstAttempt ? 'exposed'
     : recent ? (old.lastRight ? 'repeat' : 'repair')
     : old.level ? 'assisted'
     : last==null && (helped || info.prior || q.repeatOf) ? 'exposed'
-    : old.lastHelpAt!=null && now-old.lastHelpAt<RETEST_DELAY ? 'assisted'
+    : old.lastHelpAt!=null && started-old.lastHelpAt<RETEST_DELAY ? 'assisted'
     : last==null ? 'independent' : 'retest'
   // 本次反馈和完整解析在判定首次独立性之后才展示。
   next.lastRight = result.right
@@ -104,6 +126,8 @@ export function advance(q, previous, body, now, info = {}) {
   if (!result.skipped) {
     if (!old.first || old.first?.skipped) {
       next.firstAttempt ??= { submittedAt:now, input:result.input, phase, right:result.right,
+        ...(old.reason ? {reason:old.reason,optionId:old.order['ABC'.indexOf(result.input)],
+          verdictRight:result.verdictRight,reasonRight:result.reasonRight} : {}),
         level:old.level, sawSolution:old.solutionSeenAt!=null, sameTaskSeen:!!info.prior }
     }
     if (info.pathId && old.stageAt == null) {
@@ -121,14 +145,19 @@ export function advance(q, previous, body, now, info = {}) {
     } }
   }
   next.first ??= { skipped:!!result.skipped, score:result.score, level:old.level, right:result.right, submittedAt:now }
-  next.due = result.right && !old.level && phase!=='exposed' ? null : now+RETEST_DELAY
+  const passed=result.right && !old.level && (phase==='independent' || phase==='retest')
+  const repeatClear=result.right && !old.level && phase==='repeat' && old.due==null
+  next.due=passed || repeatClear ? null : now+RETEST_DELAY
   if (info.stage === 'initial' || info.stage === 'variant') next.due = null
   return next
 }
 
 export function progressView(q, record) {
-  return { ...record, hints:q.hints.slice(0,record.level).map(h => h.text),
-    solution:record.result || record.viewing ? q.solution : undefined }
+  const { order, ...visible }=recoverDue(q,record)
+  const {choices,solution}=q.type==='判断推理' ? reasonView(q,record) : {solution:q.solution}
+  return { ...visible, ...(choices ? {choices} : {}),
+    hints:q.hints.slice(0,record.level).map(h=>h.level===4 ? solution : h.text),
+    solution:record.result || record.viewing ? solution : undefined }
 }
 
 export function mastery(items, records) {
@@ -140,6 +169,9 @@ export function mastery(items, records) {
 export function independentStats(items, records) {
   const seen=new Set()
   let correct=0
+  // 已有用户可能曾对同一任务提交多个题号，按时间保留最早的独立首答。
+  items=[...items].sort((a,b)=>(records[a.id]?.firstAttempt?.submittedAt??Infinity)-
+    (records[b.id]?.firstAttempt?.submittedAt??Infinity) || a.id.localeCompare(b.id))
   for (const q of items) {
     const first=records[q.id]?.firstAttempt
     const id=q.sameTaskId || q.id
@@ -190,6 +222,31 @@ export function practiceOverview(items, records, frequency, now) {
   return { rows,items:candidates.filter(x => !seen.has(x.questionId) && seen.add(x.questionId)) }
 }
 
+// 每题只属于一个主考纲卡。待训练包含未提交及已预约的题，均不因多卡关联重复计数。
+export function pendingQuestion(q,record) {
+  return !record?.first || record.due!=null
+}
+
+export function syllabusPlan(cards,items,records,now) {
+  const groups=Object.groupBy(items,q=>q.knowledgeId)
+  return cards.map(card=>{
+    const group=groups[card.id] || []
+    const pending=group.filter(q=>pendingQuestion(q,records[q.id]))
+    const live=pending.filter(q=>!q.locked)
+    const review=live.find(q=>records[q.id]?.due<=now || (q.stage==='retest' && !records[q.id]?.first))
+    const fresh=live.filter(q=>!records[q.id]?.first && records[q.id]?.due==null)
+    const variant=fresh.find(q=>q.stage==='variant')
+    const next=review || variant || fresh.find(q=>q.trial) || fresh.find(q=>q.stage==='initial') ||
+      fresh.find(q=>!q.trialHold && !q.pendingReview) || fresh[0]
+    const score=profileScore(group,records)
+    const weak=score!=null && score<60
+    const priority=!next ? (pending.length?'待开放':'—') : review || weak ? '高' : variant || score==null ? '中' : '低'
+    const rank=review?0:!next?(pending.length?5:group.length?6:7):weak?1:variant?2:score==null?3:4
+    return {card,pending:pending.length,total:group.length,priority,rank,questionId:next?.id,
+      action:review?'到期复习':variant?'做变式':next?'去训练':pending.length?'看计划':group.length?'看考点':'去自查'}
+  }).sort((a,b)=>a.rank-b.rank || b.pending-a.pending || a.card.code.localeCompare(b.card.code))
+}
+
 export function practiceClient(offline, paths = [], trialOnly = false) {
   const byPath = new Map(paths.map(p => [p.id,p]))
   const key = trialOnly ? 'brainsheet-trial-v3' : 'brainsheet-practice-v1'
@@ -204,8 +261,7 @@ export function practiceClient(offline, paths = [], trialOnly = false) {
     async load() {
       if (!offline) return api('')
       const records = read()
-      return practiceState(offline,byPath,Object.fromEntries(offline.filter(q => records[q.id])
-        .map(q => [q.id,progressView(q,records[q.id])])),Date.now())
+      return practiceState(offline,byPath,records,Date.now())
     },
     async save(id,body) {
       if (!offline) return api('/'+encodeURIComponent(id),{

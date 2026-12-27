@@ -46,8 +46,9 @@ export function loadData(exercises = json('exercises')) {
   // null 用于现行考纲站点，三阶段旧题只在兼容性测试中使用。
   if (exercises === null) exercises = []
   else validateExercises(exercises,topics)
+  const sections = new Map(json('syllabus').map(t=>[t.id,t.section]))
   const data = { ...base, topics, exercises, properties:json('properties'), pairs:json('pairs'), frequency:json('exams/frequency'),
-    syllabusCards:json('knowledge/syllabus'), comparisons:json('knowledge-map').comparisons,
+    syllabusCards:json('knowledge/syllabus').map(t=>({...t,section:sections.get(t.id)})), comparisons:json('knowledge-map').comparisons,
     paths:json('training-paths'), misconceptions:json('misconceptions'),
     references:json('practice-reference').map(q=>{
       if (!q.figure) return q

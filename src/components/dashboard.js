@@ -85,7 +85,11 @@ export function paintNav(mode) {
 export function render(db, state) {
   get('num').textContent = state.saved.size
   paintNav(state.mode)
-  const filters = [{ id:null, name:'全部' }, ...db.chapters]
+  const basic = db.basicChapters ?? db.chapters
+  const chapters = state.mode==='pairs' ? basic : state.mode==='saved' && db.basicChapters
+    ? [...db.chapters,...basic].filter(ch=>[...state.saved].some(id=>db.entries.get(id)?.chapter===ch.id))
+    : db.chapters
+  const filters = [{ id:null, name:'全部' }, ...chapters]
   get('filters').innerHTML = filters.map(ch => {
     const active = ch.id === state.chapter
     return '<button aria-pressed="' + active + '" class="' + (active ? 'active' : '') +
@@ -94,7 +98,7 @@ export function render(db, state) {
   get('count').textContent = '共 ' + (state.mode === 'pairs'
     ? db.pairsFor(state.chapter).length + ' 组' : state.pool.length + (state.mode === 'saved' ? ' 项' : ' 个考点'))
   get('control').hidden = state.mode !== 'board' || state.chapter !== null
-  get('heat').innerHTML = heatmap(db,state.chapter)
+  get('heat').innerHTML = heatmap(db,basic.some(ch=>ch.id===state.chapter)?state.chapter:null)
   paintStudy(db,state)
   paintGrid(db,state)
   paintPair(db,state)

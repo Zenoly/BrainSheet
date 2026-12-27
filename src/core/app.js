@@ -1,4 +1,4 @@
-import { createCatalog } from '#app/content/catalog'
+import { createCatalog, createOverviewCatalog } from '#app/content/catalog'
 import { loadSaved, persist, loadRecite, persistRecite } from '#app/core/storage'
 import { createBoard } from '#app/core/board'
 import { mountPractice } from '#app/components/practice'
@@ -31,23 +31,23 @@ function embeddedJson(id) {
 }
 
 export function mount(data, services = {}) {
-  const db = createCatalog(data)
+  const basic = createCatalog(data)
+  const db = createOverviewCatalog(basic)
   const board = createBoard(db,loadSaved(db))
-  const recite = createRecite(db,loadRecite())
+  const recite = createRecite(basic,loadRecite())
   const { state } = board
   const dialog = get('detail')
   const reciteDialog = get('recite-dialog')
   const reciteInside = get('recite-inside')
   const ask = (id,q) => answer(db,id,q)
 
-  let overview = { rows:[], items:[] }
+  let plan
   let expanded = false
   function paintPending() {
     const panel = get('recommend')
     const listHeight = panel.querySelector('.recommend-list')?.getBoundingClientRect().height
-    const extra = db.syllabusCards.filter(t => overview.items.some(i => i.topicId === t.id && (i.stage !== 'practice' || i.weak)))
-    const topics = [...db.topics,...extra]
-    panel.innerHTML = pendingPanel({...db,topics},overview,overview,expanded ? topics.length : 3)
+    const topics = db.syllabusCards
+    panel.innerHTML = pendingPanel(topics,plan,expanded ? topics.length : 3)
     panel.classList.toggle('expanded',expanded)
     if (expanded && listHeight !== undefined) {
       panel.querySelector('.recommend-list').style.height = listHeight + 'px'
@@ -61,7 +61,7 @@ export function mount(data, services = {}) {
     paintPending()
   }
   const practice = mountPractice(get('practice'),embeddedJson('practice-data'),db,(next,total) => {
-    overview = next
+    plan = next
     const count = get('coach-count')
     count.hidden = !total.count
     count.textContent = total.count+'/'+total.size
@@ -115,8 +115,8 @@ export function mount(data, services = {}) {
   }
   function paintRecite() {
     if (!reciteDialog.open) return
-    reciteInside.innerHTML = renderRecite(db,board,recite)
-    bindReciteDetails(reciteInside, db, recite.currentId())
+    reciteInside.innerHTML = renderRecite(basic,board,recite)
+    bindReciteDetails(reciteInside, basic, recite.currentId())
     const help = reciteInside.querySelector('.recite-help-wrap')
     if (help) {
       const closeMenu = () => {
@@ -203,6 +203,7 @@ export function mount(data, services = {}) {
     const d = button.dataset
     if (d.coach === 'open' || d.openCoach) {
       if (training.hidden) {
+        if (dialog.open) dialog.close()
         history.pushState({fromBoard:true,questionId:d.value},'','#training')
         syncPage()
       }

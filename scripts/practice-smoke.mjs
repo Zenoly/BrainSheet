@@ -40,6 +40,23 @@ async function checkPractice() {
     await ready()
     check(!one('#pb-notice').textContent,'保存失败 '+one('#pb-notice').textContent)
   }
+  async function judge(text,writeFirst=false) {
+    check(!one('.pb-choice') && one('#pb-reason'),'先写自己的理由')
+    const choose=()=>click('[data-pb="verdict"][data-id="是"]')
+    if (!writeFirst) choose()
+    one('#pb-reason').value=text
+    one('#pb-reason').dispatchEvent(new Event('input'))
+    if (writeFirst) choose()
+    await act('reason')
+    const choices=[...document.querySelectorAll('.pb-choice')]
+    check(choices.length===3 && !choices.some(el=>/[是否]。/.test(el.textContent)),'独立展示理由')
+  }
+  function pickReason(needle) {
+    const el=[...document.querySelectorAll('.pb-choice')].find(b=>b.textContent.includes(needle))
+    check(el,'缺少理由 '+needle)
+    el.click()
+    return el.dataset.id
+  }
   try {
     if (!location.hash) {
       recite()
@@ -48,10 +65,14 @@ async function checkPractice() {
     }
     await ready()
     check(!one('#coach').hidden && !one('#coach-body'),'题库入口')
-    check(one('#pb-found').textContent==='241 道题','默认试练')
+    check(one('#pb-found').textContent==='243 道题','默认试练')
+    const codes=[...one('#pb-code').options].slice(1)
+    const cards=[...one('#pb-syllabus select').options]
+    check(codes.length===72 && cards.length===72 && codes.every((o,i)=>
+      o.text===cards[i].text && 'syllabus-'+o.value===cards[i].value),'考纲与筛选 72 项一致')
     if (location.pathname.endsWith('/trial.html')) {
       click('[data-pb="reset"]')
-      check(one('#pb-found').textContent==='241 道题','独立版题数')
+      check(one('#pb-found').textContent==='243 道题','独立版题数')
       find('QB00026')
       check(one('#pb-answer') && !one('.pb-path'),'试练版解除变式前序')
       one('#pb-answer').value='9'
@@ -62,12 +83,23 @@ async function checkPractice() {
       document.body.textContent='PRACTICE_PASS'
       return
     }
+    const choose=(selector,value)=>{
+      one(selector).value=value
+      one(selector).dispatchEvent(new Event('input'))
+    }
+    choose('#pb-module','10')
+    check(one('#pb-code').options.length===5,'第十章四张卡')
+    choose('#pb-code','10-02')
+    check(one('#pb-syllabus').open && one('#pb-syllabus select').value==='syllabus-10-02'
+      && one('#pb-card').textContent.includes('自查'),'无题卡可自查')
+    choose('#pb-syllabus select','syllabus-07-02')
+    check(one('#pb-code').value==='07-02' && one('#pb-state').value==='' && one('#pb-list button'),'从自查联动训练')
     click('[data-pb="reset"]')
     check(one('#pb-found').textContent==='598 道题','题数')
     const state = one('#pb-state')
     state.value='trial'
     state.dispatchEvent(new Event('input'))
-    check(one('#pb-found').textContent==='241 道题','优先试练')
+    check(one('#pb-found').textContent==='243 道题','优先试练')
     click('[data-pb="reset"]')
     find('QB00682')
     recite()
@@ -76,21 +108,24 @@ async function checkPractice() {
       check(one('#pb-card').textContent.includes('首答 0 分'),'首分恢复')
       check(one('.pb-result').textContent.includes('回答正确'),'重做恢复')
       check(one('#pb-score').textContent.includes('50 分'),'均分恢复')
+      check(one('#pb-card').textContent.includes('安排复习'),'恢复复习预约')
       find('QB00009')
       check(one('#pb-card').textContent.includes('仅查看解析'),'重启后恢复查看状态')
       await act('retry')
       check(one('#pb-card').textContent.includes('已看过解析'),'恢复接触历史')
     } else {
       check(one('#pb-count').textContent.includes('0 / 598'),'起始进度')
+      await judge('没有自环')
       await act('hint')
       check(document.querySelectorAll('.pb-tip').length===1,'逐级提示')
-      click('.pb-choice[data-id="C"]')
+      const wrong=pickReason('仅由没有自环')
       recite()
-      check(one('.pb-choice[data-id="C"]').getAttribute('aria-pressed') === 'true' && one('.pb-tip'),'保留选择和提示')
+      check(one('.pb-choice[data-id="'+wrong+'"]').getAttribute('aria-pressed') === 'true' && one('.pb-tip'),'保留选择和提示')
       await act('submit')
       check(one('.pb-result').textContent.includes('结论正确'),'错因')
       await act('retry')
-      click('.pb-choice[data-id="A"]')
+      await judge('两步沿逆边走回原点会得到自环',true)
+      pickReason('异点互连')
       await act('submit')
       check(one('#pb-card').textContent.includes('首答 0 分'),'首答锁定')
       check(one('#pb-stages').textContent.includes('提示后作答 0/1') && one('#pb-stages').textContent.includes('即时订正 1/1'),'分阶段记录')
@@ -106,7 +141,32 @@ async function checkPractice() {
       const score=one('#pb-score').textContent
       await act('view')
       check(one('#pb-card').textContent.includes('仅查看解析') && one('#pb-score').textContent===score,'仅查看不计分')
-      if (location.protocol !== 'file:') click('#coach-return')
+      if (location.protocol !== 'file:') {
+        click('#coach-return')
+        for (let i=0;i<100 && one('#dashboard').hidden;i++) await new Promise(r=>setTimeout(r,20))
+        check(!one('#dashboard').hidden && one('#recommend-toggle').textContent==='查看全部 72 项','回看板 72 项')
+        click('#recommend-toggle')
+        const buttons=[...document.querySelectorAll('#recommend .recommend-item')]
+        const count=b=>Number(b.querySelector('small').textContent.match(/^待训练题 (\d+)，优先级 /)?.[1])
+        check(buttons.length===72 && buttons.reduce((sum,b)=>sum+count(b),0)===597,'只减少独立答对的题')
+        check(!one('#recommend').textContent.includes('五年模拟'),'不显示模拟考频')
+        const first=buttons.find(b=>b.dataset.value.startsWith('QB'))
+        first.click()
+        await ready()
+        check(one('#pb-found').textContent===count(first)+' 道题' && one('#pb-state').value==='pending'
+          && 'syllabus-'+one('#pb-code').value===first.dataset.card,'看板待训练题数与筛选结果一致')
+        click('#coach-return')
+        for (let i=0;i<100 && one('#dashboard').hidden;i++) await new Promise(r=>setTimeout(r,20))
+        click('[data-ch="10"]')
+        click('#grid [data-open-coach][data-value="syllabus-10-02"]')
+        await ready()
+        check(one('#pb-syllabus').open && one('#pb-code').value==='10-02','速览进入对应考纲卡')
+        click('#coach-return')
+        for (let i=0;i<100 && one('#dashboard').hidden;i++) await new Promise(r=>setTimeout(r,20))
+        click('#recommend [data-card="syllabus-10-02"]')
+        await ready()
+        check(one('#pb-syllabus').open && one('#pb-code').value==='10-02','首页进入无题自查')
+      }
       else {
         const real=Date.now
         Date.now=()=>real()+25*3600000
@@ -153,8 +213,9 @@ async function checkPractice() {
       check(one('#pb-found').textContent==='1 道题','按历史错因筛选')
       await act('jump')
       check(one('#pb-card').textContent.includes('QB00317'),'变式跳转')
+      await judge('只有一个自环')
       await act('hint')
-      click('.pb-choice[data-id="C"]')
+      pickReason('唯一自环')
       await act('submit')
       check(one('#pb-card').textContent.includes('复测开放时间'),'复测预约')
       click('[data-pb="reset"]')
@@ -165,9 +226,20 @@ async function checkPractice() {
         Date.now=()=>real()+86400001
         await act('refresh')
         check(!one('[data-pb="hint"]'),'复测禁止提示')
-        click('.pb-choice[data-id="C"]')
+        await judge('由对称和传递性得到自环')
+        pickReason('原边接逆边')
         await act('submit')
         check(one('#pb-stages').textContent.includes('延迟复测 1/1'),'新题复测')
+        Date.now=real
+        find('QB00130')
+        for (const [i,value] of ['800','657','657'].entries()) {
+          if(i===2) Date.now=()=>real()+25*3600000
+          if(i) await act('retry')
+          one('#pb-answer').value=value
+          one('#pb-answer').dispatchEvent(new Event('input'))
+          await act('submit')
+          check(one('#pb-card').textContent.includes('安排复习')===(i<2),'订正与复习 '+i)
+        }
         Date.now=real
       }
     }
@@ -199,7 +271,7 @@ try {
     ],{encoding:'utf8',timeout:30000,maxBuffer:8*1024*1024,windowsHide:true})
     const text=stdout.match(/<body[^>]*>([^<]*)/)?.[1] || ''
     assert.equal(text.trim(),'PRACTICE_PASS','场景 '+index+' '+text.slice(0,200))
-    console.log(['正式服务交互','新浏览器恢复','单文件离线练习','241题独立试练'][index]+'通过')
+    console.log(['正式服务交互','新浏览器恢复','单文件离线练习','243题独立试练'][index]+'通过')
   }
 } finally {
   server.close()
