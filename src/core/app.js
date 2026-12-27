@@ -18,6 +18,7 @@ import { buildTopicContext } from '#app/ai/topic-context'
 import { createAiController } from '#app/core/ai-controller'
 import { createAccountController } from '#app/core/account-controller'
 import { createExamController } from '#app/core/exam-controller'
+import { createAssistantController } from '#app/core/assistant-controller'
 import { createSubjectController } from '#app/core/subject-controller'
 import { createSubjectModel } from '#app/core/subjects'
 import { DEFAULT_SKILL_CDN, DEFAULT_SKILL_TTL_MS } from '#app/ai/config'
@@ -374,5 +375,31 @@ export function mount(data, services = {}) {
     paintPending()
     practice.open()
   }
+  const nav = get('nav')
+  createAssistantController({
+    agent,
+    keyStore,
+    openKeys: () => aiController.openKeys(),
+    notify,
+    getContext: () => ({
+      page: location.hash === '#training' ? '能力训练' : '知识看板',
+      mode: state.mode === 'pairs' ? '易混辨析' : state.mode === 'saved' ? '我的收藏' : '知识看板'
+    }),
+    actions: {
+      board: () => nav.querySelector('[data-mode="board"]')?.click(),
+      pairs: () => nav.querySelector('[data-mode="pairs"]')?.click(),
+      training: () => entry?.click(),
+      recite: () => nav.querySelector('[data-mode="recite"]')?.click(),
+      exam: () => document.querySelector('[data-exam="open"]')?.click(),
+      guide: () => get('guide-all')?.click(),
+      saved: () => document.querySelector('#user-menu [data-mode="saved"]')?.click(),
+      profile: () => {
+        if (!training.hidden) nav.querySelector('[data-mode="board"]')?.click()
+        const toggle = get('profile-toggle')
+        if (toggle?.getAttribute('aria-expanded') === 'false') toggle.click()
+        get('profile')?.closest?.('.panel')?.scrollIntoView?.({ block:'center', behavior:'smooth' })
+      }
+    }
+  })
   window.setInterval(clock,1000)
 }

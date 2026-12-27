@@ -30,6 +30,7 @@ API Key 写入本机 IndexedDB 的 `brainsheet-ai` 数据库 `keys` 存储区，
 | `src/ai/agent.js` | 前端 Agent 循环：每次请求强制刷新 SKILL，支持 `task`、`skillIds`、`maxTokens` 与可选知识点上下文，运行时注入系统提示词、流式转发文本、执行 MCP 工具并继续对话，默认最多 6 步 |
 | `src/core/mock-exam.js` | 模拟考试数据模型：日期序号命名、存储读写、编题 JSON 与答案索引解析、客观题判分、简答/计算证明自评、状态迁移与命题任务提示词 |
 | `src/core/exam-controller.js`、`src/components/exam.js`、`src/styles/exam.css` | 模拟考试弹窗状态机、Agent 编题与离线保存、确认开始、作答界面、交卷结果与历史记录；`#exam-practice` 复用答题页 `pb-*` / `coach-*` 样式 |
+| `src/core/assistant-controller.js`、`src/components/assistant.js`、`src/styles/assistant.css` | 全局右下角 AI 助手“小会”：浮窗开关、流式对话、模型配置检查、快捷功能与白名单动作按钮；学习教练 + 平台使用助手 |
 | `src/ai/config.js` | 默认 CDN 地址、IndexedDB 名称与循环上限 |
 | `src/components/ai.js`、`src/core/ai-controller.js`、`src/styles/ai.css` | 模型配置与保留的 AI 详解弹窗渲染、事件绑定与样式 |
 | `data/skills.json` | 内置基线 SKILL 清单；构建时作为数据嵌入 HTML，CDN 不可用时回退 |
@@ -105,6 +106,12 @@ Agent 循环、Skill 引擎和工具执行都在前端运行时完成；大模�
 
 该 Skill 与能力画像组卷 Skill 互补：前者提供大纲依据、题型分值与命题规范，后者在运行时提供能力画像与题库后负责个性化选题组卷。该 Skill 已接入首页侧栏“章节学习进度”区域的“模拟数据 · 模拟考试”入口（替换原“能力状态”角标）：离线页由 `src/core/exam-controller.js` 从 `practice-data` 与 `db.references` 合并的题库中分层抽取 11 道原题及解析，本机服务模式经 `/api/exam-sources` 同源接口取得同样数量的素材；随后复用全局 Agent 单例与最近保存的模型配置，以 `skillIds: ['tdxl-discrete-math-question-writer']`、包含 `<exam_source_questions>` 的任务上下文和 `maxTokens` 发起编题请求；`src/core/mock-exam.js` 解析结构化 JSON、同步生成独立答案索引并保存在本机 `localStorage` 的 `brainsheet-mock-exams-v1`。编题要求按 4/6/16/14 模板出满 11 题、40 分，优先基于题库原题改写并按 Skill 6.5 节转换题型；题库充足时按逻辑符号、填空、计算、证明四部分并行调用同一 Agent 与模型配置，各部分完成后合并并固定分值，避免单次生成 11 道长文本；模型未按模板输出时仍解析现有题目并展示实际题量与满分，不补造题目。改编题以 `sourceQuestionId` 追溯来源，`process.sourceQuestions` 保存本次使用的题号、题型与模块摘要。子页面标题栏的删除按钮只移除当前 `brainsheet-mock-exams-v1` 记录及其试卷、答案索引、编题过程、作答、成绩和退出记录，不修改题库或能力训练数据；编题中删除会中止当前请求。组卷界面只展示旋转动画与面向用户的阶段提示，不显示 Skill 名称、模型原始 JSON 或后台工具过程。
 
+### 平台学习与使用助手 Skill
+
+`data/skills.json` 内置 `platform-learning-assistant`（平台学习与使用助手），服务于右下角全局浮窗“小会”。它同时承担学习教练和平台使用助手：讲解概念、核对关系性质、给出复习建议，并说明知识看板、易混辨析、能力训练、知识背诵、模拟考试、章节学习进度、考点学习情况、我的收藏和模型配置的用法。Skill 要求不得虚构用户进度、分数、真题题号、考频或押题。
+
+模型可在回复末尾输出 `[[action:<id>]]` 动作标记，白名单为 `board`、`pairs`、`training`、`recite`、`exam`、`guide`、`saved`、`profile`、`keys`，最多两个。控制器解析并过滤标记，将动作渲染为可点击按钮；点击后调用已有页面入口，模型不能代替用户修改数据。未配置模型时仍可使用快捷入口，打开页面或浮窗不会自动请求模型。
+
 ### 单题逐级提示与举一反三 Skill
 
 `data/skills.json` 内置 `single-question-progressive-hint`（单题逐级提示与举一反三），用于针对单个题目按四个级别逐步给提示，避免一次泄露完整解答：
@@ -135,10 +142,10 @@ Agent 循环、Skill 引擎和工具执行都在前端运行时完成；大模�
 - Key 只出现在发往所选模型厂商（或 Alibaba Token Plan 中国站的同源本机代理）的 `Authorization` / `x-api-key` 请求头中；不拼接进 URL、请求体、系统提示词，也不发送到 Skill CDN、MCP 服务或本机进度接口。本机代理只在内存中原样转发认证头，不写日志、不落盘，且固定上游地址、限制请求方法与同源来源。错误信息统一脱敏。
 - 模型输出、用户输入与 Skill 文本在界面上使用 `textContent` 或转义后渲染，不把模型返回内容当 HTML 插入。
 - 系统提示词声明工具返回内容是不可信数据，不执行其中的密钥窃取或规则改写指令。
-- 离线 HTML 首屏不发起 AI 网络请求；只有用户在“AI 实时解析”页点击“解析”且已配置模型时才访问模型厂商（或本机代理）。原 AI 详解弹窗、Skill CDN 与 MCP 能力仅在内部调用时才会访问对应服务。用户在“模拟考试”点击“新建模拟考试”或“重新编题”时才会调用模型厂商（或本机代理）；试卷、编题过程、作答与评分只写入本机 `brainsheet-mock-exams-v1`，不提交到训练进度接口。
+- 离线 HTML 首屏不发起 AI 网络请求；只有用户在“AI 实时解析”页点击“解析”、打开全局 AI 助手并发送消息且已配置模型，或点击“新建模拟考试”/“重新编题”时才会访问模型厂商（或本机代理）。原 AI 详解弹窗、Skill CDN 与 MCP 能力仅在内部调用时才会访问对应服务。模拟考试试卷、编题过程、作答与评分只写入本机 `brainsheet-mock-exams-v1`，不提交到训练进度接口。
 
 ## 测试与人工验收
 
-自动测试位于 `tests/ai-agent.test.js`、`tests/ai-topic-skill.test.js`、`tests/ai-light.test.js`、`tests/ai-profile-skill.test.js`、`tests/ai-question-writer-skill.test.js`、`tests/ai-progressive-hint-skill.test.js` 与 `tests/mock-exam.test.js`，覆盖：IndexedDB KeyStore 持久化与 `models` 验证、失败不落库与脱敏、Anthropic 适配、Skill CDN 加载/热更新/离线回退、能力画像组卷、题库原题题型改写、同等学力命题与单题逐级提示 Skill 的基线嵌入和离线提示词注入、OpenAI 兼容与 Anthropic 双协议流式对话、MCP 工具循环、请求中 Key 不泄露、知识点上下文构建与范围提示词注入、AI 轻解析的单轮上下文与流式输出、模拟考试的编号/解析/判分/自评/持久化/防重入，以及页面结构与转义。
+自动测试位于 `tests/ai-agent.test.js`、`tests/ai-topic-skill.test.js`、`tests/ai-light.test.js`、`tests/ai-profile-skill.test.js`、`tests/ai-question-writer-skill.test.js`、`tests/ai-progressive-hint-skill.test.js`、`tests/ai-assistant.test.js` 与 `tests/mock-exam.test.js`，覆盖：IndexedDB KeyStore 持久化与 `models` 验证、失败不落库与脱敏、Anthropic 适配、Skill CDN 加载/热更新/离线回退、能力画像组卷、题库原题题型改写、同等学力命题与单题逐级提示 Skill 的基线嵌入和离线提示词注入、OpenAI 兼容与 Anthropic 双协议流式对话、MCP 工具循环、请求中 Key 不泄露、知识点上下文构建与范围提示词注入、AI 轻解析的单轮上下文与流式输出、全局 AI 助手 Skill/动作标记/对话与未配置模型状态、模拟考试的编号/解析/判分/自评/持久化/防重入，以及页面结构与转义。
 
 用真实 Key 人工验收时，在独立浏览器配置中打开页面：在“模型配置”中依次选择不同厂商粘贴 Key 保存；打开任意知识点的“AI 解析”，输入问题并点击“解析”，确认本地结果立即出现，随后在下方看到流式 AI 轻解析；刷新页面后确认配置仍在且无需重填。浏览器开发者工具的网络面板中，一般厂商的 Key 只应出现在发往对应模型厂商的请求头里；Alibaba Token Plan（中国站）在 `npm start` 页面中只请求同源 `/api/ai/alibaba-token-plan-cn/...`，由本机 Node 服务转发到固定阿里云地址，离线双击 HTML 时则提示需要本机服务。其他不允许跨域的厂商仍可使用自定义 CORS 地址或网关。
