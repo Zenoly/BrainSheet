@@ -139,11 +139,25 @@ export function mount(data, services = {}) {
     notify,
     onAccountAction: action => account.handle(action)
   })
+  const localExamBank = localProxy
+    ? []
+    : [...(Array.isArray(practiceData) ? practiceData : []),
+       ...(Array.isArray(db.references) ? db.references : [])]
+  const loadExamSources = localProxy
+    ? async record => {
+        const response = await fetchImpl('/api/exam-sources?seed=' + encodeURIComponent(record.name))
+        const value = await response.json()
+        if (!response.ok) throw new Error(value?.error || '题库原题读取失败')
+        return Array.isArray(value?.sources) ? value.sources : []
+      }
+    : null
   createExamController({
     agent,
     keyStore,
     openKeys: () => aiController.openKeys(),
-    notify
+    notify,
+    questionBank: localExamBank,
+    loadSources: loadExamSources
   })
 
   let chapterScroll = 0
