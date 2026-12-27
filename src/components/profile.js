@@ -105,15 +105,50 @@ export function chapterProgress(progress, limit = 9) {
     (done ? '继续训练' : '开始初测') + '</button>'
 }
 
-export function chapterProgressGuide() {
-  const types = {
-    passed:'复测题', consolidate:'初测、变式题', weak:'答错的题', untested:'未作答的题'
+const statusRank = { weak:0, consolidate:1, passed:2, untested:3 }
+
+// 考点取自能力训练的题库，按考纲顺序排列，需要关注的状态排在前面。
+export function guideTopics(db, progress) {
+  const records = progress?.records ?? {}
+  const order = new Map([...db.courseById.keys()].map((id,index) => [id,index]))
+  const groups = new Map()
+  for (const q of progress?.questions ?? []) {
+    if (!groups.has(q.knowledgeId)) groups.set(q.knowledgeId,[])
+    groups.get(q.knowledgeId).push(q)
   }
-  const rows = Object.entries(statusMeta).map(([status,meta]) =>
-    '<div class="status-guide-row"><span>' + types[status] + '</span>' +
-    '<span><i class="status-dot ' + status + '"></i>' + meta.label + '</span>' +
-    '<span>' + meta.color + '</span></div>'
-  ).join('')
+  return [...groups].map(([id,list]) => ({
+    id,
+    title:db.courseById.get(id)?.title ?? id,
+    status:chapterStatus(tasks(list).map(task => taskStatus(task,records))
+      .filter(status => status !== 'untested')),
+    order:order.get(id) ?? Number.MAX_SAFE_INTEGER
+  })).sort((a,b) => statusRank[a.status] - statusRank[b.status] || a.order - b.order)
+}
+
+function guideRow(topic) {
+  const meta = statusMeta[topic.status]
+  return '<div class="status-guide-row"><span title="' + esc(topic.title) + '">' +
+    esc(topic.title) + '</span><span><i class="status-dot ' + topic.status + '"></i>' +
+    meta.label + '</span><span>' + meta.color + '</span></div>'
+}
+
+export function chapterProgressGuide(db, progress, limit = 4) {
+  const rows = guideTopics(db,progress).slice(0,limit).map(guideRow).join('')
   return '<div class="status-guide"><div class="status-guide-head">' +
-    '<span>类型</span><span>状态</span><span>颜色</span></div>' + rows + '</div>'
+    '<span>类型</span><span>状态</span><span>颜色</span></div>' +
+    (rows || '<p class="guide-empty">训练题库载入后显示考点</p>') + '</div>'
+}
+
+// 弹窗每页 10 个考点，页码越界时收敛到有效范围。
+export function guidePage(db, progress, page = 0, size = 10) {
+  const topics = guideTopics(db,progress)
+  const pages = Math.max(1,Math.ceil(topics.length / size))
+  const current = Math.min(Math.max(page,0),pages - 1)
+  return {
+    html:'<div class="status-guide-head"><span>类型</span><span>状态</span><span>颜色</span></div>' +
+      topics.slice(current * size,current * size + size).map(guideRow).join(''),
+    page:current,
+    pages,
+    total:topics.length
+  }
 }

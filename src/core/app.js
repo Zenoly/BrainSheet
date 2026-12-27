@@ -3,7 +3,7 @@ import { loadSaved, persist, loadRecite, persistRecite } from '#app/core/storage
 import { createBoard } from '#app/core/board'
 import { mountPractice } from '#app/components/practice'
 import { pendingPanel } from '#app/components/recommendations'
-import { chapterProgress, chapterProgressGuide } from '#app/components/profile'
+import { chapterProgress, chapterProgressGuide, guidePage as guideView } from '#app/components/profile'
 import { createRecite } from '#app/core/recite'
 import { answer } from '#app/ai/answer'
 import { icon } from '#app/components/icons'
@@ -41,10 +41,21 @@ export function mount(data, services = {}) {
   const reciteInside = get('recite-inside')
   const ask = (id,q) => answer(db,id,q)
 
+  const practiceData = embeddedJson('practice-data')
+  const guideDialog = get('guide-dialog')
+  let guidePageIndex = 0
   let overview = { rows:[], items:[] }
-  let progressData = { questions:[], records:{} }
+  let progressData = { questions:practiceData ?? [], records:{} }
   let expanded = false
   let progressExpanded = false
+  function paintGuide(page = guidePageIndex) {
+    const view = guideView(db,progressData,page)
+    guidePageIndex = view.page
+    get('guide-list').innerHTML = view.html || '<p class="guide-empty">暂无考点</p>'
+    get('guide-page').textContent = '第 ' + (view.page + 1) + ' / ' + view.pages + ' 页 · 共 ' + view.total + ' 个考点'
+    get('guide-prev').disabled = view.page === 0
+    get('guide-next').disabled = view.page >= view.pages - 1
+  }
   function paintPending() {
     const panel = get('recommend')
     const profilePanel = get('profile')
@@ -57,7 +68,8 @@ export function mount(data, services = {}) {
     const progressToggle = get('profile-toggle')
     progressToggle.textContent = progressExpanded ? '收起' : '查看全部 9 章'
     progressToggle.setAttribute('aria-expanded',progressExpanded)
-    get('progress-guide').innerHTML = chapterProgressGuide()
+    get('progress-guide').innerHTML = chapterProgressGuide(db,progressData)
+    if (guideDialog.open) paintGuide()
     const listHeight = panel.querySelector('.recommend-list')?.getBoundingClientRect().height
     const extra = db.syllabusCards.filter(t => overview.items.some(i => i.topicId === t.id && (i.stage !== 'practice' || i.weak)))
     const topics = [...db.topics,...extra]
@@ -78,7 +90,14 @@ export function mount(data, services = {}) {
     progressExpanded = !progressExpanded
     paintPending()
   }
-  const practice = mountPractice(get('practice'),embeddedJson('practice-data'),db,(next,total,detail) => {
+  get('guide-all').onclick = () => {
+    guidePageIndex = 0
+    paintGuide()
+    guideDialog.showModal()
+  }
+  get('guide-prev').onclick = () => paintGuide(guidePageIndex - 1)
+  get('guide-next').onclick = () => paintGuide(guidePageIndex + 1)
+  const practice = mountPractice(get('practice'),practiceData,db,(next,total,detail) => {
     overview = next
     if (detail) progressData = detail
     const count = get('coach-count')
@@ -212,6 +231,11 @@ export function mount(data, services = {}) {
       closeReportMenu(true)
       const { left,right,top,bottom } = reciteDialog.getBoundingClientRect()
       if (e.clientX < left || e.clientX > right || e.clientY < top || e.clientY < bottom) reciteDialog.close()
+      return
+    }
+    if (e.target === guideDialog) {
+      const { left,right,top,bottom } = guideDialog.getBoundingClientRect()
+      if (e.clientX < left || e.clientX > right || e.clientY < top || e.clientY > bottom) guideDialog.close()
       return
     }
     if (reciteDialog.open && !e.target.closest('.recite-help-wrap')) {

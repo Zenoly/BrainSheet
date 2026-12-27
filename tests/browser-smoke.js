@@ -44,6 +44,15 @@
     click('#profile-toggle')
     check(nineVisible && canScroll && document.querySelectorAll('#profile .profile-topic').length === 3,
       '章节进度展开滑动与收起')
+    click('#guide-all')
+    check(one('#guide-dialog').open &&
+      document.querySelectorAll('#guide-dialog .status-guide-row').length === 10,'全部考点弹窗')
+    click('#guide-next')
+    check(one('#guide-page').textContent.includes('第 2 / 6 页'),'考点翻页')
+    click('#guide-prev')
+    check(one('#guide-page').textContent.includes('第 1 / 6 页'),'考点上一页')
+    click('#guide-dialog .icon')
+    check(!one('#guide-dialog').open,'关闭全部考点')
     const save = '#grid [data-save="antisymmetry"]'
     if (one(save).getAttribute('aria-pressed') === 'true') click(save)
     click(save)

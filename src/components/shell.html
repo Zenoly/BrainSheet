@@ -94,6 +94,7 @@
 </span></span>
 <span class="badge">能力状态</span></div>
 <div id="progress-guide"></div>
+<button id="guide-all">查看所有考点</button>
 </section>
 <section class="panel compare">
 <div class="title">
@@ -143,6 +144,19 @@
 <form method="dialog"><button class="icon" aria-label="关闭账户设置" title="关闭" data-icon="close"></button></form>
 </div>
 <div id="account-body"></div>
+</div>
+</dialog>
+<dialog id="guide-dialog" aria-labelledby="guide-dialog-title">
+<div class="guide-modal">
+<div class="modalhead">
+<h2 id="guide-dialog-title">全部考点</h2>
+<form method="dialog"><button class="icon" aria-label="关闭全部考点" title="关闭" data-icon="close"></button></form>
+</div>
+<div id="guide-list"></div>
+<div class="guide-pager">
+<span id="guide-page"></span>
+<button id="guide-prev">上一页</button>
+<button id="guide-next">下一页</button></div>
 </div>
 </dialog>
 <div id="toast" role="status" hidden></div>
