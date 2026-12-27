@@ -162,7 +162,7 @@ export function mount(data, services = {}) {
     if (active) boardScroll = window.scrollY
     get('dashboard').hidden = active
     training.hidden = !active
-    document.title = active ? '能力训练 · 会了吗' : '会了吗'
+    document.title = active ? '能力训练 · 会了么' : '会了么'
     paintNav(active ? 'coach' : state.mode)
     if (active) {
       back.lastElementChild.textContent = {board:'返回看板',pairs:'返回易混辨析',saved:'返回我的收藏'}[state.mode]

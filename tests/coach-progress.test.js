@@ -24,7 +24,7 @@ test('题库构建校验、转义与离线依赖', () => {
   const page = buildPage({exercises:[{...sample,solution:'</script>练习'}]})
   assert.ok(page.includes('\\u003c/script>练习'))
   assert.ok(page.includes('data-coach="open"'))
-  assert.ok(page.includes('<title>会了吗</title>'))
+  assert.ok(page.includes('<title>会了么</title>'))
   assert.doesNotMatch(page,/node:sqlite|{{brandIcon}}/)
   for (const bad of [
     [sample,sample], [{...sample,topicId:'tree'}], [{...sample,hints:['提前提示']}],
@@ -66,7 +66,7 @@ test('本机接口从空库启动，首次提交锁定，重启恢复，写失�
   for (const path of ['/','/index.html','/smoke']) {
     const page = await fetch(url+path)
     assert.equal(page.status,200)
-    assert.match(await page.text(),/会了吗/)
+    assert.match(await page.text(),/会了么/)
   }
   assert.equal((await fetch(url+'/local/brainsheet.db')).status,404)
   assert.equal((await fetch(url+api+'/'+sample.id)).status,405)

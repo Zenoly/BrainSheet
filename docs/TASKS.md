@@ -1,4 +1,4 @@
-# 《会了吗》一天 MVP 任务总表
+# 《会了么》一天 MVP 任务总表
 
 从包含 [A 的单题基线](https://github.com/kisum9/BrainSheet/commit/b2c94a1) 的最新 `main` 开始。先按[协作指南](../CONTRIBUTING.md)切换分支和 Node.js，再打开对应任务卡，把「复制给 Codex」下的代码块整段交给 Codex。每人只改本角色负责的文件。
 

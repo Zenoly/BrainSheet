@@ -2,7 +2,7 @@
   "name": "brainsheet",
   "version": "2.0.0",
   "private": true,
-  "description": "会了吗 · 同等学力离散数学备考看板与训练",
+  "description": "会了么 · 同等学力离散数学备考看板与训练",
   "type": "module",
   "engines": { "node": "24.24.0" },
   "imports": { "#app/*": "./src/*.js" },
