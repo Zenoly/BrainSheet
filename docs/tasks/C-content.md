@@ -1,4 +1,4 @@
-# 《会了吗》C　九题题库与内容核验 · M1、M3、M4
+# 《会了么》C　九题题库与内容核验 · M1、M3、M4
 
 建议分支 `feature/coach-content`，D 复核。基线为包含 `b2c94a1` 的最新 `main`。
 
@@ -17,7 +17,7 @@ C1 复用已共享的首题，C2 完成九题及错误反馈，C3 补齐提示�
 ## 复制给 Codex
 
 ```text
-我负责《会了吗》一天 MVP 的 C 内容。请在当前 BrainSheet 仓库直接实现并测试。先看 git status，确认基于包含 b2c94a1 的最新 main，建议分支 feature/coach-content，保留他人修改。读 AGENTS.md、README.md、docs/TASKS.md、docs/tasks/C-content.md、docs/PRD.md、docs/COACH-PARALLEL.md 的协作约定、docs/COACH-MVP.md、docs/INTERFACE.md 第 5 节、scripts/data.mjs、data/exercises.json。按 .nvmrc 使用 Node.js 24.24.0，执行 npm run env:check。
+我负责《会了么》一天 MVP 的 C 内容。请在当前 BrainSheet 仓库直接实现并测试。先看 git status，确认基于包含 b2c94a1 的最新 main，建议分支 feature/coach-content，保留他人修改。读 AGENTS.md、README.md、docs/TASKS.md、docs/tasks/C-content.md、docs/PRD.md、docs/COACH-PARALLEL.md 的协作约定、docs/COACH-MVP.md、docs/INTERFACE.md 第 5 节、scripts/data.mjs、data/exercises.json。按 .nvmrc 使用 Node.js 24.24.0，执行 npm run env:check。
 
 只改 data/exercises.json 和新增 tests/coach-content.test.js，必要时在 src/content/ 增加独立校验。不要改 scripts、页面、AI、原有测试、知识库和模拟考频。保持原 4 章、32 个考点、8 组辨析。不要依赖尚未合并的 D 模块。
 
