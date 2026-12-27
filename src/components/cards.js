@@ -17,10 +17,11 @@ export function bookmark(t, saved) {
 export function card(db, t, saved) {
   return [
     '<article class="tile" style="--accent:' + palette[t.chapter].color + '">',
-    '<div class="top">', badge(db,t.chapter), bookmark(t,saved), '</div>',
+    '<div class="top">', badge(db,t.chapter), t.code ? '<small class="course-code">'+esc(t.code)+'</small>' : '', bookmark(t,saved), '</div>',
     '<h3><button data-open="' + t.id + '">' + esc(t.title) + '</button></h3>',
     '<p>' + esc(t.definition) + '</p>', draw(t),
     '<div class="bottom"><button data-ai="' + t.id + '">' + icon('ai',17) + 'AI 解析</button>',
+    t.code ? '<button data-open-coach="1" data-value="'+esc(t.id)+'">训练与自查</button>' : '',
     '<button data-open="' + t.id + '">查看详情</button></div></article>'
   ].join('')
 }

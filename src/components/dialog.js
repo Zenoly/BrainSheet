@@ -13,7 +13,7 @@ export function details(db, t, withPair = true) {
     '<div id="examples"></div>',
     '<div class="method"><strong>判断方法</strong>'+esc(t.explanation)+'</div>'
   ] : [
-    '<p>' + esc(t.definition) + '</p>', draw(t),
+    '<p>' + esc(t.definition) + '</p>', t.code && t.diagram==='formula' ? '' : draw(t),
     '<div class="label">' + esc(t.formula) + '</div><p>' + esc(t.explanation) + '</p>',
     '<div class="label">举个例子</div><p>' + esc(t.example) + '</p>'
   ]
@@ -21,6 +21,7 @@ export function details(db, t, withPair = true) {
     ...content,
     '<div class="hint"><strong>易错点</strong>' + esc(t.pitfall) + '</div>',
     '<div class="tags"><button data-ai="' + t.id + '">' + icon('ai') + 'AI 解析</button>',
+    t.code ? '<button data-open-coach="1" data-value="'+esc(t.id)+'">训练与自查</button>' : '',
     link, '</div>'
   ].join('')
 }

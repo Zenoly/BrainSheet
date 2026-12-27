@@ -1,7 +1,7 @@
 import { escapeHtml as esc } from '#app/components/html'
 import { answer } from '#app/ai/answer'
 
-export function mountSyllabus(panel, db, groups) {
+export function mountSyllabus(panel, db, groups, onChoose) {
   const cards = db.syllabusCards
   panel.innerHTML = '<summary>考纲背诵与自查 · '+cards.length+' 张卡</summary>'+
     '<select aria-label="选择考纲卡"></select><div class="pb-study"></div>'
@@ -29,15 +29,20 @@ export function mountSyllabus(panel, db, groups) {
       body.querySelector('[role=status]').textContent = answer(db,id,body.querySelector('input').value).message
     }
   }
-  select.oninput = () => render(select.value)
+  function choose(id) {
+    render(id)
+    onChoose(db.courseById.get(id))
+  }
+  select.oninput = () => choose(select.value)
   body.onclick = e => {
     const {step,prereq} = e.target.dataset
-    if (step) render(cards[(select.selectedIndex+Number(step)+cards.length)%cards.length].id)
-    if (prereq) render(prereq)
+    if (step) choose(cards[(select.selectedIndex+Number(step)+cards.length)%cards.length].id)
+    if (prereq) choose(prereq)
   }
   render(select.value)
-  return id => {
+  return (id,expand=true) => {
     render(id)
+    if (!expand) return
     panel.open = true
     panel.scrollIntoView({block:'nearest'})
   }

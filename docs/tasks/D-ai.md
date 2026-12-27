@@ -1,4 +1,4 @@
-# 《会了吗》D　判分、提示和能力画像 · M1、M2、M4、M5
+# 《会了么》D　判分、提示和能力画像 · M1、M2、M4、M5
 
 建议分支 `feature/coach-ai`，C 复核。基线为包含 `b2c94a1` 的最新 `main`。
 
@@ -11,7 +11,7 @@ D1 完成判分和误区反馈，D2 给出状态样例，D3 汇总画像并与 C
 ## 复制给 Codex
 
 ```text
-我负责《会了吗》一天 MVP 的 D 教练。请在当前 BrainSheet 仓库直接实现并测试。先看 git status，确认基于包含 b2c94a1 的最新 main，建议分支 feature/coach-ai，保留他人修改。读 AGENTS.md、README.md、docs/TASKS.md、docs/tasks/D-ai.md、docs/PRD.md、docs/COACH-PARALLEL.md 的协作约定、docs/COACH-MVP.md、docs/INTERFACE.md 第 5 节、src/core/coach.js、src/core/attempts.js、src/ai/relations.js 和首题 JSON。按 .nvmrc 使用 Node.js 24.24.0，执行 npm run env:check。
+我负责《会了么》一天 MVP 的 D 教练。请在当前 BrainSheet 仓库直接实现并测试。先看 git status，确认基于包含 b2c94a1 的最新 main，建议分支 feature/coach-ai，保留他人修改。读 AGENTS.md、README.md、docs/TASKS.md、docs/tasks/D-ai.md、docs/PRD.md、docs/COACH-PARALLEL.md 的协作约定、docs/COACH-MVP.md、docs/INTERFACE.md 第 5 节、src/core/coach.js、src/core/attempts.js、src/ai/relations.js 和首题 JSON。按 .nvmrc 使用 Node.js 24.24.0，执行 npm run env:check。
 
 新增 src/ai/coach.js 和 tests/coach-ai.test.js，必要时仅在 src/ai/ 内拆分。使用 #app/ 路径且省略 .js。保留 answer(db,topicId,input) 的同步行为。无网络、DOM、存储、计时器、外部模型或新依赖。不改题库、控制器、入口、推荐、公共测试。A 负责接入，先用首题和测试文件里的独立题目完成开发。
 

@@ -17,13 +17,13 @@
   const key = 'brainsheet-v2'
   const previous = localStorage.getItem(key)
   try {
-    check(cards().length === 6 && cards()[0] === '交集','首屏卡片')
+    check(cards().length === 6 && cards()[0] === '集合运算与幂集','首屏卡片')
     check(one('#recommend-title').textContent === '待掌握知识点' &&
       document.querySelectorAll('#recommend .recommend-item').length === 3,'待掌握知识点')
     const cardHeight = () => one('#grid .tile').getBoundingClientRect().height
     const beforeExpanded = cardHeight()
     click('#recommend-toggle')
-    check(document.querySelectorAll('#recommend .recommend-item').length === 32 &&
+    check(document.querySelectorAll('#recommend .recommend-item').length === 72 && one('#recommend-toggle').textContent === '收起' &&
       one('#recommend-toggle').getAttribute('aria-expanded') === 'true','全部待掌握')
     check(Math.abs(cardHeight() - beforeExpanded) < 1,'展开不影响知识卡高度')
     click('#recommend-toggle')
@@ -31,13 +31,35 @@
       one('#recommend-toggle').getAttribute('aria-expanded') === 'false','收起待掌握')
     check(!document.querySelector('#play, #interval'),'无倒计时和自动轮换控件')
     click('#shuffle')
-    check(!cards().includes('交集'),'换批')
-    click('[data-ch="relations"]')
+    check(!cards().includes('集合运算与幂集'),'换批')
+    const batch=cards().join(',')
+    check(one('#count').textContent==='共 72 个考点' && document.querySelectorAll('#filters [data-ch]').length===11,'速览考纲总数及章节')
+    click('#all-topics')
+    const syllabus=JSON.parse(one('#catalog').textContent).syllabusCards
+    const actual=[...document.querySelectorAll('#grid h3 button')]
+    check(actual.length===72 && actual.every((b,i)=>b.dataset.open===syllabus[i].id && b.textContent===syllabus[i].title),'全部卡片逐项一致')
+    click('#all-topics')
+    check(cards().join(',')===batch,'从完整列表返回原批次')
+    for(const b of [...document.querySelectorAll('#filters [data-ch]')].slice(1)){
+      const chapter=b.dataset.ch
+      click('[data-ch="'+chapter+'"]')
+      const titles=syllabus.filter(t=>t.code.startsWith(chapter+'-')).map(t=>t.title)
+      check(titles.length && titles.join(',')===cards().join(','),'章节 '+chapter)
+    }
+    click('#grid [data-open="syllabus-10-02"]')
+    check(one('#detail').open && one('#dialog-title').textContent.includes('Pólya'),'考纲详情')
+    click('#inside [data-ai]')
+    one('#question').value='怎么判断'
+    one('#ask').requestSubmit()
+    check(one('#result').textContent.includes('判断思路'),'考纲卡解析')
+    click('#close')
+    click('[data-ch="03"]')
     check(one('#count').textContent.includes('8 个考点'),'章节筛选')
     check(document.querySelectorAll('#profile .profile-topic').length === 3 &&
       one('#profile [data-coach="open"]'),'默认三章与训练入口')
     check(document.querySelectorAll('#progress-guide .status-guide-row').length === 4,'能力状态说明')
     check(one('#progress-guide [data-coach="topic"]').dataset.code,'考点去学习入口')
+    check(!document.querySelector('#heat'),'热力图已替换为考点学习情况')
     click('#profile-toggle')
     const expandedProgress = one('#profile-chart')
     const canScroll = expandedProgress.scrollHeight > expandedProgress.clientHeight
@@ -55,12 +77,12 @@
     check(one('#guide-page').textContent.includes('第 1 / 6 页'),'考点上一页')
     click('#guide-dialog .icon')
     check(!one('#guide-dialog').open,'关闭全部考点')
-    const save = '#grid [data-save="antisymmetry"]'
+    const save = '#grid [data-save="syllabus-03-05"]'
     if (one(save).getAttribute('aria-pressed') === 'true') click(save)
     click(save)
-    check(JSON.parse(localStorage.getItem(key)).includes('antisymmetry'),'收藏持久化')
-    click('#grid [data-open="antisymmetry"]')
-    check(one('#detail').open && one('#inside').textContent.includes('反对称性'),'知识点详情')
+    check(JSON.parse(localStorage.getItem(key)).includes('syllabus-03-05'),'收藏持久化')
+    click('#grid [data-open="syllabus-03-05"]')
+    check(one('#detail').open && one('#dialog-title').textContent.includes('关系性质'),'考纲详情')
     const beforeDialog = cards().join(',')
     click('#inside [data-ai]')
     const ask = query => {
@@ -68,18 +90,16 @@
       one('#ask').requestSubmit()
       return one('#result').textContent
     }
-    check(ask('和对称性有什么区别？').includes('恒等关系'),'自然语言')
-    check(ask('R={(1,2),(2,1)}').includes('不满足反对称性'),'反例')
-    check(ask('R={(1,2),(2,)}').includes('请提供完整'),'残缺输入')
-    check(ask('R={(1,1),(1,2)}').startsWith('满足'),'正例')
+    check(ask('和对称性有什么区别？').includes('反对称'),'自然语言')
+    check(ask('R={(1,2),(2,1)}').includes('没有足够依据'),'范围外问题拒答')
     click('#close')
     check(cards().join(',') === beforeDialog,'关闭详情保留原批次')
     click('#user-btn')
     check(one('#user-menu').hidden === false,'账户设置下拉框')
     click('#user-menu [data-mode="saved"]')
-    check(cards().includes('反对称性'),'收藏页')
+    check(cards().includes('关系性质、合成与闭包'),'收藏页')
     click(save)
-    check(!cards().includes('反对称性'),'取消收藏')
+    check(!cards().includes('关系性质、合成与闭包'),'取消收藏')
     click('nav [data-mode="pairs"]')
     check(document.querySelectorAll('.pairtile').length === 8,'辨析')
     const before = one('#compare').textContent
@@ -88,7 +108,7 @@
     click('[data-ch="graphs"]')
     check(document.querySelectorAll('.pairtile').length === 2,'章节辨析')
     click('nav [data-mode="board"]')
-    check(cards()[0] === '交集' && !one('#control').hidden,'返回知识速览可手动换批')
+    check(cards()[0] === '集合运算与幂集' && !one('#control').hidden,'返回知识速览可手动换批')
     output.textContent = 'PASS ' + passed + ' 项浏览器检查'
     output.dataset.status = 'passed'
   } catch (error) {

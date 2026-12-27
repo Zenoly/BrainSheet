@@ -11,7 +11,7 @@ if (!/^24\.\d+\.\d+$/.test(expected) || declared !== expected) {
   process.exit(1)
 }
 if (process.versions.node !== expected) {
-  console.error(`当前是 Node.js ${process.version}，会了吗需要 v${expected}。请在仓库根目录运行 nvm install ${expected} 和 nvm use ${expected}。`)
+  console.error(`当前是 Node.js ${process.version}，会了么需要 v${expected}。请在仓库根目录运行 nvm install ${expected} 和 nvm use ${expected}。`)
   process.exit(1)
 }
 try {

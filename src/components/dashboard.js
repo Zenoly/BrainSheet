@@ -84,7 +84,11 @@ export function paintNav(mode) {
 export function render(db, state) {
   get('num').textContent = state.saved.size
   paintNav(state.mode)
-  const filters = [{ id:null, name:'全部' }, ...db.chapters]
+  const basic = db.basicChapters ?? db.chapters
+  const chapters = state.mode==='pairs' ? basic : state.mode==='saved' && db.basicChapters
+    ? [...db.chapters,...basic].filter(ch=>[...state.saved].some(id=>db.entries.get(id)?.chapter===ch.id))
+    : db.chapters
+  const filters = [{ id:null, name:'全部' }, ...chapters]
   get('filters').innerHTML = filters.map(ch => {
     const active = ch.id === state.chapter
     return '<button aria-pressed="' + active + '" class="' + (active ? 'active' : '') +

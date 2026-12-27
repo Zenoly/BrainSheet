@@ -49,7 +49,7 @@ Agent 循环、Skill 引擎和工具执行都在前端运行时完成；大模�
   "skills": [
     {
       "id": "brainsheet-tutor",
-      "name": "会了吗学习教练",
+      "name": "会了么学习教练",
       "description": "围绕离散数学考点进行讲解、举例、对比和备考建议。",
       "instructions": "技能说明文本"
     },

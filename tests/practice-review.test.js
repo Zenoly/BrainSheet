@@ -15,7 +15,7 @@ test('复核版题量、题族、考纲和优先试练范围一致，参考题�
   assert.equal(ids.size,666)
   assert.equal(refs.length,68)
   assert.ok(refs.every(x=>x.answer.mode==='reference'&&x.answer.value&&x.answer.explanation&&!x.trial))
-  assert.equal(count(items,x=>x.trial),241)
+  assert.equal(count(items,x=>x.trial),243)
   assert.equal(count(items,x=>x.trial&&x.type==='判断推理'),0)
   assert.equal(count(families,f=>f.kind==='相同任务'),27)
   assert.equal(count(families,f=>f.kind==='变式'),72)
@@ -98,17 +98,17 @@ test('独立枚举首发、物质组合、禁串、值班与整除偏序，验�
 })
 
 test('独立首答、提示后作答、即时订正、延迟复测分开统计，跳过不计尝试', () => {
-  const q=find(682)
+  const q=find(130)
   let r
   const act=(action,t,input)=>{r=advance(q,r,{revision:r?.revision??0,action,input},t)}
-  act('submit',0,'C')
+  act('submit',0,'800')
   act('retry',1)
-  act('submit',2,'A')
+  act('submit',2,'657')
   act('retry',3)
   act('hint',RETEST_DELAY+2)
-  act('submit',RETEST_DELAY+3,'A')
+  act('submit',RETEST_DELAY+3,'657')
   act('retry',RETEST_DELAY+4)
-  act('submit',2*RETEST_DELAY+3,'A')
+  act('submit',2*RETEST_DELAY+3,'657')
   assert.deepEqual(Object.keys(r.phases),['independent','repair','assisted','retest'])
   assert.equal(r.phases.assisted.level,1)
   assert.equal(r.phases.independent.correct,0)

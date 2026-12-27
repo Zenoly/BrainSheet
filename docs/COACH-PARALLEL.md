@@ -1,4 +1,4 @@
-# 《会了吗》B、C、D、E 并行开发任务与 Codex 提示词
+# 《会了么》B、C、D、E 并行开发任务与 Codex 提示词
 
 适用基线为 [`b2c94a1`](https://github.com/kisum9/BrainSheet/commit/b2c94a1) 及包含该提交的后续版本。按[一天 MVP 研发任务书](COACH-MVP.md)验收。**点击下表自己的任务卡，复制其中的完整代码块给 Codex。** 在[任务总表](TASKS.md)查看时间和复核人。
 

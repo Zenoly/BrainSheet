@@ -21,7 +21,7 @@ test('九章按题库真实总量展示，未测试均为灰色', () => {
   assert.equal((html.match(/class="profile-topic"/g) ?? []).length,9)
   assert.equal((html.match(/data-status="untested"/g) ?? []).length,9)
   assert.match(html,/已完成 0 项初测/)
-  assert.match(html,/共 522 项/)
+  assert.match(html,/共 511 项/)
   for (const title of ['图论基础','代数系统','命题逻辑','集合与关系','树与平面图','排列组合','谓词逻辑','母函数与递推','容斥与计数']) {
     assert.match(html,new RegExp(title))
   }

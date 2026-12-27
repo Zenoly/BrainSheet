@@ -1,4 +1,4 @@
-import { createCatalog } from '#app/content/catalog'
+import { createCatalog, createOverviewCatalog } from '#app/content/catalog'
 import { loadSaved, persist, loadRecite, persistRecite } from '#app/core/storage'
 import { createBoard } from '#app/core/board'
 import { mountPractice } from '#app/components/practice'
@@ -32,9 +32,10 @@ function embeddedJson(id) {
 }
 
 export function mount(data, services = {}) {
-  const db = createCatalog(data)
+  const basic = createCatalog(data)
+  const db = createOverviewCatalog(basic)
   const board = createBoard(db,loadSaved(db))
-  const recite = createRecite(db,loadRecite())
+  const recite = createRecite(basic,loadRecite())
   const { state } = board
   const dialog = get('detail')
   const reciteDialog = get('recite-dialog')
@@ -44,7 +45,7 @@ export function mount(data, services = {}) {
   const practiceData = embeddedJson('practice-data')
   const guideDialog = get('guide-dialog')
   let guidePageIndex = 0
-  let overview = { rows:[], items:[] }
+  let plan
   let progressData = { questions:practiceData ?? [], records:{} }
   let expanded = false
   let progressExpanded = false
@@ -71,9 +72,8 @@ export function mount(data, services = {}) {
     get('progress-guide').innerHTML = chapterProgressGuide(db,progressData)
     if (guideDialog.open) paintGuide()
     const listHeight = panel.querySelector('.recommend-list')?.getBoundingClientRect().height
-    const extra = db.syllabusCards.filter(t => overview.items.some(i => i.topicId === t.id && (i.stage !== 'practice' || i.weak)))
-    const topics = [...db.topics,...extra]
-    panel.innerHTML = pendingPanel({...db,topics},overview,overview,expanded ? topics.length : 3)
+    const topics = db.syllabusCards
+    panel.innerHTML = pendingPanel(topics,plan,expanded ? topics.length : 3)
     panel.classList.toggle('expanded',expanded)
     if (expanded && listHeight !== undefined) {
       panel.querySelector('.recommend-list').style.height = listHeight + 'px'
@@ -98,7 +98,7 @@ export function mount(data, services = {}) {
   get('guide-prev').onclick = () => paintGuide(guidePageIndex - 1)
   get('guide-next').onclick = () => paintGuide(guidePageIndex + 1)
   const practice = mountPractice(get('practice'),practiceData,db,(next,total,detail) => {
-    overview = next
+    plan = next
     if (detail) progressData = detail
     const count = get('coach-count')
     count.hidden = !total.count
@@ -153,8 +153,8 @@ export function mount(data, services = {}) {
   }
   function paintRecite() {
     if (!reciteDialog.open) return
-    reciteInside.innerHTML = renderRecite(db,board,recite)
-    bindReciteDetails(reciteInside, db, recite.currentId())
+    reciteInside.innerHTML = renderRecite(basic,board,recite)
+    bindReciteDetails(reciteInside, basic, recite.currentId())
     const help = reciteInside.querySelector('.recite-help-wrap')
     if (help) {
       const closeMenu = () => {
@@ -200,7 +200,7 @@ export function mount(data, services = {}) {
     if (active) boardScroll = window.scrollY
     get('dashboard').hidden = active
     training.hidden = !active
-    document.title = active ? '能力训练 · 会了吗' : '会了吗'
+    document.title = active ? '能力训练 · 会了么' : '会了么'
     paintNav(active ? 'coach' : state.mode)
     if (active) {
       back.lastElementChild.textContent = {board:'返回看板',pairs:'返回易混辨析',saved:'返回我的收藏'}[state.mode]
@@ -246,6 +246,7 @@ export function mount(data, services = {}) {
     const d = button.dataset
     if (d.coach === 'open' || d.openCoach) {
       if (training.hidden) {
+        if (dialog.open) dialog.close()
         history.pushState({fromBoard:true,questionId:d.value},'','#training')
         syncPage()
       }

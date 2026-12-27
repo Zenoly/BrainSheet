@@ -1,5 +1,5 @@
 ---
-name: 会了吗 MVP 开发任务
+name: 会了么 MVP 开发任务
 about: 按 docs/TASKS.md 领取训练任务，注明依赖与验收场景
 title: "[任务] "
 ---

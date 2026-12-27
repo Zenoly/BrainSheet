@@ -1,4 +1,4 @@
-# 《会了吗》B　训练界面与交互 · M1–M6
+# 《会了么》B　训练界面与交互 · M1–M6
 
 建议分支 `feature/coach-ui`，A 复核。基线为包含 `b2c94a1` 的最新 `main`。
 
@@ -11,7 +11,7 @@ B1 复用看板入口，B2 完成答题与反馈，B3 完成同页画像、推�
 ## 复制给 Codex
 
 ```text
-我负责《会了吗》一天 MVP 的 B 前端。请在当前 BrainSheet 仓库直接实现并测试。先看 git status，确认基于包含 b2c94a1 的最新 main，建议分支 feature/coach-ui，保留他人修改。读 AGENTS.md、README.md、docs/TASKS.md、docs/tasks/B-ui.md、docs/PRD.md、docs/COACH-PARALLEL.md 的协作约定、docs/COACH-MVP.md 和 docs/INTERFACE.md 第 5 节。按 .nvmrc 使用 Node.js 24.24.0，执行 npm run env:check。本次做 M1–M6 的视图，并回归原看板。
+我负责《会了么》一天 MVP 的 B 前端。请在当前 BrainSheet 仓库直接实现并测试。先看 git status，确认基于包含 b2c94a1 的最新 main，建议分支 feature/coach-ui，保留他人修改。读 AGENTS.md、README.md、docs/TASKS.md、docs/tasks/B-ui.md、docs/PRD.md、docs/COACH-PARALLEL.md 的协作约定、docs/COACH-MVP.md 和 docs/INTERFACE.md 第 5 节。按 .nvmrc 使用 Node.js 24.24.0，执行 npm run env:check。本次做 M1–M6 的视图，并回归原看板。
 
 只改 src/components/coach.js、src/styles/coach.css，必要时改 src/components/shell.html 和看板组件，可新增 tests/coach-ui.test.js。阅读 src/core/app.js 和 src/core/coach.js，保持 paintCoach(state)、#coach、#coach-body 与原入口。复用已登记样式。不要改核心、题库、AI、构建或公共测试，不直接访问接口或存储。
 

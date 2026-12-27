@@ -129,3 +129,31 @@ export function createCatalog(data) {
     pairsFor: chapter => pairs.filter(p => !chapter || p.chapter === chapter)
   }
 }
+
+// 看板使用考纲顺序。保留基础卡的原键，供收藏、背诵、易混辨析和模拟热力图读取。
+export function createOverviewCatalog(base) {
+  const labels = {
+    '01':'命题逻辑','02':'谓词逻辑','03':'集合与关系','04':'图论基础','05':'树与平面图',
+    '06':'代数系统','07':'排列组合','08':'母函数与递推','09':'容斥与计数','10':'Pólya 定理'
+  }
+  const diagrams = {'03-01':'symmetric-difference','04-01':'handshake','04-05':'hamilton-cycle','05-01':'tree'}
+  const groups = new Map(base.groups)
+  const topics = base.syllabusCards.map(t=>{
+    const chapter=t.code.slice(0,2)
+    ensure(t.id==='syllabus-'+t.code && !base.entries.has(t.id),t.id+' 考纲编号冲突')
+    groups.set(chapter,{id:chapter,name:labels[chapter] || t.section})
+    return {...t,chapter,diagram:diagrams[t.code] || 'formula'}
+  })
+  const chapters = [...new Set(topics.map(t=>t.chapter))].map(id=>groups.get(id))
+  const courseById = new Map(topics.map(t=>[t.id,t]))
+  const byId = new Map([...base.byId,...courseById])
+  const ids = topics.map(t=>t.id)
+  const opening = ['03-01','01-01','04-01','02-03','05-01','07-02'].map(code=>'syllabus-'+code)
+  const queue = [...new Set([...opening.filter(id=>courseById.has(id)),...ids])]
+  const summaries = new Map([...base.summaries].map(([id,g])=>[id,
+    g.chapter==='relations' ? {...g,chapter:'03'} : g]))
+  const entries = new Map([...base.entries,...courseById,...summaries])
+  return {...base, groups,chapters,topics,byId,entries,courseById,summaries,ids:queue,
+    opening:queue.slice(0,6),basicChapters:base.chapters,
+    pairsFor:chapter=>base.pairsFor(base.groups.has(chapter)?chapter:null)}
+}

@@ -32,7 +32,7 @@ export function createLightExplainer({
 
     const contextText = formatTopicContext(context, { mode: '单个知识点 AI 解析' })
     const system = [
-      '你是《会了吗》的 AI 学习助手，正在对当前知识点做“AI 轻解析”。',
+      '你是《会了么》的 AI 学习助手，正在对当前知识点做“AI 轻解析”。',
       '请使用简体中文，基于下面的知识点上下文，用简洁白话直接回答用户问题，控制在 150 字以内。',
       '只围绕当前知识点及其直接对比、易混内容作答，不超出所属科目；资料不足时明确说明，不要编造教材页码、真题题号或考试预测。',
       contextText
