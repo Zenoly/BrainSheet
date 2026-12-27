@@ -46,7 +46,14 @@ export function loadData(exercises = json('exercises')) {
   // null 用于现行考纲站点，三阶段旧题只在兼容性测试中使用。
   if (exercises === null) exercises = []
   else validateExercises(exercises,topics)
-  const data = { ...base, topics, exercises, properties:json('properties'), pairs:json('pairs'), frequency:json('exams/frequency') }
+  const data = { ...base, topics, exercises, properties:json('properties'), pairs:json('pairs'), frequency:json('exams/frequency'),
+    syllabusCards:json('knowledge/syllabus'), comparisons:json('knowledge-map').comparisons,
+    paths:json('training-paths'), misconceptions:json('misconceptions'),
+    references:json('practice-reference').map(q=>{
+      if (!q.figure) return q
+      if (!/^figures\/QB\d{5}\.svg$/.test(q.figure)) throw Error('参考图路径错误')
+      return {...q,figure:'data:image/svg+xml;base64,'+Buffer.from(read('data/'+q.figure)).toString('base64')}
+    }) }
   createCatalog(data)
   return data
 }

@@ -3,6 +3,7 @@ import { dirname } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { nextAttempt } from '#app/core/attempts'
 import { advance, progressView } from '#app/core/practice'
+import { stageInfo } from '#app/content/training'
 
 export function openProgress(filename) {
   mkdirSync(dirname(filename),{recursive:true})
@@ -29,11 +30,16 @@ export function openProgress(filename) {
       return Object.fromEntries(practiceRows.all().filter(row => bank.has(row.id))
         .map(row => [row.id,progressView(bank.get(row.id),JSON.parse(row.state))]))
     },
-    practiceSave(q, body, now) {
+    practiceSave(q, body, now, path) {
       db.exec('BEGIN IMMEDIATE')
       try {
-        const previous = find.get(q.id)
-        const record = advance(q,previous && JSON.parse(previous.state),body,now())
+        const records = {}
+        for (const id of path ? [path.initial,path.variant,path.retest] : q.sameTaskIds ?? [q.id]) {
+          const row = find.get(id)
+          if (row) records[id] = JSON.parse(row.state)
+        }
+        const time = now()
+        const record = advance(q,records[q.id],body,time,stageInfo(q,path,records,time))
         upsert.run(q.id,JSON.stringify(record))
         db.exec('COMMIT')
         return progressView(q,record)

@@ -5,6 +5,16 @@
   gap:10px;
 }
 .pb-filter,.pb-stats { margin:0 0 16px }
+#pb-syllabus { background:#101d2c;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0 }
+#pb-syllabus :is(.pb-row,select,p,details) { margin-top:12px;line-height:1.7 }
+#pb-syllabus summary { cursor:pointer;color:#8ce6d4 }
+#pb-reference { padding:12px 0 }
+#pb-reference summary { cursor:pointer;color:#8ce6d4 }
+#pb-reference :is(p,select,details,img) { margin-top:12px;line-height:1.7 }
+#pb-reference img { max-width:100%;width:580px;background:white;padding:8px;border-radius:8px }
+#pb-syllabus input { flex:1 1 190px }
+#practice .pb-path { margin:14px 0 }
+#practice .pb-path small { color:var(--muted) }
 #practice :is(input,select,button) {
   max-width:100%;
   min-width:0;

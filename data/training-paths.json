@@ -1,0 +1,266 @@
+[
+  {
+    "id": "path-QB00025",
+    "name": "对称性",
+    "initial": "QB00025-syllabus-v1",
+    "variant": "QB00317-syllabus-v1-coach-v1-r2",
+    "retest": "QB00632-syllabus-v1-coach-v1-r2",
+    "transfer": "由补逆边迁移到用逆边推出自环"
+  },
+  {
+    "id": "path-QB00021",
+    "name": "反对称性",
+    "initial": "QB00021-syllabus-v1-coach-v1-r2",
+    "variant": "QB00154-syllabus-v1-coach-v1-r2",
+    "retest": "QB00630-syllabus-v1-coach-v1-r2",
+    "transfer": "区分同点自环、异点双向边与不自反"
+  },
+  {
+    "id": "path-QB00276",
+    "name": "传递性",
+    "initial": "QB00276-syllabus-v1-coach-v1-r2",
+    "variant": "QB00026-syllabus-v1",
+    "retest": "QB00736-syllabus-v1-coach-v1-r2",
+    "transfer": "从反例和闭包迁移到一般性证明"
+  },
+  {
+    "id": "path-QB00024",
+    "name": "自反性",
+    "initial": "QB00024-syllabus-v1",
+    "variant": "QB00660-syllabus-v1-coach-v1-r2",
+    "retest": "QB00622-syllabus-v1-coach-v1-r2",
+    "transfer": "用自环补出同起点前提"
+  },
+  {
+    "id": "path-QB00147",
+    "name": "关系复合",
+    "initial": "QB00147-syllabus-v1-coach-v1-r2",
+    "variant": "QB00555-syllabus-v1",
+    "retest": "QB00149-syllabus-v1",
+    "transfer": "从指定步数迁移到帮助网络并去重"
+  },
+  {
+    "id": "path-QB00022",
+    "name": "关系性质辨别",
+    "initial": "QB00022-r2",
+    "variant": "QB00023-r2",
+    "retest": "QB00153-syllabus-v1",
+    "transfer": "由单项定义转为五项联合检查"
+  },
+  {
+    "id": "path-QB00132",
+    "name": "真值表",
+    "initial": "QB00132-syllabus-v1-r2",
+    "variant": "QB00134-syllabus-v1",
+    "retest": "QB00179-syllabus-v1",
+    "transfer": "区分赋值数、真行数和函数数"
+  },
+  {
+    "id": "path-QB00197",
+    "name": "充分与必要条件",
+    "initial": "QB00197-syllabus-v1-coach-v1-r2",
+    "variant": "QB00136-syllabus-v1-coach-v1-r2",
+    "retest": "QB00486-syllabus-v1-coach-v1-r2",
+    "transfer": "从自然语句转为量化资格条件"
+  },
+  {
+    "id": "path-QB00163",
+    "name": "否定后件",
+    "initial": "QB00163-syllabus-v1-coach-v1-r2",
+    "variant": "QB00209-syllabus-v1-coach-v1-r2",
+    "retest": "QB00240-syllabus-v1-coach-v1-r2",
+    "transfer": "将符号规则应用到人物属性推理"
+  },
+  {
+    "id": "path-QB00245",
+    "name": "归结推理",
+    "initial": "QB00245-syllabus-v1",
+    "variant": "QB00256-syllabus-v1-coach-v1-r2",
+    "retest": "QB00247-syllabus-v1-coach-v1-r2",
+    "transfer": "判断合取是否可由两个子句推出"
+  },
+  {
+    "id": "path-QB00133",
+    "name": "析取与约束",
+    "initial": "QB00133-syllabus-v1-coach-v1-r2",
+    "variant": "QB00193-syllabus-v1-coach-v1-r2",
+    "retest": "QB00135-syllabus-v1",
+    "transfer": "从真假约束迁移到名次枚举"
+  },
+  {
+    "id": "path-QB00230",
+    "name": "前提相容性",
+    "initial": "QB00230-syllabus-v1",
+    "variant": "QB00542-syllabus-v1",
+    "retest": "QB00261-syllabus-v1-r2",
+    "transfer": "由真值枚举转为附加约束检验"
+  },
+  {
+    "id": "path-QB00099",
+    "name": "全称否定",
+    "initial": "QB00099-syllabus-v1-coach-v1-r2",
+    "variant": "QB00513-syllabus-v1-coach-v1-r2",
+    "retest": "QB00637-syllabus-v1-coach-v1-r2",
+    "transfer": "区分存在反例与全部违反"
+  },
+  {
+    "id": "path-QB00512",
+    "name": "量词次序",
+    "initial": "QB00512-syllabus-v1-coach-v1-r2",
+    "variant": "QB00487-syllabus-v1-coach-v1-r2",
+    "retest": "QB00706-syllabus-v1-coach-v1-r2",
+    "transfer": "比较共同见证与分别存在的真值"
+  },
+  {
+    "id": "path-QB00511",
+    "name": "存在唯一性",
+    "initial": "QB00511-syllabus-v1-coach-v1-r2",
+    "variant": "QB00717-syllabus-v1-coach-v1-r2",
+    "retest": "QB00524-syllabus-v1-coach-v1-r2",
+    "transfer": "从后继关系迁移到一般谓词"
+  },
+  {
+    "id": "path-QB00106",
+    "name": "全称实例化",
+    "initial": "QB00106-syllabus-v1-coach-v1-r2",
+    "variant": "QB00119-syllabus-v1-coach-v1-r2",
+    "retest": "QB00284-syllabus-v1-coach-v1-r2",
+    "transfer": "对同一个体合并多个属性"
+  },
+  {
+    "id": "path-QB00036",
+    "name": "集合等值",
+    "initial": "QB00036-syllabus-v1-coach-v1-r2",
+    "variant": "QB00490-syllabus-v1-coach-v1-r2",
+    "retest": "QB00618-syllabus-v1-coach-v1-r2",
+    "transfer": "用集合差简化复合表达式"
+  },
+  {
+    "id": "path-QB00035",
+    "name": "容斥与补集",
+    "initial": "QB00035-syllabus-v1",
+    "variant": "QB00168-syllabus-v1",
+    "retest": "QB00167-syllabus-v1-r2",
+    "transfer": "由两集合并集迁移至三集合反求"
+  },
+  {
+    "id": "path-QB00092",
+    "name": "握手定理",
+    "initial": "QB00092-syllabus-v1-coach-v1-r2-r3",
+    "variant": "QB00164-syllabus-v1-coach-v1-r2",
+    "retest": "QB00475-syllabus-v1",
+    "transfer": "从总度奇偶迁移到单色子图"
+  },
+  {
+    "id": "path-QB00570",
+    "name": "奇度与欧拉迹",
+    "initial": "QB00570-syllabus-v1-r2",
+    "variant": "QB00165-syllabus-v1",
+    "retest": "QB00084-syllabus-v1-coach-v1-r2",
+    "transfer": "判别非闭合迹和闭合迹"
+  },
+  {
+    "id": "path-QB00087",
+    "name": "哈密尔顿圈",
+    "initial": "QB00087-syllabus-v1-coach-v1-r2",
+    "variant": "QB00001-syllabus-v1-coach-v1-r2",
+    "retest": "QB00085-syllabus-v1-coach-v1-r2",
+    "transfer": "从充分条件迁移到二部图必要条件"
+  },
+  {
+    "id": "path-QB00053",
+    "name": "平面图边数",
+    "initial": "QB00053-syllabus-v1",
+    "variant": "QB00546-syllabus-v1",
+    "retest": "QB00166-syllabus-v1-coach-v1-r2",
+    "transfer": "用边数上界排除可平面性"
+  },
+  {
+    "id": "path-QB00558",
+    "name": "树的度数",
+    "initial": "QB00558-syllabus-v1",
+    "variant": "QB00413-coach-v1",
+    "retest": "QB00734-syllabus-v1",
+    "transfer": "由平均度迁移到度数分类联立方程"
+  },
+  {
+    "id": "path-QB00056",
+    "name": "群的判别",
+    "initial": "QB00056-syllabus-v1-coach-v1-r2",
+    "variant": "QB00057-syllabus-v1-coach-v1-r2",
+    "retest": "QB00111-syllabus-v1-coach-v1-r2",
+    "transfer": "从乘法群迁移到加法子群"
+  },
+  {
+    "id": "path-QB00005",
+    "name": "同构与同态",
+    "initial": "QB00005-syllabus-v1-coach-v1-r2",
+    "variant": "QB00126-syllabus-v1",
+    "retest": "QB00004-syllabus-v1-coach-v1-r2",
+    "transfer": "从算式迁移至保阶反例"
+  },
+  {
+    "id": "path-QB00037",
+    "name": "陪集与指数",
+    "initial": "QB00037-syllabus-v1",
+    "variant": "QB00283-syllabus-v1",
+    "retest": "QB00039-syllabus-v1",
+    "transfer": "把抽象商集解释为陪集"
+  },
+  {
+    "id": "path-QB00430",
+    "name": "排列分组",
+    "initial": "QB00430-syllabus-v1",
+    "variant": "QB00544-syllabus-v1",
+    "retest": "QB00761-syllabus-v1",
+    "transfer": "由有标号分组迁移到无标号配对"
+  },
+  {
+    "id": "path-QB00426",
+    "name": "圆排与限制",
+    "initial": "QB00426-syllabus-v1",
+    "variant": "QB00680-syllabus-v1",
+    "retest": "QB00310-r2",
+    "transfer": "综合辨别直排、圆排及内部次序"
+  },
+  {
+    "id": "path-QB00315",
+    "name": "容斥禁位",
+    "initial": "QB00315-r2",
+    "variant": "QB00469-syllabus-v1",
+    "retest": "QB00749-syllabus-v1-r2",
+    "transfer": "从固定禁位转为不等长禁串"
+  },
+  {
+    "id": "path-QB00472",
+    "name": "错排",
+    "initial": "QB00472-syllabus-v1",
+    "variant": "QB00565-syllabus-v1",
+    "retest": "QB00473-syllabus-v1",
+    "transfer": "将舞伴问题迁移到取伞问题"
+  },
+  {
+    "id": "path-QB00455",
+    "name": "指数型母函数",
+    "initial": "QB00455-syllabus-v1",
+    "variant": "QB00458-syllabus-v1",
+    "retest": "QB00460-syllabus-v1",
+    "transfer": "由奇偶筛变为至少一次与偶次混合"
+  },
+  {
+    "id": "path-QB00462",
+    "name": "线性递推",
+    "initial": "QB00462-syllabus-v1",
+    "variant": "QB00463-syllabus-v1",
+    "retest": "QB00464-syllabus-v1",
+    "transfer": "从二阶扩展至三阶逐项检验"
+  },
+  {
+    "id": "path-QB00397",
+    "name": "鸽巢原理",
+    "initial": "QB00397-syllabus-v1",
+    "variant": "QB00476-syllabus-v1",
+    "retest": "QB00318-syllabus-v1-r2",
+    "transfer": "由模式总数迁移至关系幂上界"
+  }
+]

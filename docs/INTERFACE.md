@@ -82,11 +82,23 @@ const result = answer(db, 'antisymmetry', 'R={(1,2),(2,1)}')
 
 ## 5　考纲练习
 
+新版 `loadData(null)` 另含 syllabusCards、comparisons、paths、misconceptions、references。参考自查题的图在构建时以 SVG 数据地址嵌入，只在展开解答后显示。原有 byId 和 entries 继续管理速览和收藏，新增 courseById 管理考纲卡。完整数据口径见 [DATA.md](DATA.md)。
+
+练习视图包含 knowledgeId、topicIds、difficulty、points、stage。分组题含 pathId、nextId、locked、releaseAt、retestId。时间单位为毫秒。locked 为真时只发占位题干和空选项。服务端在写事务内校验阶段，未解锁、分组跳过或独立阶段索取提示均返回 409。离线版使用相同交互规则，完整数据在本地可见，不适合安全考试。
+
+组内首次有效提交保存 stageAt 和 stageScore，后续订正保留原值。初测提交后开放变式，变式首次提交满 24 小时开放复测，首次复测直接记入 retest。自由练习仍按下文的时间规则划分记录。旧题组含历史作答或提示时返回 legacy 标记。首次得分和画像分开显示，画像按组计一票，独立复测替代该组初测，提示后的变式成绩不计入该票。自由练习取最近独立成绩，缺少独立成绩时保留首分。仅看过解析后作答的 exposed 和预留同题不增加独立画像样本。
+
+result.errorIds 为本次匹配的可能错因。记录 errorCounts 按每次提交中互异的错误编号计数，hintedAttempts 单独计提示后提交。`practiceOverview(items,records,frequency,now)` 返回 rows 和按题号去重的 items。缺考频时 total 与 priority 为 null。到期优先，其次为已解锁变式，再考虑薄弱考点和模拟权重。多卡统计请勿直接相加。
+
 题面新增布尔字段 trial，供筛选优先试练题。每题以完整 id 独立保存。记录新增 lastSubmittedAt 与按阶段汇总的 phases，每阶段包含 attempts、correct、submittedAt 和 level。result.phase 标出本次阶段。
 
-无提示首次提交为 independent。距上次提交不足 24 小时的重做为 repair，仍记下提示等级。其余使用提示时为 assisted，无提示复测为 retest。跳过记 skip，沿用首答与到期规则，不计入四类作答次数。旧记录可缺少这些字段，不推测旧历史。
+自由练习新增 view，查看解析但不提交，retry 收起解析。firstContactAt 记录首次练习操作，solutionSeenAt 记录首次展示完整解析，lastHelpAt 记录最近一次帮助或答案展示。maxHint 只记录主动提示最高级，displayedLevel 单独记录自动展示的完整解析。first 保存原有首分，firstAttempt 保存首次实际提交、原始规范化答案和当时是否已看过解析。旧成绩不推断为新版本的独立首答。
 
-当前页面使用 #training。本机 GET /api/practice 返回 items 和 records，题面不附答案。PUT /api/practice/{id} 接收 revision、action 及提交时的 input 字符串。action 为 hint、submit、skip 或 retry。初始 revision 为 0，成功后使用响应的新版本，过期请求返回 409。只返回已解锁的提示和提交后的解答。SQLite 表 practice_progress 与离线键 brainsheet-practice-v1 分开保存进度。本机为单人共享库。旧接口 /api/progress 返回 410。
+首次实际提交无帮助且未接触同一任务时为 independent。看过解析或同题后首次作答为 exposed，使用提示为 assisted。短时间重练按上一次正误分 repeat 和 repair，延迟无提示复测为 retest。skip 计零分且不增加实际作答计数。independentStats 以独立首答中的答对数除以有效样本数，同题只计一次。九组试练同题用 sameTaskId 关联，十道 repeatOf 题在保留题首交满 24 小时后开放，期间再看帮助会推迟开放。
+
+QB00034、QB00092、QB00146 采用 -r3 版 ID。匹配送审 ID 按 reviewedId、previousId、id 的优先顺序。旧版本成绩保留在原键，未写入新版。QB00130 的错答 800 无法唯一确定错误类型，errorTypes.wrong 中该项为 null。
+
+当前页面使用 #training。本机 GET /api/practice 返回 items 和 records，题面不附答案。PUT /api/practice/{id} 接收 revision、action 及提交时的 input 字符串。action 为 hint、submit、skip、view 或 retry。初始 revision 为 0，成功后使用响应的新版本，过期请求返回 409。只返回已解锁的提示和提交后的解答。SQLite 表 practice_progress 与离线键 brainsheet-practice-v1 分开保存进度。独立试练文件 dist/trial.html 使用 brainsheet-trial-v3。本机为单人共享库。旧接口 /api/progress 返回 410。
 
 ### 历史能力训练（下列 M1–M6 契约已停用）
 
