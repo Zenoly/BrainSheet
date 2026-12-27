@@ -138,7 +138,7 @@ export function mountPractice(root, offline, db, onProfile) {
   function stats() {
     const total = mastery(items,records)
     const overview = practiceOverview(items,records,db.frequency,Date.now())
-    onProfile(syllabusPlan(cards,items,records,Date.now()),{...total,size:items.length})
+    onProfile(syllabusPlan(cards,items,records,Date.now()),{...total,size:items.length},{questions:items,records})
     get('count').textContent = total.count+' / '+items.length
     get('score').textContent = total.count ? metric(total) : '—'
     const p0 = independentStats(items,records)
@@ -392,9 +392,10 @@ export function mountPractice(root, offline, db, onProfile) {
       for (const b of root.querySelectorAll('.pb-choice')) b.setAttribute('aria-pressed',String(input.includes(b.dataset.id)))
     } else save(pb)
   }
-  function showTarget(target,fromBoard=false) {
+  function showTarget(target,fromBoard=false,code) {
     const q = items.find(x => x.id === target)
-    const card = db.courseById.get(q?.knowledgeId ?? target)
+    const card = code ? [...db.courseById.values()].find(item => item.code === code)
+      : db.courseById.get(q?.knowledgeId ?? target)
     if (card) {
       resetFilters()
       get('code').value=card.code
@@ -408,13 +409,13 @@ export function mountPractice(root, offline, db, onProfile) {
     stats()
     filter()
   }
-  async function open(target) {
+  async function open(target, code) {
     if (busy) return
     if (items) {
       if (items.some(q => q.locked && q.releaseAt != null && q.releaseAt <= Date.now())) {
         try { await refresh() } catch { get('notice').textContent = '刷新失败，请重试';return }
       }
-      showTarget(target,true)
+      showTarget(target,true,code)
       return
     }
     busy = true
@@ -425,7 +426,7 @@ export function mountPractice(root, offline, db, onProfile) {
       items = data.items.sort((a,b) => a.syllabusId.localeCompare(b.syllabusId)||a.id.localeCompare(b.id))
       groups = Object.groupBy(items,q => q.syllabusId)
       setup()
-      showTarget(target,true)
+      showTarget(target,true,code)
     } catch {
       items = null
       root.innerHTML = '<p role="alert">题库或进度读取失败，请检查后重试。 <button data-pb="reload">重新加载</button></p>'

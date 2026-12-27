@@ -72,18 +72,29 @@
 <button id="recommend-toggle" aria-controls="recommend" aria-expanded="false">查看全部</button></div>
 <div id="recommend"></div>
 </section>
-<section class="panel heat">
+<section class="panel profile" aria-labelledby="profile-title">
 <div class="title">
 <span data-icon="chart"></span>
-<h2>考频热力图</h2>
-<span class="badge">模拟数据</span></div>
-<div id="heat"></div>
-<div class="legend">
-<span>每年涉及题数</span>
-<div>少 <b class="v0"></b>
-<b class="v1"></b>
-<b class="v2"></b>
-<b class="v3"></b> 多</div></div>
+<h2 id="profile-title">章节学习进度</h2>
+<button id="profile-toggle" aria-controls="profile" aria-expanded="false">查看全部 9 章</button></div>
+<div id="profile"></div>
+</section>
+<section class="panel guide" aria-labelledby="guide-title">
+<div class="title">
+<span data-icon="chart"></span>
+<h2 id="guide-title">考点学习情况</h2>
+<span class="guide-hint">
+<button id="guide-hint" type="button" aria-label="判定条件说明" aria-describedby="guide-tip">!</button>
+<span id="guide-tip" role="tooltip">
+<strong>判定条件</strong>
+<span>独立通过 · 独立复测正确</span>
+<span>待巩固 · 初测正确或提示后正确</span>
+<span>重点突破 · 当前存在尚未解决的错误</span>
+<span>尚未测试 · 无有效作答记录</span>
+</span></span>
+<span class="badge">能力状态</span></div>
+<div id="progress-guide"></div>
+<button id="guide-all">查看所有考点</button>
 </section>
 <section class="panel compare">
 <div class="title">
@@ -133,6 +144,19 @@
 <form method="dialog"><button class="icon" aria-label="关闭账户设置" title="关闭" data-icon="close"></button></form>
 </div>
 <div id="account-body"></div>
+</div>
+</dialog>
+<dialog id="guide-dialog" aria-labelledby="guide-dialog-title">
+<div class="guide-modal">
+<div class="modalhead">
+<h2 id="guide-dialog-title">全部考点</h2>
+<form method="dialog"><button class="icon" aria-label="关闭全部考点" title="关闭" data-icon="close"></button></form>
+</div>
+<div id="guide-list"></div>
+<div class="guide-pager">
+<span id="guide-page"></span>
+<button id="guide-prev">上一页</button>
+<button id="guide-next">下一页</button></div>
 </div>
 </dialog>
 <div id="toast" role="status" hidden></div>
